@@ -28,3 +28,9 @@ target
 
 # Transparencias de la asignatura: solo consulta local
 /docs/transparencias/*.pdf
+
+# Descargas para construir (JDK, etc.)
+/descargas/
+
+# Restos generados del prototipo de la Fase 0 (su código está en la rama fase-0-pruebas)
+/prototipos/
