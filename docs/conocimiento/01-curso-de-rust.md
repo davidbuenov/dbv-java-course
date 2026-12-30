@@ -21,7 +21,7 @@ Una app de escritorio (Tauri v2) con 28 capítulos y 199 retos y ejercicios que 
 | Editor | Cambia el lenguaje. **Nuevo:** varios ficheros por ejercicio | `src/practica`, `scripts/editor` |
 | Textos de interfaz que nombran Rust | Se revisan (54 menciones en `src/i18n.js`) | `src/i18n.js` |
 | Bloque «Vengo de…» | **Se retira**: el alumnado no viene de otro lenguaje | `src/comparaciones` |
-| Personajes | El motor sirve. Se crea una pareja nueva | `src/personajes`, `docs/PERSONAJES.md` |
+| Personajes | Los mismos, profesor e hijo, con su personalidad y expertos en Java. Cambian los nombres y las frases | `src/personajes`, `docs/PERSONAJES.md` |
 | Los 28 capítulos | **No se reutilizan**, salvo la estructura del 5, «Revisar código escrito por una IA» | `curso/es/capitulos` |
 
 Lo específico de Rust está concentrado en el ejecutor, la carpeta `practica`, el verificador y los textos. La mayor parte de la app es independiente del lenguaje que se enseña.

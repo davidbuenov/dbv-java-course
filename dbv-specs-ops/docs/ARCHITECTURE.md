@@ -43,6 +43,19 @@ docs/conocimiento/            punto de partida
 - **Verificación en CI:** la solución pasa, el inicial falla, y el código de los retos de IA pasa el caso fácil y falla el difícil.
 - **Identificadores estables:** `capitulo/ejercicio`, sin idioma.
 
+## ▶️ Cómo se arranca
+
+Todavía no hay app. El prototipo de la Fase 0 (rama `fase-0-pruebas`), desde `prototipos/fase0/`:
+
+```sh
+npm ci --ignore-scripts
+npm run java                      # descarga el JDK 25 y crea el Java reducido
+npm run tauri -- dev              # abre la app (no ejecutado)
+npm run tauri -- build            # empaqueta la app
+npm test && npm run test:interfaz # pruebas del editor
+cargo test --lib --manifest-path src-tauri/Cargo.toml
+```
+
 ## ⚠️ Riesgos técnicos
 
 Ver `SPECIFICATIONS.md` §4 y §6.

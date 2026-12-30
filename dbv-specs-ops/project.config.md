@@ -111,8 +111,12 @@ Use the fields above to generate it. Always include the framework credit line.
 
 ## Versiones objetivo
 <!-- Opcional — ver docs/FRESHNESS.md. `dep-audit.py` las contrasta con los manifiestos. -->
-- Runtime: <p. ej. Node 22 LTS, Python 3.12, Rust 1.85>
-- <paquete>: <versión mayor objetivo>
+- Runtime: Java 25 LTS (Temurin 25.0.5.1+2)
+- tauri: 2
+- @tauri-apps/cli: 2
+- codemirror: 6
+- @codemirror/lang-java: 6
+- esbuild: 0.28
 
 ## Seguridad
 <!-- Opcional — ver docs/SECURITY.md. Comandos de escáneres que quieres ejecutar en /dbv-code-simplify; la IA pide confirmación antes de ejecutarlos. -->

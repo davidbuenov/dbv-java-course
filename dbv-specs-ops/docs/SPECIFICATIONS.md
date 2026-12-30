@@ -85,7 +85,7 @@ App Tauri derivada del curso de Rust, con lo específico del lenguaje aislado y 
 - **El contenido es el mayor coste:** se escribe y revisa capítulo a capítulo. La v1 es corta.
 - **El Java incluido no se admite en alguna tienda:** esa versión usa el Java instalado y guía la instalación.
 - **El tutor resuelve el ejercicio:** se mide con evals antes de ofrecerlo.
-- **Marca:** «Java» es marca de Oracle. Hay que revisar sus normas de uso antes de elegir el nombre público y el personaje.
+- **Marca:** «Java» es marca de Oracle. Hay que revisar sus normas de uso antes de elegir el nombre público y los de los personajes.
 - **Ejecución sin aislamiento:** el código del alumno corre con sus permisos. Ver REQ-11.
 - **Material de la asignatura en un repositorio público:** el curso reescribe la teoría y no copia las transparencias.
 
@@ -95,14 +95,14 @@ Validadas el 2026-12-30:
 
 - **D1 · Alcance de la v1:** capítulos 0 a 13 (programar desde cero y pensar en objetos). El resto del temario llega después.
 - **D2 · Punto de partida:** desde cero, con entrada directa al capítulo 7 para quien ya programa.
-- **D3 · Personajes:** una pareja nueva, propia del curso de Java. Falta diseñarla.
+- **D3 · Personajes** (cambiada por el autor el 2026-12-30; antes, «una pareja nueva»)**:** siguen el profesor y su hijo del curso de Rust, con la misma personalidad y ahora expertos en Java.
 - **D4 · Versión de Java:** 25 LTS. Se reabre si el laboratorio usa otra.
 - **D5 · Historias:** un hilo nuevo de salud y ejemplos variados, sin repetir el hospital ni el festival del campus.
 
 Abiertas. Ninguna impide las pruebas previas ni el plan:
 
 - [ ] **D6 · Nombre público de la app.** Antes hay que revisar las normas de uso de la marca «Java». Hace falta antes de publicar.
-- [ ] **D7 · Quiénes son los personajes.** Hace falta antes de escribir los diálogos del capítulo piloto.
+- [ ] **D7 · Cómo se llaman los personajes.** «Profesor Rust» y «Baby Rust» llevan el nombre del otro lenguaje. También hay que confirmar si conservan el mismo aspecto. Hace falta antes de escribir los diálogos del capítulo piloto.
 - [ ] **D8 · Versión de Java del laboratorio.** La confirma el autor.
 
 ## 🧪 8. Criterios de Evaluación y Evals del tutor
