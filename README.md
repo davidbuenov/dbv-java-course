@@ -1,19 +1,65 @@
-# dbv-java-course
+# Java desde Cero
 
 > Curso interactivo de Java para quien empieza a programar en la universidad: diseñar con objetos, programar y supervisar lo que escribe una IA.
+>
+> **Tú diseñas. La IA ayuda. Tú respondes de cada línea.**
 
-**Estado: a punto de planificar.** Los requisitos están validados. Todavía no hay aplicación ni capítulos.
+Es una aplicación de escritorio para Windows, macOS y Linux. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
 
-## Por dónde empezar
+**Estado: borrador en desarrollo.** Ningún capítulo está aprobado todavía por el autor. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
+
+## Qué tiene
+
+- **Capítulos con ejemplos que se ejecutan** dentro de la aplicación, dibujos de la memoria paso a paso y varias clases en pestañas.
+- **Retos de ocho tipos**: predecir qué hace un programa, señalar un error, arreglarlo, modelar clases, repartir responsabilidades, explicar, romper el código de una IA con una prueba y decidir si te fías de él.
+- **Errores explicados**: el mensaje original de Java, qué significa y a qué capítulo ir.
+- **Tutor con IA opcional**, que da pistas antes que soluciones y no decide el diseño por el alumno.
+- **El Profesor Rust y Baby Rust**, un robot oxidado y su hijo, que lo comentan todo.
+
+## Desarrollo
+
+Hacen falta Node 22 o posterior, Rust y [Typst 0.15](https://typst.app/).
+
+```sh
+npm ci
+npm run java        # descarga Temurin 25 y prepara el Java reducido que va dentro de la app
+npm run curso       # compila los capítulos
+npm run tauri dev   # abre la app
+```
+
+| Orden | Qué comprueba |
+| --- | --- |
+| `npm run verificar` | Todo el código del curso: que los ejemplos imprimen lo que dicen, que las soluciones pasan y que los errores están explicados |
+| `npm run revisar` | Que ningún capítulo usa algo que aún no se ha explicado |
+| `npm test` | La parte nativa |
+| `npm run test:ai` | La interfaz y las herramientas del curso |
+| `npm run test:e2e` | La interfaz en un navegador, con accesibilidad |
+
+`npm run tauri build` genera el instalador.
+
+## Documentos
 
 | Documento | Para qué |
 | --- | --- |
-| [Especificación](dbv-specs-ops/docs/SPECIFICATIONS.md) | Qué se va a construir |
-| [Arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md) | Cómo se propone construirlo |
-| [Tareas](dbv-specs-ops/task.md) | En qué punto está y cuál es el siguiente paso |
-| [Análisis del curso de Rust](docs/conocimiento/01-curso-de-rust.md) | Qué se reutiliza, qué cambia y qué no se copia |
-| [Temario y cobertura](docs/conocimiento/02-temario.md) | Capítulos propuestos y qué transparencia cubre cada uno |
+| [Especificación](dbv-specs-ops/docs/SPECIFICATIONS.md) | Qué se construye |
+| [Arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md) | Cómo está construido |
+| [Temario y cobertura](docs/conocimiento/02-temario.md) | Capítulos y su relación con la asignatura |
 | [Método y retos de IA](docs/conocimiento/03-metodo-y-retos-ia.md) | Cómo se enseña a usar y supervisar la IA |
+| [Inteligencia artificial](docs/IA.md) | El tutor y las conexiones con IA |
+| [Accesibilidad](docs/ACCESIBILIDAD.md) | Qué se cumple y cómo se comprueba |
+| [Personajes](docs/PERSONAJES.md) | Cómo se preparan los modelos 3D |
+
+## Fuentes
+
+| Fuente | Autoría | Licencia | Dirección |
+| --- | --- | --- | --- |
+| Eclipse Temurin (OpenJDK 25) | Eclipse Adoptium, Oracle y la comunidad OpenJDK | GPL-2.0 con excepción Classpath | <https://adoptium.net/> |
+| CodeMirror 6 y Lezer | Marijn Haverbeke y colaboradores | MIT | <https://codemirror.net/> |
+| Inter (tipografía) | The Inter Project Authors | SIL Open Font License 1.1 | <https://rsms.me/inter/> |
+| three.js | three.js authors | MIT | <https://threejs.org/> |
+| Profesor Rust y Baby Rust (modelos 3D y animaciones) | David Bueno Vallejo, con Tripo AI (licencia Pro) | MIT | <https://www.tripo3d.ai/> |
+
+Los avisos completos están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Java es una marca registrada de Oracle y/o sus filiales; este proyecto no tiene relación con Oracle.
 
 ## Autor y licencia
 

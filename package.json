@@ -1,0 +1,40 @@
+{
+  "name": "dbv-java-course",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "java": "node scripts/preparar-java.mjs",
+    "tauri": "tauri",
+    "curso": "node scripts/curso/construir.mjs",
+    "verificar": "node scripts/curso/verificar.mjs",
+    "revisar": "node scripts/curso/revisar.mjs",
+    "curso:publicacion": "node scripts/curso/construir.mjs --publicacion",
+    "evals:tutor": "node scripts/evals/tutor.mjs",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib",
+    "test:ai": "vitest run",
+    "test:e2e": "node scripts/e2e/run-all.mjs",
+    "vendor:editor": "node scripts/editor/empaquetar.mjs",
+    "vendor:personajes": "node scripts/personajes/empaquetar.mjs",
+    "personajes": "node scripts/personajes/preparar.mjs",
+    "personajes:fotos": "node scripts/personajes/fotos.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@lezer/highlight": "^1.2.5",
+    "@tauri-apps/cli": "^2",
+    "axe-core": "^4.14.1",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "sharp": "^0.35.5",
+    "three": "^0.188.0",
+    "vitest": "^5.0.5"
+  }
+}

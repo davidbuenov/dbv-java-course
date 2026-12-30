@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- dbv-java-course: colores del código en la teoría (contraste WCAG AA). Copyright (c) 2026 David Bueno Vallejo, licencia MIT. -->
+<plist version="1.0"><dict><key>name</key><string>curso-claro</string><key>settings</key><array>
+<dict><key>settings</key><dict><key>foreground</key><string>#1F2328</string></dict></dict>
+<dict><key>name</key><string>Palabras clave</string><key>scope</key><string>keyword, storage.modifier, storage.type.java.keyword, constant.language, variable.language</string><key>settings</key><dict><key>foreground</key><string>#A3281D</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Literales</string><key>scope</key><string>string, constant.numeric, constant.character</string><key>settings</key><dict><key>foreground</key><string>#0A6B2D</string></dict></dict>
+<dict><key>name</key><string>Comentarios</string><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#57606A</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Tipos</string><key>scope</key><string>entity.name.class, entity.name.type, support.class, support.type, storage.type, entity.other.inherited-class, entity.name.enum, entity.name.interface</string><key>settings</key><dict><key>foreground</key><string>#0550AE</string></dict></dict>
+<dict><key>name</key><string>Métodos</string><key>scope</key><string>entity.name.function, variable.function, support.function, variable.annotation</string><key>settings</key><dict><key>foreground</key><string>#6639BA</string></dict></dict>
+</array></dict></plist>

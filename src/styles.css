@@ -1,0 +1,670 @@
+/* =============================================================================
+   dbv-java-course — Estilos base de la aplicación
+   Copyright (c) 2026 David Bueno Vallejo
+   Licensed under the MIT License. See LICENSE for details.
+   Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
+   =============================================================================
+   Aspecto de escritorio, el mismo que las apps DBV (dbv-unreal-ai): fuente del sistema
+   a 13 px, controles compactos sin sombras y tokens con los MISMOS nombres que
+   `src/ai/ai.css`, así la app y la IA se ven iguales. Los colores los pone el tema elegido
+   (`src/theme/themes.js`); los de aquí son los del Claro, por si ese script no cargase.
+   ============================================================================= */
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-tertiary: #eaeef2;
+  --text-primary: #1f2328;
+  --text-secondary: #57606a;
+  --text-muted: #636c76;
+  --border: #d0d7de;
+  --control-border: #7d8590;
+  --accent: #0969da;
+  --accent-text: #0969da;
+  --accent-hover: #0550ae;
+  --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
+  --on-accent: #ffffff;
+  --code-bg: #f6f8fa;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --radius: 8px;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Texto corrido de las tarjetas: serif, como el cuerpo de la teoría compilada con Typst. */
+  --font-lectura: 'Charter', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Libertinus Serif', Cambria, Georgia, serif;
+  --marca: #b7410e; /* el óxido de Rust: solo para detalles decorativos, nunca para texto */
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+  --status-error: #cf222e;
+  --transition: 120ms ease;
+  color-scheme: light;
+}
+
+::placeholder { color: var(--text-muted); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* la cabecera no se mueve: cada panel se desplaza por su cuenta */
+  overflow: clip; /* y `clip` impide también el desplazamiento por programa (scrollIntoView, foco) */
+}
+.hidden { display: none !important; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h2 { font-size: 18px; letter-spacing: -0.01em; }
+h3 { font-size: 15px; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--font-mono); font-size: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* El diálogo recibe el foco al abrirse solo para que el teclado entre en él (dialogFocus.js): no es un control. */
+.modal-card:focus { outline: none; }
+
+/* ─── Controles ─────────────────────────────────────────────────────── */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 550;
+  line-height: 1.1;
+  color: var(--text-primary);
+  background: linear-gradient(to bottom, var(--bg-primary), var(--bg-secondary));
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 0 1.15em;
+  min-height: 2.45em;
+  box-shadow: 0 1px 2px var(--shadow);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+button svg { flex: none; }
+button:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-secondary); box-shadow: 0 2px 6px var(--shadow); }
+button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
+/* Acción principal de una zona: un solo botón relleno por grupo. */
+.btn-primario, .practica-ejecutar {
+  color: var(--on-accent);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent));
+  border-color: var(--accent-hover);
+}
+.btn-primario:hover:not(:disabled), .practica-ejecutar:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secundario { background: transparent; box-shadow: none; }
+input[type='text'], input[type='password'], input[type='number'], input[type='search'], textarea, select {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--control-border); /* 3:1: sin él no se ve dónde está el campo (WCAG 1.4.11) */
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+/* Transparente y no `none`: en el modo de contraste alto de Windows se pinta, y allí las sombras no se ven. */
+input:focus, textarea:focus, select:focus { outline: 2px solid transparent; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.danger { color: var(--bg-primary); background: var(--status-error); border-color: var(--status-error); }
+.danger:hover:not(:disabled) { filter: brightness(1.1); border-color: var(--status-error); }
+
+/* ─── Barra superior ────────────────────────────────────────────────── */
+.topbar {
+  position: relative;
+  z-index: 60;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* con mucha ampliación, los controles pasan a otra línea */
+  gap: 4px 14px;
+  min-height: 50px;
+  padding: 4px 14px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.topbar__marca { display: flex; align-items: center; gap: 10px; }
+.topbar h1 { font-size: 14px; font-weight: 650; letter-spacing: 0.005em; }
+.logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--bg-primary);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--marca) 82%, #fff), var(--marca));
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.btn-icon {
+  width: 2.3em;
+  height: 2.3em;
+  min-height: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn-icon:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-tertiary); border-color: transparent; box-shadow: none; }
+.btn-icon.active { color: var(--accent-text); background: var(--accent-subtle); border-color: var(--accent); }
+.btn-icon svg { display: block; }
+
+/* Selector de paneles: píldora segmentada; relleno = visible. */
+.mode-switcher { display: inline-flex; gap: 2px; padding: 2px; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 11px; }
+.mode-switcher__button {
+  min-height: 26px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.mode-switcher__button:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; }
+.mode-switcher__button[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); box-shadow: 0 1px 2px var(--shadow); }
+.mode-switcher__button[aria-pressed='true']:hover:not(:disabled) { color: var(--on-accent); background: var(--accent-hover); }
+
+/* Menús desplegables (Herramientas, Preferencias). */
+.header-menu { position: relative; }
+/* En macOS, «Herramientas» y «Preferencias» viven en la barra del sistema (src/ui/nativeMenu.js, REQ-44). */
+body.native-menus .topbar .header-menu { display: none; }
+.menu-button { min-height: 30px; padding: 0 10px; font-size: 12.5px; background: transparent; border-color: transparent; box-shadow: none; color: var(--text-primary); }
+.menu-button:hover:not(:disabled), .menu-button[aria-expanded='true'] { background: var(--bg-tertiary); border-color: transparent; box-shadow: none; }
+.header-menu__caret { font-size: 10px; color: var(--text-muted); }
+.floating-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  min-width: 270px;
+  max-width: min(380px, 92vw);
+  padding: 5px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px var(--shadow);
+}
+.menu-item {
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.menu-item:hover:not(:disabled), .menu-item:focus-visible { background: var(--accent-subtle); border: 0; box-shadow: none; }
+.menu-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.menu-item__icon, .menu-item__check { flex: none; width: 16px; height: 16px; text-align: center; color: var(--text-secondary); }
+.menu-item__check { font-size: 13px; line-height: 16px; color: var(--accent-text); }
+.menu-item[aria-checked='true'] .menu-item__check::before { content: '✓'; font-weight: 700; }
+.menu-item__keys { margin-left: auto; padding-left: 14px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.menu-separator { height: 1px; margin: 5px 6px; background: var(--border); }
+.menu-heading { padding: 6px 10px 2px; font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+
+/* ─── Paneles ───────────────────────────────────────────────────────── */
+.about-updates-hint { font-size: 12px; color: var(--text-muted); }
+.layout { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; }
+.panel { --z: 1; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-primary); }
+.panel[data-panel='indice'] { flex: 0 0 var(--ancho, 250px); background: var(--bg-secondary); }
+.panel[data-panel='contenido'] { flex: 1 1 0; }
+.panel[data-panel='practica'] { flex: 0 0 var(--ancho, 520px); }
+.panel[data-panel='ia'] { flex: 0 0 var(--ancho, 400px); }
+/* El panel entero desaparece en el mismo instante que su cuerpo (sin esperar a ningún script): así el foco puede pasar al cuerpo recién mostrado. */
+.panel:has(> .panel-cuerpo.hidden) { display: none !important; }
+.panel-barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 8px 0 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.capitulo-nav { flex: none; display: inline-flex; gap: 4px; }
+.capitulo-nav:empty { display: none; }
+.capitulo-nav button { min-height: 0; height: 26px; padding: 0 10px; font-size: 12.5px; font-weight: 600; }
+.panel[data-panel='indice'] .panel-barra { padding-left: 4px; background: color-mix(in srgb, var(--bg-secondary) 80%, var(--bg-tertiary)); }
+.panel-titulo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
+.panel-cuerpo { flex: 1 1 0; min-height: 0; overflow: auto; font-size: calc(13px * var(--z)); }
+.panel-cuerpo:focus { outline: none; }
+
+/* Zoom propio de cada panel. */
+.zoom { flex: none; display: inline-flex; align-items: center; gap: 1px; padding: 1px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; }
+.zoom__btn { min-height: 0; height: 24px; min-width: 24px; padding: 0 5px; font-size: 14px; font-weight: 600; color: var(--text-secondary); background: transparent; border: 0; border-radius: 6px; box-shadow: none; }
+.zoom__btn:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-tertiary); box-shadow: none; }
+.zoom__btn--reset { font-size: 13px; }
+.panel[data-panel='indice'] .zoom__btn--reset { display: none; } /* el índice es estrecho: ahí el zoom se restablece con el botón del menú */
+.zoom__valor { min-width: 3.3em; text-align: center; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+
+/* Separadores: 7 px de zona de agarre y una línea de 1 px que se resalta al pasar o arrastrar. */
+.splitter { position: absolute; top: 0; bottom: 0; z-index: 5; width: 7px; cursor: col-resize; touch-action: none; }
+.splitter[data-lado='antes'] { right: -3px; }
+.splitter[data-lado='despues'] { left: -3px; }
+.splitter::after { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 1px; background: var(--border); transition: background var(--transition), width var(--transition), left var(--transition); }
+.splitter:hover::after, .splitter.is-dragging::after, .splitter:focus-visible::after { left: 2px; width: 3px; background: var(--accent); }
+.splitter:focus-visible { outline: none; }
+body.arrastrando { cursor: col-resize; user-select: none; }
+body.arrastrando iframe, body.arrastrando .cm-editor { pointer-events: none; }
+
+/* ─── Índice de capítulos ───────────────────────────────────────────── */
+.indice { padding: 10px 8px; }
+.indice ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.indice button { justify-content: flex-start; gap: 10px; width: 100%; min-height: 2.6em; padding: 0 10px; text-align: left; font-weight: 500; background: transparent; border-color: transparent; box-shadow: none; }
+.indice button:hover:not(:disabled) { background: var(--bg-tertiary); border-color: transparent; box-shadow: none; }
+.indice button[aria-current='page'] { color: var(--accent-text); font-weight: 650; background: var(--accent-subtle); border-color: transparent; }
+
+/* Glosario buscable (REQ-20), dentro del índice. */
+.glosario { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle, var(--bg-tertiary)); }
+.glosario__titulo { margin: 0; font-size: 0.95em; font-weight: 650; }
+.glosario input[type='search'] { width: 100%; min-height: 2.4em; padding: 0 10px; }
+.glosario__estado { margin: 0; min-height: 1.2em; font-size: 0.85em; color: var(--text-muted); }
+.glosario .glosario__resultados { counter-reset: none; gap: 10px; }
+.glosario__resultados li { counter-increment: none; font-size: 0.9em; line-height: 1.4; }
+.glosario__resultados button { display: inline-flex; width: auto; min-height: 2em; margin-top: 4px; padding: 0 8px; font-size: 0.9em; border-color: var(--bg-tertiary); }
+.glosario__resultados button::before { content: none; }
+
+/* ─── Contenido ─────────────────────────────────────────────────────── */
+.contenido { padding: 22px 28px 64px; }
+/* El zoom del contenido ensancha la página (se desplaza en horizontal si hace falta); las tarjetas escalan con `zoom`. */
+/* El hueco que sobra va primero a la izquierda, hasta dejar sitio al Profesor Rust y a Baby Rust (abajo a la izquierda),
+   luego a la derecha; con sitio de sobra para los dos lados, centrada. (REQ-39) */
+.capitulo {
+  --ancho-capitulo: calc(min(100% - var(--reserva-personajes), 820px) * var(--z)); /* nunca debajo de los personajes */
+  --reserva-personajes: 206px; /* escena de 210 px a 12 px del borde, más un respiro, menos el relleno de .contenido */
+  display: flex; flex-direction: column; gap: 18px; width: var(--ancho-capitulo);
+  margin: 0 auto 0 max(0px, (100% - var(--ancho-capitulo)) / 2, min(100% - var(--ancho-capitulo), var(--reserva-personajes)));
+}
+body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)) .capitulo { --reserva-personajes: 0px; }
+.capitulo > :is(.bloque-reto, .bloque-ejercicio, .bloque-diagrama, .bloque-codigos, .visor-progreso, .visor-mensaje, .portada) { zoom: var(--z); }
+.bloque-svg { overflow-x: auto; }
+.bloque-svg svg { display: block; width: 100%; height: auto; }
+/* La variante de texto grande no se estira sin límite: a 320 px su letra mide 20 px, como la normal a todo el ancho. */
+.capitulo[data-escala='ampliada'] .bloque-teoria .bloque-svg svg { max-width: calc(320px * var(--z)); }
+.capitulo[data-escala='ampliada'] .bloque-diagrama .bloque-svg svg { max-width: 320px; margin: 0 auto; } /* ya escala con `zoom` */
+.bloque-diagrama .bloque-svg { border: 1px solid var(--border); border-radius: 12px; }
+.visor-pronto { font-size: 12px; color: var(--text-muted); }
+.visor-mensaje { padding: 16px 0; color: var(--text-secondary); }
+.visor-progreso { margin: 0; font-size: 0.92em; color: var(--text-secondary); }
+.visor-progreso:empty { display: none; }
+/* Oculto a la vista pero leído por los lectores de pantalla: la alternativa textual de cada bloque de teoría. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.bloque-codigos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: -6px; }
+.btn-chip { min-height: 0; height: 28px; padding: 0 12px; font-size: 0.85em; font-weight: 550; color: var(--text-secondary); background: transparent; border: 1px solid var(--border); border-radius: 999px; box-shadow: none; }
+.btn-chip:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; }
+.btn-chip--primario { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); background: var(--accent-subtle); }
+
+/* ─── Portada ───────────────────────────────────────────────────────── */
+.portada { padding: 18px 2px 40px; }
+.portada__eyebrow { margin: 0 0 12px; font-size: 0.78em; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+.portada__titulo { font-size: 3.6em; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
+.portada__regla { width: 76px; height: 4px; margin: 20px 0 22px; border-radius: 2px; background: var(--marca); }
+.portada__lead { max-width: 33em; margin: 0; font-family: var(--font-lectura); font-size: 1.32em; line-height: 1.55; color: var(--text-primary); }
+.portada__adaptacion { max-width: 40em; margin: 14px 0 0; font-size: 0.86em; line-height: 1.5; color: var(--text-secondary); }
+.portada__cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 40px; }
+.portada__cta button { min-height: 2.9em; padding: 0 1.6em; font-size: 1.02em; border-radius: 10px; }
+.portada__progreso { display: grid; gap: 12px; max-width: 34em; margin: 0 0 40px; }
+.portada__barra { display: grid; gap: 6px; }
+.portada__barra-texto { font-size: 0.92em; color: var(--text-secondary); }
+.portada__barra-pista { width: 100%; height: 10px; appearance: none; border: 0; border-radius: 5px; overflow: hidden; background: var(--bg-tertiary, var(--border-color)); }
+.portada__barra-pista::-webkit-progress-bar { background: var(--bg-tertiary, var(--border-color)); }
+.portada__barra-pista::-webkit-progress-value { background: var(--accent); border-radius: 5px; }
+.portada__barra-pista::-moz-progress-bar { background: var(--accent); border-radius: 5px; }
+.portada__rasgos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0 0 40px; padding: 0; list-style: none; }
+.portada__rasgo { padding: 16px 16px 14px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; }
+.portada__rasgo h3 { margin: 10px 0 4px; font-size: 1em; }
+.portada__rasgo p { margin: 0; font-size: 0.92em; line-height: 1.5; color: var(--text-secondary); }
+.portada__icono { display: inline-grid; place-items: center; width: 38px; height: 38px; color: var(--accent-text); background: var(--accent-subtle); border-radius: 10px; }
+.portada__repaso { max-width: 34em; margin: 0 0 40px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 8px; background: var(--accent-subtle, var(--bg-secondary)); }
+.portada__repaso-texto { margin: 0 0 12px; color: var(--text-secondary); font-size: 0.92em; }
+.portada__repaso-lista { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.portada__repaso-vaciar { background: none; border: 0; padding: 4px 0; color: var(--text-secondary); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.85em; }
+.portada__repaso-vaciar:hover { color: var(--text-primary); }
+.portada__sub { margin: 0 0 12px; font-size: 0.8em; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.portada__capitulos { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.portada__capitulo { justify-content: flex-start; gap: 16px; width: 100%; min-height: 3.4em; padding: 0 18px; text-align: left; font-size: 1em; border-radius: 12px; }
+.portada__num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent-text); }
+.portada__nombre { font-weight: 600; }
+.portada__marca { margin-left: auto; padding: 2px 10px; font-size: 0.8em; color: var(--text-secondary); background: var(--bg-tertiary); border-radius: 999px; }
+
+/* ─── Panel del editor ──────────────────────────────────────────────── */
+.practica { display: flex; flex-direction: column; }
+.practica-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 0 16px; }
+.practica-cabecera h2 { font-size: 1.1em; font-weight: 650; }
+.practica-vacio { margin: 0; padding: 28px 22px; font-family: var(--font-lectura); font-size: 1.05em; line-height: 1.6; color: var(--text-secondary); }
+.practica-contenido { display: flex; flex-direction: column; gap: 10px; padding: 8px 16px 18px; }
+.practica-donde, .practica-estado { margin: 0; font-size: 0.92em; color: var(--text-secondary); }
+.practica-estado:empty { display: none; }
+.practica-editor { overflow: hidden; border: 1px solid var(--control-border); border-radius: 10px; }
+.practica-editor .cm-editor { font-size: 0.95em; }
+.practica-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.practica-acciones button { min-height: 2.3em; }
+.practica-consola { min-height: 5em; max-height: 30vh; overflow: auto; margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.92em; color: var(--text-primary); background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; }
+/* «Programa completo»: lo del alumno y lo que añade el curso, separados. */
+.practica-programa { display: flex; flex-direction: column; gap: 8px; max-height: 42vh; overflow: auto; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; }
+.practica-programa__nota { margin: 0; font-size: 0.92em; color: var(--text-secondary); }
+.practica-programa__parte { flex: none; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }
+.practica-programa__parte.es-curso { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--accent) 6%, var(--code-bg)); }
+.practica-programa__titulo { margin: 0; padding: 4px 10px; font-size: 0.78em; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-tertiary); }
+.practica-programa pre { margin: 0; padding: 8px 12px; overflow: auto; white-space: pre; }
+.practica-contexto-btn[aria-expanded='true'] { color: var(--accent-text); border-color: var(--accent); background: var(--accent-subtle); }
+.tok-kw { color: var(--accent-text); font-weight: 600; }
+.tok-lit { color: color-mix(in srgb, var(--status-error) 70%, var(--text-primary)); } /* el rojo de estado solo no llega a 4,5:1 sobre el fondo del código en algún tema oscuro */
+.tok-com { color: var(--text-muted); font-style: italic; }
+.tok-nom { color: var(--text-primary); font-weight: 600; }
+
+/* El asistente vive ahora en su propio panel, no flotando sobre la ventana. */
+.panel[data-panel='ia'] .panel-cuerpo { display: flex; flex-direction: column; overflow: hidden; font-size: 13px; }
+.panel .ai-sidebar { position: static; width: auto; box-shadow: none; border: 0; z-index: auto; zoom: var(--z); }
+.panel .ai-sidebar.hidden { display: none; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; min-height: 100%; }
+  .layout { flex-direction: column; flex: none; }
+  .panel, .panel[data-panel] { flex: none; }
+  .panel-cuerpo { overflow: visible; }
+  .panel[data-panel='ia'] .panel-cuerpo { min-height: 60vh; }
+  .splitter { display: none; }
+  .contenido { padding: 14px 14px 40px; }
+}
+
+/* ─── Avisos ────────────────────────────────────────────────────────── */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(520px, 90vw);
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  box-shadow: 0 6px 20px var(--shadow);
+  z-index: 400;
+}
+.app-toast-error { color: var(--bg-primary); background: var(--status-error); border-color: var(--status-error); }
+
+/* ─── Ventanas modales ──────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+}
+/* Mismo empate de especificidad que .modal-overlay (una sola clase cada uno) — sin este selector
+   más específico, .hidden pierde contra .modal-overlay por orden de aparición en la hoja. */
+.modal-overlay.hidden { display: none; }
+.modal-card {
+  max-width: 380px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 20px 24px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.modal-card :is(h2, h3) { margin: 0 0 8px; font-size: 15px; }
+.modal-card p { margin: 6px 0; color: var(--text-secondary); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Retos y ejercicios (src/retos/retos.js) */
+.bloque-reto, .bloque-ejercicio, .bloque-diagrama {
+  position: relative;
+  margin: 0;
+  padding: 16px 20px 16px 22px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.bloque-reto::before, .bloque-ejercicio::before { content: ''; position: absolute; left: -1px; top: 16px; bottom: 16px; width: 4px; border-radius: 0 4px 4px 0; background: var(--marca); }
+.bloque-reto.resuelto::before, .bloque-ejercicio.resuelto::before { background: var(--status-success, var(--accent)); }
+.bloque-reto h3, .bloque-ejercicio h3, .bloque-diagrama h3 { margin: 0 0 8px; font-size: 1.12em; font-weight: 650; letter-spacing: -0.005em; }
+.bloque :is(p, label, legend, li) { font-family: var(--font-lectura); font-size: 1.06em; line-height: 1.6; }
+.bloque-reto p, .bloque-ejercicio p { margin: 6px 0 0; color: var(--text-primary); }
+.bloque .reto-estado, .bloque .reto-resultado, .bloque .diagrama-cuenta, .bloque .visor-pronto { font-family: var(--font-ui); }
+.reto-enlinea { padding: 1px 5px; font-size: 0.85em; color: var(--text-primary); background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; }
+.reto-codigo { margin: 10px 0; padding: 12px 14px; overflow: auto; white-space: pre; font-size: 0.95em; line-height: 1.55; background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--marca); border-radius: 10px; }
+.reto-codigo .num { color: var(--text-muted); user-select: none; }
+.reto-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.reto-campo { margin: 10px 0; }
+.reto-campo fieldset { border: 0; padding: 0; margin: 0; }
+.reto-campo label { display: block; margin: 4px 0; }
+.reto-campo input[type='radio'] { margin-right: 6px; accent-color: var(--accent); }
+.reto-campo input[type='text'], .reto-campo input[type='number'], .bloque-reto textarea { width: 100%; max-width: 32em; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.95em; }
+.bloque-reto textarea { display: block; max-width: none; font-family: var(--font-lectura); font-size: 1.04em; line-height: 1.55; }
+.reto-pistas ol { margin: 8px 0; padding-left: 1.4em; }
+.reto-estado { display: inline-block; margin: 8px 0 0; padding: 2px 10px; font-size: 0.8em; font-weight: 600; color: var(--text-secondary); background: var(--bg-tertiary); border-radius: 999px; }
+.resuelto .reto-estado { color: var(--text-primary); background: color-mix(in srgb, var(--status-success, var(--accent)) 22%, var(--bg-tertiary)); }
+.repasar .reto-estado { color: var(--text-primary); background: color-mix(in srgb, var(--status-warning, var(--accent)) 25%, var(--bg-tertiary)); }
+.reto-resultado.ok { font-weight: 600; }
+.reto-solucion h4 { margin: 10px 0 0; }
+
+/* Diagramas de memoria paso a paso (REQ-08) */
+.diagrama-leyenda { margin: 10px 0; min-height: 2.8em; }
+.diagrama-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.diagrama-cuenta { color: var(--text-secondary); font-size: 0.92em; }
+
+/* Fuentes y licencias: los enlaces dentro de una frase se distinguen por el subrayado, no solo por el color (WCAG 1.4.1). */
+.about-fuentes a { text-decoration: underline; }
+.about-fuentes { padding-left: 1.2em; }
+
+/* Entrada por teclado del programa en marcha (REQ-22) y aviso de crates (REQ-23). */
+.practica-entrada { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.practica-entrada label { font-weight: 600; font-size: 0.9em; }
+.practica-entrada input { flex: 1 1 12em; min-height: 2.4em; padding: 0 10px; font-family: var(--font-mono, monospace); }
+.practica-entrada__ayuda { flex-basis: 100%; margin: 0; font-size: 0.8em; color: var(--text-muted); }
+#ai-confirm-text { white-space: pre-line; }
+
+/* Código que propone la IA (REQ-29): se dice quién lo escribió y que hay que leerlo antes de ejecutarlo. */
+.practica-aviso-ia { margin: 0 0 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.4; color: var(--text-primary); background: color-mix(in srgb, var(--accent) 12%, var(--bg-secondary)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: var(--radius); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Personajes: Profesor Rust y Baby Rust (src/personajes/personajes.js, REQ-39). Esquina inferior izquierda, sobre el
+   índice: no tapan ni el editor ni la consola. La escena no recibe el ratón; el bocadillo y el botón sí.
+   --------------------------------------------------------------------------------------------------------------- */
+.personajes {
+  position: fixed;
+  left: 12px;
+  bottom: 10px;
+  z-index: 40;
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.personajes[hidden], .personajes--sin-sitio { display: none; }
+.personajes-escena { position: relative; width: 210px; height: 190px; }
+.personajes-lienzo, .personajes-fijas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.personajes-lienzo[hidden], .personajes-fijas[hidden] { display: none; }
+.personajes-fijas { display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.personajes-fija--rust { height: 100%; }
+.personajes-fija--baby { height: 62%; }
+.personajes-bocadillo {
+  pointer-events: auto;
+  position: relative;
+  margin: 0 0 8px;
+  max-width: 280px;
+  width: max-content;
+  padding: 8px 12px;
+  border: 1px solid var(--border, var(--control-border));
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px var(--shadow);
+  font: 13px/1.4 var(--font-ui);
+}
+.personajes-bocadillo::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 40px;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border, var(--control-border));
+  border-bottom: 1px solid var(--border, var(--control-border));
+  transform: rotate(45deg);
+}
+/* Baby Rust habla a su derecha, a la altura de su cabeza: así su bocadillo no choca con el de su padre (arriba). */
+.personajes-bocadillo--baby {
+  position: absolute;
+  left: 196px;
+  bottom: 96px;
+  margin: 0;
+  max-width: 230px;
+  border-color: color-mix(in srgb, var(--status-warning, #d4a72c) 70%, var(--border, var(--control-border)));
+}
+.personajes-bocadillo--baby::after {
+  bottom: auto;
+  top: auto;
+  left: -7px;
+  bottom: 12px;
+  border-right: 0;
+  border-top: 0;
+  border-left: 1px solid color-mix(in srgb, var(--status-warning, #d4a72c) 70%, var(--border, var(--control-border)));
+  border-bottom: 1px solid color-mix(in srgb, var(--status-warning, #d4a72c) 70%, var(--border, var(--control-border)));
+}
+.personajes-bocadillo[hidden] { display: none; }
+.personajes-cerrar {
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  bottom: 140px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.personajes:hover .personajes-cerrar, .personajes-cerrar:focus-visible { opacity: 1; }
+
+/* Logo y portada con Baby Rust (REQ-41). */
+.logo--baby { background: none; box-shadow: none; border-radius: 0; object-fit: contain; }
+.portada { position: relative; }
+.portada__mascota { position: absolute; top: 4px; right: 0; width: 180px; height: auto; pointer-events: none; }
+/* Con el panel estrecho (índice, editor e IA abiertos) taparía el título «Java desde Cero»: se oculta. */
+.portada { container-type: inline-size; }
+@container (max-width: 760px) { .portada__mascota { display: none; } }
+/* Con la ventana estrecha (o ampliada al 400 %) taparían el texto: se ocultan. Los resultados siguen con icono y texto (REQ-13). */
+@media (max-width: 760px) { .portada__mascota, .personajes { display: none; } .capitulo { --reserva-personajes: 0px; } }
+
+/* Errores del compilador que se pueden pulsar (REQ-32) */
+
+/* Clippy al resolver (REQ-33) */
+
+/* Comparar con la solución (REQ-34): marca con símbolo y texto, no solo color */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.practica-comparar { margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary); }
+.practica-comparar.hidden { display: none; }
+.practica-comparar__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.practica-comparar__cabecera h3 { margin: 0; font-size: 0.95em; }
+.practica-comparar__cuerpo { max-height: 22em; overflow: auto; }
+.comparar { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--font-mono, monospace); font-size: 0.82em; }
+.comparar th { text-align: left; padding: 4px 6px; font-family: var(--font-ui, inherit); color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+.comparar__celda { padding: 0 6px; vertical-align: top; white-space: pre-wrap; word-break: break-word; }
+.comparar__celda code { font: inherit; background: none; }
+.comparar__marca { display: inline-block; width: 1.2em; font-weight: 700; }
+.comparar__quitada { background: color-mix(in srgb, var(--status-error, #cf222e) 16%, transparent); }
+.comparar__puesta { background: color-mix(in srgb, var(--status-success, #1a7f37) 16%, transparent); }
+.comparar__vacia { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--border) 4px 5px); opacity: 0.5; }
+
+/* Ejercicio propuesto por la IA (REQ-37) */
+.practica-enunciado { margin: 4px 0 8px; padding: 8px 10px; white-space: pre-wrap; background: var(--accent-subtle, var(--bg-secondary)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 6px; }
+.practica-enunciado.hidden { display: none; }
+.practica-enunciado code { padding: 0 4px; font-family: var(--font-mono, monospace); font-size: 0.92em; background: var(--bg-tertiary, var(--bg-secondary)); border-radius: 4px; }
+
+/* Índice y portada por partes del curso */
+.indice__parte { margin: 14px 10px 4px; font-size: 0.76em; font-weight: 700; letter-spacing: 0.04em; color: var(--text-secondary); }
+.indice__parte:first-child { margin-top: 2px; }
+.portada__parte { margin: 26px 0 10px; font-size: 1em; font-weight: 650; color: var(--text-primary); }
+.visor-antes { margin: 0; padding: 8px 12px; font-size: 0.92em; line-height: 1.5; color: var(--text-primary); background: var(--accent-subtle); border: 1px solid var(--border); border-radius: 8px; }
+
+/* Pestañas del editor (src/practica/pestanas.js, REQ-09) */
+.pestanas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 10px; padding: 6px 8px 0; background: var(--bg-tertiary); }
+.pestanas__lista { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+.pestana { min-height: 30px; padding: 0 10px; font-family: var(--font-mono); font-size: 0.86em; font-weight: 500; color: var(--text-secondary); background: transparent; border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; }
+.pestana:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-secondary); }
+.pestana[aria-selected='true'] { color: var(--text-primary); font-weight: 700; background: var(--bg-secondary); border-color: var(--border); border-bottom-color: var(--accent); }
+.pestana__nota { font-family: var(--font-ui); font-weight: 400; }
+.pestana__errores { font-family: var(--font-ui); font-weight: 650; color: var(--text-primary); }
+.pestanas__acciones { display: flex; flex-wrap: wrap; gap: 4px; }
+.pestanas__accion { min-height: 26px; padding: 0 8px; font-size: 0.8em; }
+.pestanas__formulario { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-tertiary); border-top: 1px solid var(--border); }
+.pestanas__formulario.hidden, .pestanas__formulario [hidden] { display: none; }
+.pestanas__formulario label { font-size: 0.9em; font-weight: 600; }
+.pestanas__formulario input { flex: 1 1 10em; min-width: 0; min-height: 2.2em; padding: 0 8px; font-family: var(--font-mono); }
+.pestanas__aviso { flex-basis: 100%; margin: 0; font-size: 0.88em; }
+.pestanas__aviso:empty { display: none; }
+
+/* Errores explicados bajo el editor (src/practica/errores.js, REQ-12) */
+.practica-errores.hidden, .practica-creados.hidden, .practica-tras.hidden { display: none; }
+.practica-errores__nota { margin: 0 0 6px; font-size: 0.9em; color: var(--text-secondary); }
+.practica-errores__lista { display: flex; flex-direction: column; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.practica-error { padding: 10px 12px; line-height: 1.5; background: var(--bg-secondary); border: 1px solid var(--border); border-left: 4px solid var(--status-error, var(--accent)); border-radius: 8px; }
+.practica-error p { margin: 4px 0 0; }
+.practica-error__titulo { margin: 0; font-size: 1em; font-weight: 650; }
+.practica-error__acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.practica-error code { padding: 0 4px; font-family: var(--font-mono); font-size: 0.92em; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; }
+.practica-creados p { margin: 0 0 4px; font-size: 0.92em; }
+
+/* Modelar y repartir (src/retos/clasificar.js) */
+.clasificar { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; padding: 0; list-style: none; }
+.clasificar__fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 8px 12px; background: var(--bg-tertiary); border: 1px solid transparent; border-left: 4px solid transparent; border-radius: 8px; }
+.clasificar__fila.bien { border-left-color: var(--status-success, var(--accent)); }
+.clasificar__fila.mal { border-left-color: var(--status-warning, var(--accent)); }
+.clasificar__fila select { min-height: 2.2em; max-width: 16em; padding: 0 8px; font: inherit; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--control-border); border-radius: 6px; }
+.bloque .clasificar__porque { grid-column: 1 / -1; margin: 0; font-size: 0.94em; line-height: 1.5; }
+.clasificar__porque:empty { display: none; }
+.reto-diseno { margin: 12px 0; }
+.reto-diseno label { display: block; margin-bottom: 6px; font-weight: 600; }
+.bloque textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit; line-height: 1.5; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--control-border); border-radius: 6px; }
+
+/* «¿Te fías de la IA?» (src/retos/fias.js) */
+.fias { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; padding: 0; list-style: none; counter-reset: paso; }
+.fias__paso { counter-increment: paso; padding: 12px 14px; background: var(--bg-tertiary); border-radius: 10px; }
+.fias__paso h4 { margin: 0; font-size: 1em; font-weight: 700; }
+.fias__paso h4::before { content: counter(paso) ". "; color: var(--accent-text, var(--accent)); }
+.fias button[aria-pressed='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.fias__arreglos { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 0; border: 0; }
+.fias__arreglos legend { padding: 0; font-weight: 600; }
+.fias__arreglo { display: flex; align-items: flex-start; gap: 8px; }
+.fias__arreglo input { margin-top: 12px; accent-color: var(--accent); }
+.fias__arreglo pre { flex: 1; min-width: 0; margin: 0; }
+.fias .practica-consola.hidden { display: none; }
+@media (max-width: 640px) { .clasificar__fila { grid-template-columns: 1fr; } }
