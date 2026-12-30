@@ -1,0 +1,27 @@
+# Dependencias y compilación
+node_modules
+dist
+target
+*.local
+
+# Java
+*.class
+/salida/
+
+# Java reducido que se empaqueta con la app (se genera, no se versiona)
+/src-tauri/recursos/java/
+
+# Contenido del curso generado (no se versiona)
+/src/curso/
+
+# Editores y sistema
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Claves locales: nunca se versionan
+.env
+.env.*
+!.env.example
