@@ -54,6 +54,8 @@ Los capítulos 1 a 6 desarrollan lo que hoy está concentrado en la segunda mita
 
 ## Cobertura por diapositiva
 
+Los PDF están en [`docs/transparencias/`](../transparencias/README.md), solo en el equipo del autor.
+
 Cada diapositiva tiene al menos un capítulo. «–» indica portada, organización de la asignatura o cierre sin contenido propio.
 
 | Sesión | Diapositivas | Capítulo |

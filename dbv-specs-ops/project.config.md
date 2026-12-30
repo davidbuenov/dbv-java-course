@@ -7,7 +7,7 @@
 
 ## Project Identity
 
-- **Name:** dbv-java-course
+- **Name:** dbv-java-course (nombre público: «Java desde Cero»)
 - **Description:** Curso interactivo de Java, como app de escritorio, para estudiantes de primer curso de universidad que empiezan a programar
 - **Author / Company:** David Bueno Vallejo · https://github.com/davidbuenov
 - **License:** MIT
@@ -21,7 +21,7 @@
 - **Versiones objetivo:** Java 25 LTS; el resto se fija en `/dbv-plan`
 - **Framework Version:** 3.5.0
 
-Configuración confirmada por el autor el 2026-12-30. «Deriva de» se añadirá cuando se copie el código base.
+Configuración confirmada por el autor el 2026-12-30. - **Deriva de:** dbv-rust-course 0.1.2 (base de la app, copiada el 2026-12-31); los ficheros de IA se sincronizan desde `dbv-tauri-starter`
 
 ## Guardarraíles activos
 
@@ -98,12 +98,6 @@ Use the fields above to generate it. Always include the framework credit line.
 ## Fuente de verdad
 <!-- Opcional — ver docs/SOURCE_OF_TRUTH.md -->
 - Modo: repo
-
-## Guardarraíles activos
-<!-- Opcional — ver docs/GUARDRAILS.md -->
-- Pre-commit: no
-- Linter dbv-lint.py (en /dbv-code-simplify): sí
-- Branch protection en CI: no
 
 ## Revisión independiente
 <!-- Opcional — ver docs/REVIEW.md § Revisión independiente -->

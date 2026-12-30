@@ -2,7 +2,7 @@
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: curso interactivo de Java para quien empieza a programar en la universidad: diseñar, programar y supervisar a la IA
-* **Estado actual**: Fase 0 en construcción: hecha en Mac; faltan Linux, Windows y la prueba a mano (2026-12-31)
+* **Estado actual**: Fase 0 en construcción: hecha en Mac; faltan Linux y Windows (2026-12-31)
 * **Última decisión técnica**: v1 con los capítulos 0 a 13 y Java 25 (`docs/SPECIFICATIONS.md` §7)
 * **Próximo paso**: subir la rama y mirar el workflow `fase0`
 
@@ -27,7 +27,7 @@ Detalle y criterios: `implementation_plan.md`. Los números son los de sus pasos
   - [x] 9 · Pestañas con estado propio (REQ-09)
   - [x] 10 · Añadir, renombrar y borrar clases (REQ-09)
   - [x] 11 · Del error a su pestaña y línea (REQ-09)
-  - [ ] 12 · Prueba a mano del autor (REQ-09)
+  - [x] 12 · Prueba a mano del autor (REQ-09) — «suficiente por ahora» (2026-12-31)
 - [ ] **`/dbv-code-simplify` de la Fase 0** — tras el CI; revisión en tres pases
 - [ ] **13 · Resultados** en `docs/conocimiento/04-resultados-fase-0.md` (raíz) — escritos los de Mac
 
@@ -58,5 +58,5 @@ Detalle y criterios: `implementation_plan.md`. Los números son los de sus pasos
 
 > **Last update / Última actualización:** 2026-12-31
 > **Exact point / Punto exacto:** pasos 1 a 4 y 7 a 11 hechos en Mac, en la rama `fase-0-pruebas` con commit y sin subir
-> **Pending / Pendiente:** pasos 5 y 6 (CI), 12 (prueba a mano) y 13 (cierre)
+> **Pending / Pendiente:** pasos 5 y 6 (CI) y 13 (cierre)
 > **Next step / Próximo paso:** subir la rama, leer el resultado del workflow `fase0` y corregir; no copiar código de Rust hasta cerrar esas pruebas

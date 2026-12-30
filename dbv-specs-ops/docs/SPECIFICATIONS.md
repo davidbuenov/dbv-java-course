@@ -2,7 +2,7 @@
 
 > **Fase:** `/dbv-spec` (Especificación)
 > **Estado:** Validado por el autor el 2026-12-30
-> **Última Revisión:** 2026-12-30
+> **Última Revisión:** 2026-12-31
 
 Conocimiento de partida en `docs/conocimiento/` (raíz del proyecto). Lo marcado como «Supuesto» lo propuso la IA y quedó aceptado al validar este documento.
 
@@ -96,14 +96,15 @@ Validadas el 2026-12-30:
 - **D1 · Alcance de la v1:** capítulos 0 a 13 (programar desde cero y pensar en objetos). El resto del temario llega después.
 - **D2 · Punto de partida:** desde cero, con entrada directa al capítulo 7 para quien ya programa.
 - **D3 · Personajes** (cambiada por el autor el 2026-12-30; antes, «una pareja nueva»)**:** siguen el profesor y su hijo del curso de Rust, con la misma personalidad y ahora expertos en Java.
-- **D4 · Versión de Java:** 25 LTS. Se reabre si el laboratorio usa otra.
+- **D4 · Versión de Java:** 25 LTS. Confirmada por el autor el 2026-12-31 (cierra D8).
 - **D5 · Historias:** un hilo nuevo de salud y ejemplos variados, sin repetir el hospital ni el festival del campus.
 
-Abiertas. Ninguna impide las pruebas previas ni el plan:
+Decididas el 2026-12-31:
 
-- [ ] **D6 · Nombre público de la app.** Antes hay que revisar las normas de uso de la marca «Java». Hace falta antes de publicar.
-- [ ] **D7 · Cómo se llaman los personajes.** «Profesor Rust» y «Baby Rust» llevan el nombre del otro lenguaje. También hay que confirmar si conservan el mismo aspecto. Hace falta antes de escribir los diálogos del capítulo piloto.
-- [ ] **D8 · Versión de Java del laboratorio.** La confirma el autor.
+- **D6 · Nombre:** el del curso de Rust con «Java»: «DBV Java desde Cero» en el sistema y «Java desde Cero» en la ventana. Antes de publicar hay que revisar las normas de uso de la marca «Java», de Oracle.
+- **D7 · Personajes:** los mismos, con el mismo aspecto y los mismos nombres: Profesor Rust y Baby Rust.
+- **D9 · Mac Intel:** fuera de la v1. En Mac, solo Apple Silicon.
+- **D10 · Contenido:** se redacta de forma continua todo lo que se pueda del temario, también fuera de la v1. Todo nace como `borrador` (REQ-03) hasta que el autor lo revise.
 
 ## 🧪 8. Criterios de Evaluación y Evals del tutor
 

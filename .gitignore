@@ -25,3 +25,6 @@ target
 .env
 .env.*
 !.env.example
+
+# Transparencias de la asignatura: solo consulta local
+/docs/transparencias/*.pdf

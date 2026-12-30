@@ -1,6 +1,6 @@
 # Resultados de la Fase 0
 
-Pruebas previas P1 (Java incluido) y P2 (varios ficheros). Estado a 2026-12-31: **parcial**. Faltan Linux, Windows y la prueba a mano del autor. El código es desechable y vive en `prototipos/fase0/`, en la rama `fase-0-pruebas`.
+Pruebas previas P1 (Java incluido) y P2 (varios ficheros). Estado a 2026-12-31: **parcial**. Faltan Linux y Windows. El código es desechable y vive en `prototipos/fase0/`, en la rama `fase-0-pruebas`.
 
 ## P1 · Java incluido en la app
 
@@ -15,7 +15,7 @@ Pruebas previas P1 (Java incluido) y P2 (varios ficheros). Estado a 2026-12-31: 
 | Notarización de Apple | Sin probar | No hay certificado en este Mac |
 | Linux: `.deb` y `.AppImage` | Sin probar | Workflow escrito, sin ejecutar |
 | Windows: MSIX | Sin probar | Workflow escrito, sin ejecutar. Que no aparezca una consola hay que verlo a mano |
-| Mac Intel | Sin probar | Fuera de esta fase |
+| Mac Intel | Sin probar | Fuera de la v1 por decisión del autor (2026-12-31) |
 
 Tiempos en este Mac: compilar tres clases, unos 0,3 s; ejecutar, unos 0,04 s.
 
@@ -53,7 +53,7 @@ Borrador para `THIRD-PARTY-NOTICES.md`:
 | Pulsar un error abre su pestaña y su línea | Pasa | Prueba de interfaz con dos ficheros |
 | Uso con teclado y axe (WCAG 2.2 AA) | Pasa en Edge | Cuatro estados sin fallos, también a 320 px de ancho. **Sin probar:** lector de pantalla, texto al 200 % y el motor web de Mac |
 | Un bucle infinito se detiene | Pasa | Prueba del ejecutor |
-| ¿Sirve para principiantes? | Pendiente | Prueba a mano del autor |
+| ¿Sirve para principiantes? | Suficiente por ahora | Prueba a mano del autor, 2026-12-31 |
 
 ### Para el diseño de la v1
 
