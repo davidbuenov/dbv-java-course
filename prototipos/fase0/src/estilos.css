@@ -1,0 +1,25 @@
+/* =============================================================================
+ * dbv-java-course — Fase 0: estilos mínimos del prototipo (no son el diseño del curso)
+ * Copyright (c) 2026 David Bueno Vallejo
+ * Licensed under the MIT License. See LICENSE for details.
+ * Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
+ * ========================================================================== */
+:root { color-scheme: light; --texto: #1c1c1e; --borde: #6b7280; --acento: #0b57d0; --fondo: #fff; --suave: #f1f3f6; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
+main { max-width: 960px; margin: auto; padding: 1rem; }
+h1 { font-size: 1.3rem; } h2 { font-size: 1rem; }
+.barra { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+[hidden] { display: none !important; }
+button, input { font: inherit; padding: .3rem .7rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: inherit; }
+button:disabled { opacity: .5; }
+.principal { background: var(--acento); color: #fff; border-color: var(--acento); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+#pestanas { display: flex; flex-wrap: wrap; gap: .25rem; }
+[role=tab] { border-radius: 6px 6px 0 0; background: var(--suave); }
+[role=tab][aria-selected=true] { background: var(--fondo); border-bottom: 3px solid var(--acento); font-weight: 600; }
+#editor { border: 1px solid var(--borde); }
+.cm-scroller { font-family: ui-monospace, Consolas, monospace; min-height: 14em; max-height: 45vh; }
+#estado { min-height: 1.5em; }
+#errores { list-style: none; padding: 0; } #errores button { text-align: left; margin-bottom: .25rem; border-color: #b3261e; }
+#consola { background: var(--suave); padding: .75rem; min-height: 4em; max-height: 14em; overflow: auto; white-space: pre-wrap; }
+.tok-kw { color: #8b1a8b; } .tok-lit { color: #0a6b2d; } .tok-com { color: #5c636e; } .tok-tipo { color: #0b57d0; }

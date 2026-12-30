@@ -1,0 +1,93 @@
+# Fase 0 (código desechable): la app empaquetada compila y ejecuta Java en Linux y Windows. No crea ninguna Release.
+# Vive solo en la rama fase-0-pruebas. @spec REQ-08, REQ-09, RNF-01, RNF-02, RNF-05
+name: fase0
+
+on:
+  push:
+    branches: [fase-0-pruebas]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fase0-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: prototipos/fase0
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils xvfb
+      - run: npm ci --ignore-scripts
+      - run: npm run java
+      - run: npm test
+      - run: cargo test --lib --manifest-path src-tauri/Cargo.toml
+      - name: Empaquetar .deb
+        run: npx tauri build --bundles deb
+      - name: Probar el .deb instalado, sin red
+        run: |
+          sudo apt-get install -y ./src-tauri/target/release/bundle/deb/*.deb
+          mkdir -p "salida/Año ñ"
+          sudo unshare -n -- sudo -u "$USER" env -u JAVA_HOME TMPDIR="$PWD/salida/Año ñ" xvfb-run -a dbv-java-fase0 --autoprueba "$PWD/salida/deb.json"
+          cat salida/deb.json
+          grep -q '"java_usado": "/usr/lib/' salida/deb.json
+      # Aunque falle el AppImage, interesa el resultado del .deb: son dos respuestas distintas.
+      - name: Empaquetar .AppImage
+        run: npx tauri build --bundles appimage --verbose
+      - name: Probar el .AppImage, sin red
+        run: |
+          app=$(ls "$PWD"/src-tauri/target/release/bundle/appimage/*.AppImage)
+          sudo unshare -n -- sudo -u "$USER" env -u JAVA_HOME APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a "$app" --autoprueba "$PWD/salida/appimage.json"
+          cat salida/appimage.json
+      - name: Tamaño (máximo 100 MB)
+        if: always()
+        run: |
+          find src-tauri/target/release/bundle \( -name '*.deb' -o -name '*.AppImage' \) -exec ls -l {} +
+          test -z "$(find src-tauri/target/release/bundle \( -name '*.deb' -o -name '*.AppImage' \) -size +100M)"
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: npm run java
+      - run: npm test
+      - name: Ejecutor, con carpeta temporal con espacios y tildes
+        shell: pwsh
+        run: |
+          $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\José María ñ").FullName
+          cargo test --lib --manifest-path src-tauri/Cargo.toml
+      - run: npx tauri build --no-bundle
+      - name: MSIX instalado
+        shell: pwsh
+        run: ./msix/probar.ps1
+      # Letras que no están en la página de códigos de Windows en español. Es una medida, no un requisito.
+      - name: Medir una carpeta de usuario en otro alfabeto
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\Łukasz 李").FullName
+          cargo test --lib --manifest-path src-tauri/Cargo.toml
