@@ -18,6 +18,12 @@
 
   const VISIBLES = 3;
 
+  /** Añade a `nodo` un texto con `código` entre comillas invertidas: nodos de texto y `<code>`, nunca HTML. */
+  function conCodigo(nodo, texto) {
+    texto.split('`').forEach((trozo, i) => { if (trozo) nodo.append(i % 2 ? Object.assign(document.createElement('code'), { textContent: trozo }) : trozo); });
+    return nodo;
+  }
+
   /**
    * Los errores de una ejecución, ya explicados: `[{ruta, linea, columna, mensaje, titulo, texto, capitulo, ajeno}]`.
    * `ajeno` es `true` si el error está en las pruebas del curso y no en un fichero del alumno.
@@ -47,10 +53,6 @@
       b.type = 'button';
       b.addEventListener('click', accion);
       return b;
-    };
-    const conCodigo = (nodo, texto) => {
-      texto.split('`').forEach((trozo, i) => { if (trozo) nodo.append(i % 2 ? el('code', '', trozo) : trozo); });
-      return nodo;
     };
     const nodo = el('section', 'practica-errores hidden');
     nodo.setAttribute('aria-label', o.t('errores.titulo'));
@@ -89,5 +91,5 @@
     return { nodo, mostrar, ocultar: () => mostrar([]) };
   }
 
-  window.DBVErrores = Object.freeze({ analizar, panel });
+  window.DBVErrores = Object.freeze({ analizar, conCodigo, panel });
 })();

@@ -213,6 +213,18 @@ describe('errores explicados (REQ-12)', () => {
 });
 
 describe('romper el código de la IA (REQ-16)', () => {
+  it('«Detener» corta también la segunda mitad: no arranca otra ejecución (REQ-11, REQ-16)', async () => {
+    let acabar;
+    ejecutar.mockImplementation(() => new Promise((ok) => { acabar = ok; }));
+    await abrirRomper();
+    const lanzada = practica.ejecutar();
+    await esperar();
+    await practica.detener();
+    acabar({ ok: true, value: { exito: false, cancelada: true, noCompila: false, salida: '', error: '', detalle: '' } });
+    await lanzada;
+    expect(ejecutar).toHaveBeenCalledTimes(1);
+  });
+
   const abrirRomper = () => practica.abrir({ id: 'r', titulo: 'Romper', codigo: PRUEBAS.replaceAll('Pruebas', 'MiPrueba'), fijos: [{ ruta: 'Suma.java', texto: SUMA }], romper: { ia: SUMA, solucion: SUMA.replace('0', 'a + b') } });
   const segun = (conIA, conBien) => vi.fn(async (p) => bien({ exito: p.ficheros[0].texto.includes('a + b') ? conBien : conIA }));
 
@@ -248,6 +260,31 @@ describe('guardar, reiniciar y tutor', () => {
     await practica.reiniciar();
     expect(doc).toBe(HOLA);
     expect(o.guardarCodigo).toHaveBeenLastCalledWith('a', null);
+  });
+
+  it('si deja el código como estaba, no queda guardada la versión a medias (REQ-19)', async () => {
+    await practica.abrir({ id: 'a', titulo: 'Uno', codigo: HOLA });
+    escribir(HOLA.replace('hola', 'hol'));
+    expect(o.guardarCodigo).toHaveBeenCalledTimes(1);
+    escribir(HOLA);
+    expect(o.guardarCodigo).toHaveBeenLastCalledWith('a', null);
+  });
+
+  it('abrir dos códigos seguidos crea un solo editor, con el último (REQ-09)', async () => {
+    const crear = vi.spyOn(o, 'crearEditor');
+    const dos = [practica.abrir({ id: 'a', titulo: 'Uno', codigo: HOLA }), practica.abrir({ id: 'b', titulo: 'Dos', codigo: SUMA })];
+    await Promise.all(dos);
+    expect(crear).toHaveBeenCalledTimes(1);
+    expect(doc).toBe(SUMA);
+  });
+
+  it('un doble clic en «Abrir en el editor» no da error mientras se carga el editor (REQ-09)', async () => {
+    const crear = o.crearEditor;
+    o.crearEditor = async (...args) => { await new Promise((listo) => { setTimeout(listo, 20); }); return crear(...args); };
+    const uno = { id: 'a', titulo: 'Uno', codigo: HOLA };
+    const primera = practica.abrir(uno);
+    await esperar();
+    await expect(Promise.all([primera, practica.abrir(uno)])).resolves.toEqual(['a', 'a']);
   });
 
   it('el estado para el tutor no lleva la solución; si funciona, pide explicarlo', async () => {

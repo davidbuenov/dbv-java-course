@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import '../../src/lenguaje/java.js';
 
 const fuente = readFileSync(resolve(process.cwd(), 'src/visor/visor.js'), 'utf8');
 // Es un script clásico (IIFE que cuelga de `window`): se evalúa en el ámbito del test.

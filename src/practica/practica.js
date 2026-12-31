@@ -370,11 +370,15 @@
       return x === y;
     };
 
-    /** Texto con `código` entre comillas invertidas → nodos de texto y `<code>` (nunca HTML). @spec REQ-23 */
-    function conCodigo(texto) {
-      return String(texto ?? '').split('`')
-        .map((trozo, i) => (i % 2 ? Object.assign(document.createElement('code'), { textContent: trozo }) : document.createTextNode(trozo)))
-        .filter((nodo) => nodo.textContent);
+    /** Guarda lo escrito; si ha vuelto a quedar como el original, olvida la versión guardada. @spec REQ-19 */
+    function guardarSiCambia(codigo, texto) {
+      if (!esElMismo(texto, codigo.inicial)) {
+        codigo.guardado = true;
+        o.guardarCodigo?.(codigo.id, texto);
+      } else if (codigo.guardado) {
+        codigo.guardado = false;
+        o.guardarCodigo?.(codigo.id, null);
+      }
     }
 
     /**
@@ -435,12 +439,12 @@
      * Reto «romper»: la prueba del alumno solo vale si falla con el código de la IA y pasa con el correcto.
      * @spec REQ-16
      */
-    async function probarPrueba() {
+    async function probarPrueba(vigente) {
       const prueba = window.DBVJava.separar(editor.obtener());
       const con = (codigo) => o.ejecutar({ ficheros: [...window.DBVJava.separar(codigo).filter((f) => !prueba.some((p) => p.ruta === f.ruta)), ...prueba].map(({ ruta, texto }) => ({ ruta, texto })), principal: 'MiPrueba', tests: true });
       const ia = await con(actual.romper.ia);
       let respuesta = ia;
-      if (ia.ok && !ia.value.noCompila) {
+      if (ia.ok && !ia.value.noCompila && vigente()) { // si se ha detenido, no se arranca la segunda mitad
         const bien = await con(actual.romper.solucion);
         if (!bien.ok) respuesta = bien;
         else {
@@ -480,7 +484,7 @@
         const ejecutado = editor.obtener();
         let respuesta;
         try {
-          respuesta = pedido.romper ? await probarPrueba() : await o.ejecutar({ ...pedido, alSalida: (evento) => alSalida(mia, evento) });
+          respuesta = pedido.romper ? await probarPrueba(() => ejecucion === mia) : await o.ejecutar({ ...pedido, alSalida: (evento) => alSalida(mia, evento) });
         } catch (error) {
           respuesta = { ok: false, error: String(error?.message ?? error) };
         }
@@ -557,8 +561,16 @@
       o.alCerrar?.();
     }
 
-    /** Abre un código. Si es el mismo que ya estaba, conserva lo que el alumno haya escrito. */
-    async function abrir({ id, titulo, codigo, tests = '', fijos = [], romper = null, diseno = '', origen = '', solucion = '', enunciado = '' }) {
+    let cola = Promise.resolve();
+    /** Abre un código. De uno en uno: dos clics seguidos no pueden crear dos editores ni usar uno a medio cargar. */
+    function abrir(codigo) {
+      const turno = cola.then(() => abrirAhora(codigo));
+      cola = turno.catch(() => {}); // si uno falla (lo sabe quien lo pidió), el siguiente se abre igual
+      return turno;
+    }
+
+    /** Si es el mismo que ya estaba, conserva lo que el alumno haya escrito. */
+    async function abrirAhora({ id, titulo, codigo, tests = '', fijos = [], romper = null, diseno = '', origen = '', solucion = '', enunciado = '' }) {
       if (!refs) montarDom();
       o.panel.classList.remove('hidden');
       refs.titulo.textContent = titulo;
@@ -569,17 +581,19 @@
         actual = { id, titulo, inicial: codigo, tests, fijos, romper, solucion, origenIA: origen === 'ia', avisado: false };
         refs.avisoIA.classList.toggle('hidden', !actual.origenIA);
         refs.avisoIA.textContent = o.t(actual.origenIA && tests ? 'practica.avisoEjercicioIA' : 'practica.avisoIA');
-        refs.enunciado.replaceChildren(...conCodigo(enunciado));
+        refs.enunciado.replaceChildren(window.DBVErrores.conCodigo(document.createDocumentFragment(), enunciado));
         refs.enunciado.classList.toggle('hidden', !enunciado);
         refs.diseno.classList.toggle('hidden', !diseno);
         refs.diseno.replaceChildren(Object.assign(document.createElement('strong'), { textContent: o.t('practica.tuDiseno') }), `\n${diseno}`);
         const mio = actual;
-        const empezar = actual.origenIA ? codigo : (o.codigoGuardado?.(id) ?? codigo);
+        const guardado = actual.origenIA ? null : (o.codigoGuardado?.(id) ?? null);
+        actual.guardado = guardado !== null;
+        const empezar = guardado ?? codigo;
         escribir('');
         refs.estado.textContent = '';
         const alCambiar = (texto) => {
           // El código de la IA no se guarda: cada vez que la IA muestra uno es un id nuevo y se acumularían.
-          if (actual === mio && !mio.origenIA && !esElMismo(texto, mio.inicial)) o.guardarCodigo?.(mio.id, texto);
+          if (actual === mio && !mio.origenIA) guardarSiCambia(mio, texto);
           if (actual === mio && !refs.programa.classList.contains('hidden')) pintarContexto();
           if (actual === mio) {
             rotularAyuda();

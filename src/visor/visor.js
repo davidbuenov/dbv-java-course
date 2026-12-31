@@ -279,15 +279,12 @@
       return seccion;
     }
 
-    /** Cómo se llama un código para distinguir sus botones: su primer fichero o su primera clase. */
-    const nombreDe = (codigo) => /^\/\/ (\S+)\.java\s*$/m.exec(codigo)?.[1] ?? /\b(?:class|interface|enum|record)\s+(\w+)/.exec(codigo)?.[1] ?? '';
-
     /** Abrir en el editor (si es ejecutable) y copiar (siempre), justo debajo de cada código de la teoría. */
     function accionesDeCodigo(codigos) {
       const grupo = document.createElement('div');
       grupo.className = 'bloque-codigos';
       for (const c of codigos) {
-        const nombre = nombreDe(c.codigo);
+        const nombre = window.DBVJava.tipos(c.codigo)[0]?.nombre;
         const boton = (clave, accion, clase) => {
           const b = document.createElement('button');
           b.type = 'button';

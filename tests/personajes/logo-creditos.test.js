@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-21, RNF-06
+// @spec REQ-21
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -46,7 +46,7 @@ describe('Baby Rust como logo (REQ-21)', () => {
   });
 });
 
-describe('créditos de los personajes (RNF-06)', () => {
+describe('créditos de los personajes (REQ-21)', () => {
   it('README, THIRD-PARTY-NOTICES y «Fuentes» de la app citan Tripo, three.js y la licencia MIT', () => {
     const readme = leer('README.md');
     expect(readme).toMatch(/Profesor Rust y Baby Rust[^\n]*Tripo AI[^\n]*Pro[^\n]*\| MIT \|/);

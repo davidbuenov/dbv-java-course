@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-01, REQ-02, REQ-03, REQ-14, REQ-15
+// @spec REQ-01, REQ-02, REQ-03, REQ-14, REQ-15, REQ-17
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -40,7 +40,11 @@ describe('capítulos', () => {
     }
   });
 
-  it('todos nacen en borrador: solo el autor los aprueba (REQ-03)', () => {
+  it('desde el capítulo 1, cada lección dice qué pedir a la IA y qué no todavía (REQ-17)', () => {
+    for (const c of lecciones.filter((x) => x.numero > 0)) expect(c.texto, c.dir).toMatch(/#pide-ia\(\s*\[[^\]]{20,}[\s\S]*?\],\s*\[[^\]]{20,}/);
+  });
+
+  it('todos tienen su estado de revisión en estado.json: solo lo cambia el autor (REQ-03)', () => {
     const estados = JSON.parse(readFileSync(resolve(process.cwd(), 'curso/estado.json'), 'utf8'));
     expect(Object.keys(estados).sort()).toEqual(capitulos.map((c) => c.id).sort());
   });

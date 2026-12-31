@@ -8,7 +8,7 @@
 > *Instrucción para la IA: Consulta este archivo al inicio de cada sesión para recuperar el hilo técnico. Actualiza las secciones correspondientes cuando el workflow lo indique (triggers en `/dbv-plan`, `/dbv-build`, `/dbv-test` y gate en `/dbv-ship`).*
 
 ## 🎯 Contexto Activo
-- **Estado actual del desarrollo:** app y contenido completos en borrador (0 a 29, apéndices y glosario), en la rama `v1`, sin subir.
+- **Estado actual del desarrollo:** app y contenido completos en borrador (0 a 29, apéndices y glosario), en la rama principal.
 - **Foco inmediato:** revisión del autor capítulo a capítulo (REQ-03) y CI en los tres sistemas.
 
 ## 🏗️ Log de Decisiones Técnicas (ADR Ligero)
@@ -39,7 +39,8 @@
 - **Edge sin ventana en Mac:** con `--disable-gpu` no hay WebGL (personajes) y sin emular el foco no se cumple `:focus`.
 - **Líneas en retos `fias` con varios ficheros:** `lineas` cuenta sobre el texto unido, con una línea más por cada `// Fichero.java`.
 - **`xvfb-run` y `TMPDIR` con espacios:** el CI de la Fase 0 falló al abrir la pantalla en Linux. Causa probable, sin confirmar; `app.yml` pone `TMPDIR` después de `xvfb-run`.
-- **Esperas fijas en los bancos:** con el equipo cargado, `abrirCapitulo` pulsaba el índice antes de que existiera y el clic se perdía. Se espera a la condición con `hasta`, y si no llega se lanza un error.
+- **Esperas fijas en los bancos:** con el equipo cargado fallaban sin que la app tuviera nada malo. Al arrancar y al abrir un capítulo se espera a la condición con `hasta`, y si no llega se lanza un error.
+- **`practica.abrir` va en cola:** crear el editor es asíncrono; sin cola, dos clics seguidos creaban dos.
 - **Un botón que existe pero no se ve no existe:** «Abrir en el editor» salía al final del tramo de teoría, lejos del código. Las pruebas lo pulsaban y pasaban; lo vio el autor al usar la app. Cada `#codigo` corta ahora la página y `curso.e2e.mjs` mide la distancia.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 

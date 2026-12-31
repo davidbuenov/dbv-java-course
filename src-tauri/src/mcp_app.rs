@@ -40,8 +40,6 @@ fn ask_window(app: AppHandle, bridge: Arc<Bridge>) -> Box<dyn Fn(String, Value) 
     })
 }
 
-/// La clase de comprobación que el curso añade a las pruebas (la misma que usan los ejercicios).
-
 fn field(args: &Value, name: &str) -> String {
     args.get(name).and_then(Value::as_str).unwrap_or_default().to_string()
 }

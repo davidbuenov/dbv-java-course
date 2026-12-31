@@ -7,7 +7,7 @@
 //
 // CANÓNICO: se lleva a cada app con `scripts/sync-ai.mjs`.
 //
-// @spec RF-13
+// @spec RNF-03
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

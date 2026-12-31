@@ -214,7 +214,6 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
     })();`;
   await send('Page.addScriptToEvaluateOnNewDocument', { source: mock });
   await send('Page.navigate', { url: appUrl });
-  await sleep(1500);
 
   const api = {
     errors: poll,
@@ -266,6 +265,7 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
     async reload() {
       await send('Page.reload');
       await sleep(2000);
+      await arrancada();
     },
     /** Abre el primer capítulo del índice (la app arranca en la portada) y espera a que se pinte. */
     async abrirCapitulo() {
@@ -305,6 +305,12 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
       server.close();
     },
   };
+  /** La app ha arrancado cuando enseña los capítulos: esperar un tiempo fijo fallaba con el equipo cargado. */
+  const arrancada = async () => {
+    if (!await api.hasta(`document.querySelector('.portada__capitulo, #capitulo .bloque')`, 30_000)) throw new Error('la app no ha llegado a arrancar');
+    await sleep(300);
+  };
+  await arrancada();
   return api;
 }
 

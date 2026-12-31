@@ -7,7 +7,7 @@
 //
 // Ejecuta `scripts/sync-ai.mjs` contra una app de mentira en una carpeta temporal.
 //
-// @spec RF-12
+// Es del kit común (dbv-tauri-starter), no de un requisito de este curso.
 
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

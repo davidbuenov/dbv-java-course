@@ -2,9 +2,9 @@
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: curso interactivo de Java para quien empieza a programar en la universidad: diseñar, programar y supervisar a la IA
-* **Estado actual**: app y curso completos en borrador, en la rama `v1` sin subir (2026-12-31)
+* **Estado actual**: app y curso completos, en revisión por el autor; fases test y code-simplify hechas para la 0.1.0 (2026-12-31)
 * **Última decisión técnica**: contrato común entre Rust y la ventana en `tests/contrato/`
-* **Próximo paso**: el autor revisa capítulos; subir `v1` y mirar los flujos `curso` y `app`
+* **Próximo paso**: el autor revisa capítulos y decide si acepta lo que queda sin demostrar para cerrar la 0.1.0
 
 ## Checklist de Tareas
 
@@ -20,7 +20,8 @@
 - [x] App empaquetada y autoprobada en Mac — REQ-08, RNF-05
 - [x] Evaluaciones del tutor adaptadas — REQ-18
 - [ ] Repetir las evaluaciones del tutor con un modelo mayor y varias pasadas — REQ-18
-- [ ] **Subir `v1` y revisar el CI** — autor
+- [x] Fases test y code-simplify de la 0.1.0
+- [ ] **Cerrar la 0.1.0 (fase ship)** — falta que el autor acepte lo que no está demostrado: Linux y Windows sin probar a mano (RNF-01), lista manual de accesibilidad (RNF-03) y tutor (REQ-18)
 
 ### Fase 2 · Contenido
 - [x] Capítulos 0 a 29, apéndices y glosario en borrador — REQ-01, REQ-05, REQ-15, REQ-17
@@ -49,6 +50,6 @@
 ## 🔄 Context Snapshot / Snapshot de Contexto
 
 > **Last update / Última actualización:** 2026-12-31
-> **Exact point / Punto exacto:** todo el contenido escrito y verificado con Java; app empaquetada en Mac; todo en la rama `v1`, con commits locales
-> **Pending / Pendiente:** revisión del autor, CI de `v1` y Linux
-> **Next step / Próximo paso:** subir la rama `v1` y leer los flujos `curso` y `app`
+> **Exact point / Punto exacto:** todo el contenido escrito y verificado con Java; app empaquetada en Mac; todo en la rama principal
+> **Pending / Pendiente:** revisión del autor y cierre de la 0.1.0
+> **Next step / Próximo paso:** decidir el cierre de la 0.1.0
