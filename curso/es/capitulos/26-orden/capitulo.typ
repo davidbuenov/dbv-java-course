@@ -204,7 +204,7 @@ public class Main {
   arreglos: (
     (texto: "        productos.sort((a, b) -> Double.compare(a.precio(), b.precio()));", bien: true, porque: "Compara los decimales de verdad, sin redondear nada."),
     (texto: "        productos.sort((a, b) -> (int) (b.precio() - a.precio()));", porque: "El mismo problema, y además al revés."),
-    (texto: "        productos.sort((a, b) -> a.precio() < b.precio() ? -1 : 0);", porque: "Nunca devuelve positivo: `a` y `b` pueden ir antes y a la vez empatar. El resultado depende de cómo vengan."),
+    (texto: "        productos.sort((a, b) -> (int) (a.precio() * 10 - b.precio() * 10));", porque: "Aleja el problema sin quitarlo: 2.90 y 2.95 siguen empatando."),
   ),
   pistas: ("¿Qué da `(int) (2.90 - 2.10)`?", "Prueba con precios que se diferencien en céntimos."),
   explicacion: "Al convertir a `int`, una diferencia de menos de 1 € se queda en 0: «empate», y se quedan como estaban. Con precios enteros no se ve. Nunca compares decimales restando.")
