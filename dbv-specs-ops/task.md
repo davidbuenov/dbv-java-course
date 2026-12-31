@@ -35,7 +35,8 @@
 - [ ] Probar la app a mano en Mac, Windows y Linux — RNF-01
 - [ ] `--autoprueba` termina con código 0 aunque falle, contra lo que dice `autoprueba.rs`; el CI ya mira el informe (REQ-08)
 - [x] Fuentes de Temurin adjuntas a la 0.1.0; repetir en cada versión (`docs/PUBLICACION.md`) — licencia
-- [ ] Homebrew: tap `homebrew-dbv-java-course`, según `docs/PUBLICACION.md` — REQ-24
+- [x] Homebrew: tap `homebrew-dbv-java-course`; su CI instala, autoprueba y desinstala — REQ-24
+- [ ] AppImage: `linuxdeploy` no encuentra `libjvm.so` del Java incluido (el `.deb` sí funciona en CI) — REQ-08
 - [ ] Windows: MSIX y Microsoft Store, en el PC del autor
 - [ ] Firma y notarización de Mac (cuenta de Apple Developer), opcional
 

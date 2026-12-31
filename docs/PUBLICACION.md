@@ -23,7 +23,7 @@ xattr -cr "/Applications/DBV Java desde Cero.app"
 
 Para actualizar: `brew upgrade --cask dbv-java-course` y otra vez la segunda orden.
 
-**Sin comprobar:** la instalación con `brew` de principio a fin, porque aún no hay Release.
+El CI del tap instala el cask en un Mac limpio, pasa la autoprueba y lo desinstala en cada cambio. **Sin comprobar:** `brew upgrade`, hasta que haya una segunda versión.
 
 ## Windows
 
