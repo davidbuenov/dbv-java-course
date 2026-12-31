@@ -48,7 +48,7 @@ export const CONCEPTOS = {
   'listas': /\b(?:Array)?List\s*</,
   'enum': /\benum\s+\p{L}/u,
   'record': /\brecord\s+\p{Lu}/u,
-  'tostring': /\btoString\s*\(/,
+  'tostring': /(?<!\bArrays\.)\btoString\s*\(/,
   'herencia': /\bextends\b/,
   'super': /\bsuper\b/,
   'override': /@Override\b/,

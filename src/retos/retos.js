@@ -192,7 +192,7 @@
       const lineas = (bloque.codigo || '').replace(/\n$/, '').split('\n').length;
       if (bloque.respuesta && 'compila' in bloque.respuesta) {
         const grupo = el('fieldset');
-        grupo.append(el('legend', '', bloque.enunciado));
+        grupo.append(conCodigo(el('legend'), bloque.enunciado));
         for (const valor of ['compila', 'no-compila']) {
           const etiqueta = el('label');
           const radio = el('input');
@@ -278,7 +278,7 @@
       const esRespuesta = ['predecir', 'senalar'].includes(bloque.modalidad) && bloque.respuesta;
       // En predecir/compila el enunciado es la leyenda del grupo de opciones; en los demás, un párrafo.
       const piezas = { el, boton, conCodigo, codigoConLineas, pistas, nuevoId, t: o.t, ejecutar: o.ejecutar, progreso: o.progreso, anotar: (bien) => anotarIntento(bloque, seccion, bien), avisar: (tipo) => o.alEvento?.(tipo) };
-      if (bloque.enunciado && !(esRespuesta && 'compila' in bloque.respuesta)) seccion.append(conCodigo(el('p'), bloque.enunciado));
+      if (bloque.enunciado && !(esRespuesta && 'compila' in bloque.respuesta)) seccion.append(conCodigo(el('p', 'reto-enunciado'), bloque.enunciado));
       if (bloque.codigo) seccion.append(codigoConLineas(bloque.codigo));
       estadoResuelto(seccion, bloque.id);
       if (bloque.tipo === 'ejercicio' || (bloque.modalidad === 'arreglar' && bloque.tests)) conCodigoYSolucion(bloque, seccion);
