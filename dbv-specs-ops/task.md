@@ -33,6 +33,7 @@
 - [ ] Normas de uso de la marca «Java» de Oracle — D6
 - [ ] Lista manual de `docs/ACCESIBILIDAD.md`, con lectores de pantalla — RNF-03
 - [ ] Probar la app a mano en Mac, Windows y Linux — RNF-01
+- [ ] `--autoprueba` termina con código 0 aunque falle, contra lo que dice `autoprueba.rs`; el CI ya mira el informe (REQ-08)
 - [x] Fuentes de Temurin adjuntas a la 0.1.0; repetir en cada versión (`docs/PUBLICACION.md`) — licencia
 - [ ] Homebrew: tap `homebrew-dbv-java-course`, según `docs/PUBLICACION.md` — REQ-24
 - [ ] Windows: MSIX y Microsoft Store, en el PC del autor
