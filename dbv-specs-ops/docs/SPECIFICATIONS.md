@@ -29,7 +29,7 @@ Conocimiento de partida en `docs/conocimiento/` (raíz del proyecto). Lo marcado
 ### Contenido
 - [ ] **REQ-01 · Temario:** capítulos de `docs/conocimiento/02-temario.md`. La v1 incluye del 0 al 13 (D1). *Aceptación:* las 289 diapositivas de teoría tienen capítulo asignado o están marcadas como no aplicables.
 - [ ] **REQ-02 · Desde cero:** ningún capítulo usa algo que no se haya explicado antes, salvo aviso expreso. *Aceptación:* cada capítulo declara lo que enseña y lo que necesita, y una comprobación automática detecta los saltos.
-- [ ] **REQ-03 · Revisión del autor:** cada capítulo nace como `borrador` y solo se publica cuando el autor lo aprueba. *Aceptación:* la construcción de publicación excluye los borradores.
+- [ ] **REQ-03 · Revisión del autor:** cada capítulo nace como `borrador` y solo se publica cuando el autor lo aprueba. El estado está en `curso/estado.json` y no se enseña en la app (decisión del autor, 2026-12-31). *Aceptación:* la construcción de publicación excluye los borradores.
 - [ ] **REQ-04 · Fuente en Typst:** la teoría se escribe con bloques semánticos; el código es Java en ficheros propios. *Aceptación:* añadir un capítulo no exige tocar el código de la app.
 - [ ] **REQ-05 · Memoria visible:** diagramas paso a paso de pila y montón, con la dirección de cada objeto. *Aceptación:* dos referencias al mismo objeto muestran la misma dirección; se avanza y retrocede; hay alternativa textual.
 - [ ] **REQ-06 · Diseño antes que código:** desde el bloque 2, cada proyecto pide primero clases y responsabilidades. *Aceptación:* el editor muestra el diseño que el alumno escribió.
@@ -56,7 +56,7 @@ Conocimiento de partida en `docs/conocimiento/` (raíz del proyecto). Lo marcado
 
 ### Heredado del curso de Rust
 Vino con la base de código y funciona. **Por validar por el autor:** si algo sobra, se quita.
-- [ ] **REQ-21 · Personajes:** el Profesor Rust y Baby Rust reaccionan a lo que pasa en el curso (D7). Se pueden dejar quietos u ocultar. *Aceptación:* no tapan el texto y empiezan quietos si el sistema pide menos movimiento.
+- [ ] **REQ-21 · Personajes:** el Profesor Rust y Baby Rust reaccionan a lo que pasa en el curso (D7). Se pueden dejar quietos u ocultar. Sus bocadillos pueden tapar el texto unos segundos (decisión del autor, 2026-12-31). *Aceptación:* los bocadillos se van solos y los personajes empiezan quietos si el sistema pide menos movimiento.
 - [ ] **REQ-22 · Repasar y comparar:** un reto fallado vuelve a proponerse pasados unos días, y un ejercicio resuelto se puede comparar con la solución del curso.
 - [ ] **REQ-23 · Herramientas del curso para la IA:** un agente conectado puede buscar en el curso, abrir capítulos y proponer ejercicios. *Aceptación:* nunca ejecuta código; lo que propone queda marcado como suyo.
 

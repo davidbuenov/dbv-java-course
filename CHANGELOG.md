@@ -5,7 +5,7 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 ## [Sin publicar]
 
 ### Añadido
-- Curso completo en borrador: capítulos 0 a 29, apéndices y glosario de 85 términos. Ningún capítulo está aprobado por el autor (REQ-01, REQ-03).
+- Curso completo en borrador: capítulos 0 a 29, apéndices y glosario de 85 términos. En revisión por el autor (REQ-01, REQ-03).
 - App de escritorio con Java 25 incluido, editor de varios ficheros, entrada por teclado y ficheros (REQ-08 a REQ-11).
 - Retos nuevos: «¿Te fías de la IA?», romper, modelar y repartir (REQ-14 a REQ-16).
 - Errores de Java explicados en español, con enlace al capítulo (REQ-12).

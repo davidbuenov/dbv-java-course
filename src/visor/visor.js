@@ -143,9 +143,7 @@
           const item = document.createElement('li');
           const boton = document.createElement('button');
           boton.type = 'button';
-          const marcas = [o.progreso?.visitado(c.id) ? o.t('visor.visitado') : null, c.estado === 'borrador' ? o.t('visor.borrador') : null].filter(Boolean);
-          const nombre = conNumero(c);
-          boton.textContent = marcas.length ? `${nombre} (${marcas.join(', ')})` : nombre;
+          boton.textContent = o.progreso?.visitado(c.id) ? `${conNumero(c)} (${o.t('visor.visitado')})` : conNumero(c);
           boton.dataset.capitulo = c.id;
           if (c.id === actual) boton.setAttribute('aria-current', 'page');
           boton.addEventListener('click', () => abrir(c.id));
@@ -572,7 +570,6 @@
             const b = boton('portada__capitulo', '', c.id);
             b.append(el('span', 'portada__num', c.numero === null || c.numero === undefined ? '·' : String(c.numero).padStart(2, '0')), el('span', 'portada__nombre', c.titulo));
             if (o.progreso?.visitado(c.id)) b.append(el('span', 'portada__marca', o.t('visor.visitado')));
-            if (c.estado === 'borrador') b.append(el('span', 'portada__marca', o.t('visor.borrador')));
             li.append(b);
             lista.append(li);
           }

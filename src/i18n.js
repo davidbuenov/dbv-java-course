@@ -293,7 +293,6 @@
       "menu.personajes.fijos": "Quietos",
       "menu.personajes.ocultos": "Ocultos",
       "visor.visitado": "visitado",
-      "visor.borrador": "borrador",
       "visor.navegar": "Navegar entre capítulos",
       "visor.anterior": "Anterior",
       "visor.siguiente": "Siguiente",

@@ -6,7 +6,7 @@
 
 Es una aplicación de escritorio para Windows, macOS y Linux. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
 
-**Estado: borrador en desarrollo.** Ningún capítulo está aprobado todavía por el autor. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
+**Estado: en revisión por el autor.** El estado de cada capítulo está en `curso/estado.json`. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
 
 ## Qué tiene
 

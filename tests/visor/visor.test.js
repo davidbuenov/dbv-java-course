@@ -293,12 +293,14 @@ describe('progreso en el visor (REQ-19)', () => {
     expect(botones).toEqual(['Ejemplo (visor.visitado)', 'Dos']);
   });
 
-  it('marca los borradores en el índice y no los capítulos revisados (REQ-03)', async () => {
+  it('el estado de revisión no se enseña al alumno, ni en el índice ni en la portada (REQ-03)', async () => {
     const ficheros = { ...FICHEROS, 'curso/indice.json': JSON.stringify({ idiomas: { es: [{ id: 'ej', titulo: 'Ejemplo', estado: 'borrador' }, { id: 'dos', titulo: 'Dos', estado: 'revisado' }] } }) };
     montar(ficheros, falso());
     await visor.cargarIndice();
     const botones = [...document.querySelectorAll('#indice button')].map((b) => b.textContent);
-    expect(botones).toEqual(['Ejemplo (visor.visitado, visor.borrador)', 'Dos']);
+    expect(botones).toEqual(['Ejemplo (visor.visitado)', 'Dos']);
+    visor.abrirPortada();
+    expect(document.querySelector('#capitulo').textContent).not.toMatch(/borrador/i);
   });
 
   describe('glosario buscable (REQ-20)', () => {
