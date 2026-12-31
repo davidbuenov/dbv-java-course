@@ -34,7 +34,9 @@
 - [ ] Lista manual de `docs/ACCESIBILIDAD.md`, con lectores de pantalla — RNF-03
 - [ ] Probar la app a mano en Mac, Windows y Linux — RNF-01
 - [ ] Publicar las fuentes de Temurin junto a cada versión — licencia
-- [ ] Firma, notarización de Mac y MSIX de la v1
+- [ ] Homebrew: tap `homebrew-dbv-java-course`, según `docs/PUBLICACION.md` — REQ-24
+- [ ] Windows: MSIX y Microsoft Store, en el PC del autor
+- [ ] Firma y notarización de Mac (cuenta de Apple Developer), opcional
 
 ## 📚 Ciclos cerrados
 

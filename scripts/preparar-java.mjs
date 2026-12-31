@@ -43,6 +43,11 @@ export function permitirEscritura(carpeta) {
   }
 }
 
+/** En Windows, el `tar` del sistema: el de Git Bash no abre `.zip` y toma la unidad `D:` por un servidor. */
+export function rutaTar(plataforma = process.platform, entorno = process.env) {
+  return plataforma === 'win32' ? `${entorno.SystemRoot ?? 'C:\\Windows'}\\System32\\tar.exe` : 'tar';
+}
+
 async function pedir(url) {
   const respuesta = await fetch(url);
   if (!respuesta.ok) throw new Error(`${url}: HTTP ${respuesta.status}`);
@@ -66,7 +71,7 @@ async function descargarJdk() {
   const jdk = join(destino, 'jdk');
   rmSync(jdk, { recursive: true, force: true });
   mkdirSync(jdk);
-  execFileSync('tar', ['-xf', fichero, '-C', jdk, '--strip-components=1'], { stdio: 'inherit' });
+  execFileSync(rutaTar(), ['-xf', fichero, '-C', jdk, '--strip-components=1'], { stdio: 'inherit' });
   return so === 'mac' ? join(jdk, 'Contents', 'Home') : jdk;
 }
 

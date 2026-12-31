@@ -11,6 +11,7 @@
     "revisar": "node scripts/curso/revisar.mjs",
     "curso:publicacion": "node scripts/curso/construir.mjs --publicacion",
     "evals:tutor": "node scripts/evals/tutor.mjs",
+    "cask": "node scripts/publicar/cask.mjs",
     "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib",
     "test:ai": "vitest run",
     "test:e2e": "node scripts/e2e/run-all.mjs",

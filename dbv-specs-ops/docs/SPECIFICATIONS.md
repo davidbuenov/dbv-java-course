@@ -60,6 +60,9 @@ Vino con la base de código y funciona. **Por validar por el autor:** si algo so
 - [ ] **REQ-22 · Repasar y comparar:** un reto fallado vuelve a proponerse pasados unos días, y un ejercicio resuelto se puede comparar con la solución del curso.
 - [ ] **REQ-23 · Herramientas del curso para la IA:** un agente conectado puede buscar en el curso, abrir capítulos y proponer ejercicios. *Aceptación:* nunca ejecuta código; lo que propone queda marcado como suyo.
 
+### Distribución
+- [ ] **REQ-24 · Mac con Homebrew:** además del `.dmg`, se instala y se actualiza con `brew` desde un tap propio (petición del autor, 2026-12-31). *Aceptación:* el cask se genera del `.dmg` publicado, pasa `brew style` y se instala sin avisos de obsolescencia.
+
 ### No funcionales
 - [ ] **RNF-01 · Plataformas:** Windows, macOS y Linux.
 - [ ] **RNF-02 · Sin conexión:** todo funciona sin red, salvo la IA en la nube.

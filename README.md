@@ -35,7 +35,7 @@ npm run tauri dev   # abre la app
 | `npm run test:ai` | La interfaz y las herramientas del curso |
 | `npm run test:e2e` | La interfaz en un navegador, con accesibilidad |
 
-`npm run tauri build` genera el instalador.
+`npm run tauri build` genera el instalador. Cómo se publica: [docs/PUBLICACION.md](docs/PUBLICACION.md).
 
 ## Documentos
 
