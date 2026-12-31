@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-41, RNF-06
+// @spec REQ-21, RNF-06
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -20,7 +20,7 @@ const tamano = (ruta) => {
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 };
 
-describe('Baby Rust como logo (REQ-41)', () => {
+describe('Baby Rust como logo (REQ-21)', () => {
   it('los iconos salen de los renders de Baby Rust a 1024 px', () => {
     expect(tamano('src-tauri/icons/fuente/baby-cara.png')).toEqual([1024, 1024]);
     expect(tamano('src-tauri/icons/fuente/baby-cuerpo.png')).toEqual([1024, 1024]);

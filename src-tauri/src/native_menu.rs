@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// Parte PURA y multiplataforma (REQ-44): los tipos que llegan del frontend (`src/ui/nativeMenu.js`), la limpieza de lo
+// Parte PURA y multiplataforma (RNF-01): los tipos que llegan del frontend (`src/ui/nativeMenu.js`), la limpieza de lo
 // que llega y la huella de la estructura. Pintar el menú con Tauri vive en `macos_menu.rs`. Portado de DBV Typst
 // Editor (RF-125) y DBV Markdown Reader (RF-65): `dbv-specs-ops/docs/NATIVE_DESKTOP_APPS.md` §6 punto 10.
 
@@ -59,7 +59,7 @@ fn valid_id(id: &str) -> bool {
 
 /// Limpia lo que llega del frontend: ids únicos y seguros, tipos conocidos, textos planos y topes de tamaño.
 ///
-/// @spec REQ-44
+/// @spec RNF-01
 pub fn sanitize(spec: NativeMenuSpec) -> NativeMenuSpec {
     let mut seen = std::collections::HashSet::new();
     let mut menus = Vec::new();
@@ -107,7 +107,7 @@ pub struct NativeMenuState(pub std::sync::Mutex<Option<NativeMenuSpec>>);
 /// Publica en la barra de macOS el menú que describe el frontend. En las demás plataformas no hace nada: el comando
 /// existe en todas para que el frontend no tenga que distinguirlas.
 ///
-/// @spec REQ-44
+/// @spec RNF-01
 #[tauri::command]
 pub fn set_native_menu(app: tauri::AppHandle, state: tauri::State<'_, NativeMenuState>, spec: NativeMenuSpec) -> Result<(), String> {
     #[cfg(target_os = "macos")]

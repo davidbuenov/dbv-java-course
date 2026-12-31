@@ -108,7 +108,7 @@ describe('enlaces de la teoría', () => {
   });
 });
 
-describe('visor (lo que la IA consulta, REQ-29)', () => {
+describe('visor (lo que la IA consulta, REQ-23)', () => {
   const textoTeoria = (titulo, cuerpo) => `<h2>${titulo}</h2><p>${cuerpo}</p>`;
   const ficheros = () => ({
     ...FICHEROS,
@@ -440,7 +440,7 @@ describe('portada', () => {
     expect(barras[0].value).toBe(1);
   });
 
-  it('«Repasar» agrupa por capítulo lo que toca repasar, abre el reto y se puede vaciar (REQ-36)', async () => {
+  it('«Repasar» agrupa por capítulo lo que toca repasar, abre el reto y se puede vaciar (REQ-22)', async () => {
     let pendientes = [{ id: 'ej-r1', capitulo: 'ej', paso: 0 }, { id: 'x', capitulo: 'otro-idioma', paso: 0 }];
     const progreso = { visitar: () => {}, visitado: () => false, resumen: () => ({ hechos: 0, total: 0 }), paraRepasar: () => pendientes, vaciarRepaso: vi.fn(() => { pendientes = []; visor.actualizarProgreso(); return true; }) };
     montar(FICHEROS, progreso, { conPortada: true });

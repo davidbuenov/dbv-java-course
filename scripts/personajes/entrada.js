@@ -12,7 +12,7 @@
 // Ahorro: no hay bucle continuo. Se dibuja a 30 fps como mucho mientras alguien se mueve; tras `reposoMs` sin
 // reacciones, los dos se quedan quietos y no se dibuja nada hasta la siguiente. Con la ventana oculta, nada.
 //
-// @spec REQ-39
+// @spec REQ-21
 
 import { AnimationMixer, Box3, Clock, DirectionalLight, HemisphereLight, LoopOnce, LoopRepeat, PerspectiveCamera, Scene, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

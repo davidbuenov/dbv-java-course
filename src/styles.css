@@ -30,7 +30,7 @@
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* Texto corrido de las tarjetas: serif, como el cuerpo de la teoría compilada con Typst. */
   --font-lectura: 'Charter', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Libertinus Serif', Cambria, Georgia, serif;
-  --marca: #b7410e; /* el óxido de Rust: solo para detalles decorativos, nunca para texto */
+  --marca: #b7410e; /* el óxido de los personajes: solo para detalles decorativos, nunca para texto */
   --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
   --status-error: #cf222e;
   --transition: 120ms ease;
@@ -179,7 +179,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid transparent; bord
 
 /* Menús desplegables (Herramientas, Preferencias). */
 .header-menu { position: relative; }
-/* En macOS, «Herramientas» y «Preferencias» viven en la barra del sistema (src/ui/nativeMenu.js, REQ-44). */
+/* En macOS, «Herramientas» y «Preferencias» viven en la barra del sistema (src/ui/nativeMenu.js, RNF-01). */
 body.native-menus .topbar .header-menu { display: none; }
 .menu-button { min-height: 30px; padding: 0 10px; font-size: 12.5px; background: transparent; border-color: transparent; box-shadow: none; color: var(--text-primary); }
 .menu-button:hover:not(:disabled), .menu-button[aria-expanded='true'] { background: var(--bg-tertiary); border-color: transparent; box-shadow: none; }
@@ -289,7 +289,7 @@ body.arrastrando iframe, body.arrastrando .cm-editor { pointer-events: none; }
 .contenido { padding: 22px 28px 64px; }
 /* El zoom del contenido ensancha la página (se desplaza en horizontal si hace falta); las tarjetas escalan con `zoom`. */
 /* El hueco que sobra va primero a la izquierda, hasta dejar sitio al Profesor Rust y a Baby Rust (abajo a la izquierda),
-   luego a la derecha; con sitio de sobra para los dos lados, centrada. (REQ-39) */
+   luego a la derecha; con sitio de sobra para los dos lados, centrada. (REQ-21) */
 .capitulo {
   --ancho-capitulo: calc(min(100% - var(--reserva-personajes), 820px) * var(--z)); /* nunca debajo de los personajes */
   --reserva-personajes: 206px; /* escena de 210 px a 12 px del borde, más un respiro, menos el relleno de .contenido */
@@ -491,18 +491,18 @@ body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)
 .about-fuentes a { text-decoration: underline; }
 .about-fuentes { padding-left: 1.2em; }
 
-/* Entrada por teclado del programa en marcha (REQ-22) y aviso de crates (REQ-23). */
+/* Entrada por teclado del programa en marcha (REQ-10). */
 .practica-entrada { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .practica-entrada label { font-weight: 600; font-size: 0.9em; }
 .practica-entrada input { flex: 1 1 12em; min-height: 2.4em; padding: 0 10px; font-family: var(--font-mono, monospace); }
 .practica-entrada__ayuda { flex-basis: 100%; margin: 0; font-size: 0.8em; color: var(--text-muted); }
 #ai-confirm-text { white-space: pre-line; }
 
-/* Código que propone la IA (REQ-29): se dice quién lo escribió y que hay que leerlo antes de ejecutarlo. */
+/* Código que propone la IA (REQ-23): se dice quién lo escribió y que hay que leerlo antes de ejecutarlo. */
 .practica-aviso-ia { margin: 0 0 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.4; color: var(--text-primary); background: color-mix(in srgb, var(--accent) 12%, var(--bg-secondary)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: var(--radius); }
 
 /* ---------------------------------------------------------------------------------------------------------------
-   Personajes: Profesor Rust y Baby Rust (src/personajes/personajes.js, REQ-39). Esquina inferior izquierda, sobre el
+   Personajes: Profesor Rust y Baby Rust (src/personajes/personajes.js, REQ-21). Esquina inferior izquierda, sobre el
    índice: no tapan ni el editor ni la consola. La escena no recibe el ratón; el bocadillo y el botón sí.
    --------------------------------------------------------------------------------------------------------------- */
 .personajes {
@@ -579,7 +579,7 @@ body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)
 }
 .personajes:hover .personajes-cerrar, .personajes-cerrar:focus-visible { opacity: 1; }
 
-/* Logo y portada con Baby Rust (REQ-41). */
+/* Logo y portada con Baby Rust (REQ-21). */
 .logo--baby { background: none; box-shadow: none; border-radius: 0; object-fit: contain; }
 .portada { position: relative; }
 .portada__mascota { position: absolute; top: 4px; right: 0; width: 180px; height: auto; pointer-events: none; }
@@ -589,11 +589,11 @@ body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)
 /* Con la ventana estrecha (o ampliada al 400 %) taparían el texto: se ocultan. Los resultados siguen con icono y texto (REQ-13). */
 @media (max-width: 760px) { .portada__mascota, .personajes { display: none; } .capitulo { --reserva-personajes: 0px; } }
 
-/* Errores del compilador que se pueden pulsar (REQ-32) */
+/* Errores del compilador que se pueden pulsar (REQ-12) */
 
-/* Clippy al resolver (REQ-33) */
+/* Tras resolver un ejercicio (REQ-22) */
 
-/* Comparar con la solución (REQ-34): marca con símbolo y texto, no solo color */
+/* Comparar con la solución (REQ-22): marca con símbolo y texto, no solo color */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .practica-comparar { margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary); }
 .practica-comparar.hidden { display: none; }
@@ -609,7 +609,7 @@ body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)
 .comparar__puesta { background: color-mix(in srgb, var(--status-success, #1a7f37) 16%, transparent); }
 .comparar__vacia { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--border) 4px 5px); opacity: 0.5; }
 
-/* Ejercicio propuesto por la IA (REQ-37) */
+/* Ejercicio propuesto por la IA (REQ-23) */
 .reto-enunciado { white-space: pre-line; }
 .practica-enunciado { margin: 4px 0 8px; padding: 8px 10px; white-space: pre-wrap; background: var(--accent-subtle, var(--bg-secondary)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 6px; }
 .practica-enunciado.hidden { display: none; }

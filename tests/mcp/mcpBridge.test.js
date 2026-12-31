@@ -8,7 +8,7 @@
 // Con un visor, un editor y un progreso falsos: lo que se prueba es qué hace cada herramienta con la interfaz y, sobre
 // todo, lo que NO hace (ejecutar, pisar el código del alumno sin preguntar, abrir lo que no existe).
 //
-// @spec REQ-29
+// @spec REQ-23
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -99,7 +99,7 @@ describe('navegar', () => {
 });
 
 describe('editor', () => {
-  it('muestra un programa como código de la IA y NO lo ejecuta (REQ-29)', async () => {
+  it('muestra un programa como código de la IA y NO lo ejecuta (REQ-23)', async () => {
     const r = await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'class A {}' });
     expect(r).toMatchObject({ mostrado: true, ejecutado: false });
     expect(practica.abrir).toHaveBeenCalledWith(expect.objectContaining({ titulo: 'Primos', codigo: 'class A {}', origen: 'ia' }));
@@ -205,7 +205,7 @@ describe('seguridad', () => {
   });
 });
 
-describe('personajes (REQ-43)', () => {
+describe('personajes (REQ-21)', () => {
   it('sin personajes, lo dice en vez de fallar', async () => {
     expect((await puente.atender('conocer_personajes', {})).visibles).toBe(false);
     expect((await puente.atender('animar_personaje', { quien: 'baby', animacion: 'laugh_01' })).hecho).toBe(false);

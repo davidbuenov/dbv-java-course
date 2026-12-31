@@ -1,0 +1,108 @@
+# Empaqueta la app en los tres sistemas y comprueba que, ya instalada y sin red, compila y ejecuta Java con el que lleva
+# dentro. No crea ninguna Release ni firma nada.
+# @spec REQ-08, REQ-11, RNF-01, RNF-02, RNF-05
+name: app
+
+on:
+  push:
+    branches: [master, v1]
+    paths: ["src/**", "src-tauri/**", "scripts/preparar-java.mjs", "package*.json", ".github/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ./.github/actions/typst
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils xvfb
+      - run: npm ci --ignore-scripts
+      - run: npm run java
+      - run: npm run curso
+      - run: npm test
+      - run: npx tauri build --bundles deb
+      # TMPDIR se pone después de xvfb-run: con espacios, xvfb-run no crea su fichero de autorización.
+      - name: Probar el .deb instalado, sin red y con una carpeta temporal con espacios y tildes
+        run: |
+          sudo apt-get install -y ./src-tauri/target/release/bundle/deb/*.deb
+          mkdir -p "salida/Año ñ"
+          sudo unshare -n -- sudo -u "$USER" env -u JAVA_HOME xvfb-run -a env TMPDIR="$PWD/salida/Año ñ" dbv-java-course --autoprueba "$PWD/salida/deb.json"
+          cat salida/deb.json
+          grep -q '"incluido": true' salida/deb.json
+      - name: Empaquetar y probar el .AppImage
+        if: success() || failure()
+        run: |
+          npx tauri build --bundles appimage --verbose
+          app=$(ls "$PWD"/src-tauri/target/release/bundle/appimage/*.AppImage)
+          mkdir -p salida
+          sudo unshare -n -- sudo -u "$USER" env -u JAVA_HOME APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a "$app" --autoprueba "$PWD/salida/appimage.json"
+          cat salida/appimage.json
+          grep -q '"incluido": true' salida/appimage.json
+      - name: Tamaño (máximo 100 MB)
+        if: always()
+        run: |
+          find src-tauri/target/release/bundle \( -name '*.deb' -o -name '*.AppImage' \) -exec ls -l {} +
+          test -z "$(find src-tauri/target/release/bundle \( -name '*.deb' -o -name '*.AppImage' \) -size +100M)"
+
+  escritorio:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: windows-latest, formato: nsis }
+          - { sistema: macos-latest, formato: app }
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ./.github/actions/typst
+      - run: npm ci --ignore-scripts
+      - run: npm run java
+      - run: npm run curso
+      - name: Ejecutor, con una carpeta temporal con espacios y tildes
+        run: |
+          mkdir -p "$RUNNER_TEMP/José María ñ"
+          if [ "$RUNNER_OS" = Windows ]; then export TEMP="$(cygpath -w "$RUNNER_TEMP/José María ñ")"; export TMP="$TEMP"; else export TMPDIR="$RUNNER_TEMP/José María ñ"; fi
+          npm test
+      - run: npx tauri build --bundles ${{ matrix.formato }}
+      - name: Probar la app empaquetada
+        run: |
+          mkdir -p salida
+          if [ "$RUNNER_OS" = Windows ]; then
+            instalador=$(ls src-tauri/target/release/bundle/nsis/*.exe)
+            "$instalador" //S "//D=$(cygpath -w "$RUNNER_TEMP")\\instalada"
+            app="$RUNNER_TEMP/instalada/dbv-java-course.exe"
+          else
+            app="$(ls -d src-tauri/target/release/bundle/macos/*.app)/Contents/MacOS/dbv-java-course"
+          fi
+          env -u JAVA_HOME "$app" --autoprueba "$PWD/salida/app.json"
+          cat salida/app.json
+          grep -q '"incluido": true' salida/app.json

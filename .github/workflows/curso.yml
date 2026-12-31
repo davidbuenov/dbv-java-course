@@ -1,0 +1,39 @@
+# Comprueba el curso con el mismo Java que lleva la app: ejercicios, retos, orden de los conceptos e interfaz.
+# @spec REQ-02, REQ-12, REQ-13, REQ-15, REQ-16, RNF-03
+name: curso
+
+on:
+  push:
+    branches: [master, v1]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest # trae Microsoft Edge, que usan los bancos de interfaz
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: ./.github/actions/typst
+      - run: npm ci --ignore-scripts
+      - run: npm run java
+      - run: npm run curso
+      - name: Los ejemplos, ejercicios y retos hacen lo que dicen
+        run: npm run verificar
+      - name: Nada se usa antes de explicarlo
+        run: npm run revisar
+      - run: npm run test:ai
+      - name: Interfaz y accesibilidad
+        run: npm run test:e2e

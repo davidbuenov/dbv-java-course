@@ -19,7 +19,7 @@
 //   · fotogramas redundantes fuera (tolerancia 1e-3), rotaciones en enteros de 16 bits normalizados (glTF lo permite
 //     para `rotation` y three.js lo lee; la mitad de peso, error < 0,003°) y texturas a `--tam` px como máximo.
 //
-// @spec REQ-39, RNF-06
+// @spec REQ-21, RNF-06
 
 import { NodeIO } from '@gltf-transform/core';
 import { dedup, prune, resample, textureCompress } from '@gltf-transform/functions';

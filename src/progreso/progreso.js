@@ -10,7 +10,7 @@
 // el progreso solo informa. Se puede borrar entero. Los identificadores de capítulos y retos son iguales en todos
 // los idiomas, así que el progreso se comparte al cambiar de idioma.
 //
-// Versión 2 (REQ-36): añade `repaso`, los retos fallados que vuelven a la portada pasados 1, 3, 7 y 14 días. Un
+// Versión 2 (REQ-22): añade `repaso`, los retos fallados que vuelven a la portada pasados 1, 3, 7 y 14 días. Un
 // progreso de la versión 1 se lee igual, con el repaso vacío, y se guarda como versión 2 en el siguiente cambio.
 //
 // Exportar e importar: `paquete()` da el texto del fichero (progreso + preferencias) y `leerPaquete(texto)`

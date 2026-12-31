@@ -54,6 +54,12 @@ Conocimiento de partida en `docs/conocimiento/` (raíz del proyecto). Lo marcado
 - [ ] **REQ-19 · Progreso local:** capítulos, retos y último código, sin cuentas. *Aceptación:* sobrevive a cerrar y actualizar la app.
 - [ ] **REQ-20 · Navegación libre:** nada se bloquea; se avisa de lo que conviene saber antes.
 
+### Heredado del curso de Rust
+Vino con la base de código y funciona. **Por validar por el autor:** si algo sobra, se quita.
+- [ ] **REQ-21 · Personajes:** el Profesor Rust y Baby Rust reaccionan a lo que pasa en el curso (D7). Se pueden dejar quietos u ocultar. *Aceptación:* no tapan el texto y empiezan quietos si el sistema pide menos movimiento.
+- [ ] **REQ-22 · Repasar y comparar:** un reto fallado vuelve a proponerse pasados unos días, y un ejercicio resuelto se puede comparar con la solución del curso.
+- [ ] **REQ-23 · Herramientas del curso para la IA:** un agente conectado puede buscar en el curso, abrir capítulos y proponer ejercicios. *Aceptación:* nunca ejecuta código; lo que propone queda marcado como suyo.
+
 ### No funcionales
 - [ ] **RNF-01 · Plataformas:** Windows, macOS y Linux.
 - [ ] **RNF-02 · Sin conexión:** todo funciona sin red, salvo la IA en la nube.
@@ -73,7 +79,7 @@ App Tauri derivada del curso de Rust, con lo específico del lenguaje aislado y 
 
 ## 🚫 5. Fuera de Alcance (v1)
 
-- Capítulos 14 a 29 y la ampliación.
+- Capítulos 14 a 29. Escritos en borrador por D10; se publican cuando el autor los apruebe.
 - Versión web, cuentas, notas y envío de resultados a Moodle.
 - Enunciados o soluciones de las prácticas evaluables.
 - Interfaces gráficas en Java, bases de datos y Spring.

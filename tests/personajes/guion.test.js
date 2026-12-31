@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-39, REQ-43
+// @spec REQ-21
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -17,7 +17,7 @@ cargar('src/personajes/personajes.js');
 const { GUION, director, elegir, EVENTOS } = window.DBVGuion;
 const { CLIPS, create } = window.DBVPersonajes;
 
-describe('guion (REQ-39)', () => {
+describe('guion (REQ-21)', () => {
   it('cada evento tiene a los dos, con animaciones que existen y al menos tres frases', () => {
     for (const evento of EVENTOS) {
       for (const quien of ['rust', 'baby']) {
@@ -57,7 +57,7 @@ describe('guion (REQ-39)', () => {
 
 });
 
-describe('personajes: dos bocadillos y lo que pide la IA (REQ-39, REQ-43)', () => {
+describe('personajes: dos bocadillos y lo que pide la IA (REQ-21)', () => {
   let p; let contenedor;
   const t = (clave) => ({ 'personajes.nombre.rust': 'Profesor Rust', 'personajes.nombre.baby': 'Baby Rust' })[clave] ?? clave;
   const almacen = () => { const m = new Map([['dbv-java-course.personajes', 'fijos']]); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -97,7 +97,7 @@ describe('personajes: dos bocadillos y lo que pide la IA (REQ-39, REQ-43)', () =
   });
 });
 
-describe('modo inicial (REQ-39, WCAG 2.2.2)', () => {
+describe('modo inicial (REQ-21, WCAG 2.2.2)', () => {
   const { elegirModo } = window.DBVPersonajes;
   it('empiezan animados; con «reducir movimiento» o sin WebGL, quietos; lo guardado por el alumno manda', () => {
     expect(elegirModo({ guardado: null, reducido: false, webgl: true })).toBe('animados');

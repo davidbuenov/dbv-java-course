@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Servidor MCP: pegamento con la ventana de Tauri (REQ-29)
+// dbv-java-course — Servidor MCP: pegamento con la ventana de Tauri (REQ-23)
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -10,7 +10,7 @@
 //   · de comprobación → `rustc` o clippy, sin ejecutar el programa (`runner::check_code`).
 // Al cerrar la aplicación se borra el fichero de descubrimiento (testigo y canal) para que no quede un testigo viejo.
 //
-// @spec REQ-29
+// @spec REQ-23
 
 use std::path::Path;
 use std::sync::Arc;

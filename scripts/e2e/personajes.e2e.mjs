@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// Personajes (REQ-39) en Chromium con Tauri simulado: la escena 3D carga los dos GLB y dibuja, reaccionan a un
+// Personajes (REQ-21) en Chromium con Tauri simulado: la escena 3D carga los dos GLB y dibuja, reaccionan a un
 // reto acertado, el bocadillo se anuncia, «ocultos» no carga three.js y sin WebGL salen las imágenes fijas.
 // Con E2E_FOTOS=<carpeta> guarda capturas para revisarlas a ojo.
 //

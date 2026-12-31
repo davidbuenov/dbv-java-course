@@ -11,7 +11,7 @@
 // región `aria-live` educada. Ningún resultado depende de ellos: retos y práctica siguen diciendo correcto o
 // incorrecto con icono y texto (REQ-13).
 //
-// @spec REQ-39, REQ-43
+// @spec REQ-21
 
 (function () {
   'use strict';
@@ -186,7 +186,7 @@
     /**
      * Lo que pide la IA (herramienta MCP `animar_personaje`): una animación de su lista y, si quiere, una frase corta.
      * El texto va siempre como texto (nunca HTML). Devuelve `{hecho, motivo?}`.
-     * @spec REQ-43
+     * @spec REQ-21
      */
     function actuar(quien, clip, texto = '') {
       let resultado = { hecho: true, modo };

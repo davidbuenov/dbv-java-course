@@ -181,7 +181,7 @@ Una cola dice en el código algo que una lista no dice: *aquí nadie se cuela*. 
 
 #dialogo(
   ("rust", [¿Qué hay en esta caja?]),
-  ("baby", "contento", [`Caja<Objeto>`. Cabe de todo.]),
+  ("baby", "contento", [`Caja<Object>`. Cabe de todo.]),
   ("rust", "duda", [Mete la mano y sácame un destornillador.]),
   ("baby", "susto", [¡Ay!]),
   ("rust", "contento", [Por eso se ponen etiquetas.]),

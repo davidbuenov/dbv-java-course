@@ -9,7 +9,7 @@
 // arbitrarias (`dialog:allow-save` o `fs:*`). La ventana solo manda el texto que se exporta y recibe el texto
 // importado; el formato y la versión los valida JS (`progreso.js`). Tope de 1 MB en los dos sentidos.
 //
-// @spec REQ-35
+// @spec REQ-19
 
 use std::path::{Path, PathBuf};
 

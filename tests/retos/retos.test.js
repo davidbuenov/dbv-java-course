@@ -49,7 +49,7 @@ describe('predecir ¿compila?', () => {
     expect(tarjeta.querySelectorAll('input[type=radio]').length).toBe(2);
   });
 
-  it('fallar mete el reto en el repaso con su capítulo y acertar lo hace avanzar (REQ-36)', () => {
+  it('fallar mete el reto en el repaso con su capítulo y acertar lo hace avanzar (REQ-22)', () => {
     Object.assign(o.progreso, { fallar: vi.fn(), acertar: vi.fn(), tocaRepasar: vi.fn(() => false) });
     o.capitulo = () => 'ownership';
     const tarjeta = montar(bloque);
@@ -62,7 +62,7 @@ describe('predecir ¿compila?', () => {
     expect(o.progreso.acertar).toHaveBeenCalledWith('r1');
   });
 
-  it('un reto que toca repasar lo dice en su estado (REQ-36)', () => {
+  it('un reto que toca repasar lo dice en su estado (REQ-22)', () => {
     Object.assign(o.progreso, { resuelto: vi.fn(() => true), tocaRepasar: vi.fn(() => true) });
     const tarjeta = montar(bloque);
     expect(tarjeta.querySelector('.reto-estado').textContent).toBe('retos.repasar');
@@ -134,7 +134,7 @@ describe('ejercicio y reto de arreglar', () => {
 
   it('«Abrir en el editor» manda el código inicial con sus tests y la solución', () => {
     clic(montar(ejercicio), 'retos.abrirEjercicio');
-    expect(o.abrirEjercicio).toHaveBeenCalledWith({ id: 'e1', titulo: 'Arregla', codigo: 'fn f() {}', tests: 'mod t {}', solucion: 'fn f() { 1 }', enunciado: 'Hazlo.', diseno: '' }); // la solución, para comparar al resolver (REQ-34)
+    expect(o.abrirEjercicio).toHaveBeenCalledWith({ id: 'e1', titulo: 'Arregla', codigo: 'fn f() {}', tests: 'mod t {}', solucion: 'fn f() { 1 }', enunciado: 'Hazlo.', diseno: '' }); // la solución, para comparar al resolver (REQ-22)
   });
 
   it('la solución no se enseña sin confirmar y, si se cancela, tampoco', async () => {

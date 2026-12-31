@@ -18,7 +18,7 @@
 //
 // IIFE y script clásico (NATIVE_DESKTOP_APPS.md §3). Expone `window.DBVMcp`.
 //
-// @spec REQ-29, REQ-37, REQ-43
+// @spec REQ-23, REQ-21
 
 (function () {
   'use strict';

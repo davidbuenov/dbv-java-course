@@ -9,12 +9,12 @@
 // Uso: npm run personajes:fotos (después de `npm run personajes` y `npm run vendor:personajes`).
 //
 // Renderiza con el Chromium del banco e2e la misma escena de three.js que usa la app (`src/vendor/personajes.js`):
-//   · src/personajes/poses/<quien>-<evento>.webp   una por reacción (modo «quietos» y sin WebGL, REQ-39)
-//   · curso/comun/personajes/<quien>-<gesto>.webp  caras para los diálogos de la teoría (REQ-40)
-//   · src-tauri/icons/fuente/baby-{cuerpo,cara}.png  1024 px para `npm run tauri icon` (REQ-41)
-//   · src/assets/logo-baby.webp y portada-baby.webp   cabecera y portada de la app (REQ-41)
+//   · src/personajes/poses/<quien>-<evento>.webp   una por reacción (modo «quietos» y sin WebGL, REQ-21)
+//   · curso/comun/personajes/<quien>-<gesto>.webp  caras para los diálogos de la teoría (REQ-21)
+//   · src-tauri/icons/fuente/baby-{cuerpo,cara}.png  1024 px para `npm run tauri icon` (REQ-21)
+//   · src/assets/logo-baby.webp y portada-baby.webp   cabecera y portada de la app (REQ-21)
 //
-// @spec REQ-39, REQ-40, REQ-41
+// @spec REQ-21
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Fase 0: descarga el JDK 25 y crea el Java reducido de la app
+// dbv-java-course — Descarga el JDK 25 y crea el Java reducido de la app
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops

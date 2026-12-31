@@ -15,7 +15,7 @@ pub mod runner;
 // `--autoprueba <salida.json>`: comprueba el Java de la app ya empaquetada y cierra (REQ-08).
 #[cfg(desktop)]
 pub mod autoprueba;
-// Servidor MCP de la app para el agente de IA (REQ-29): herramientas, canal local con la ventana y servidor por stdio.
+// Servidor MCP de la app para el agente de IA (REQ-23): herramientas, canal local con la ventana y servidor por stdio.
 #[cfg(desktop)]
 pub mod mcp;
 #[cfg(desktop)]
@@ -24,10 +24,10 @@ pub mod mcp_app;
 pub mod mcp_bridge;
 #[cfg(desktop)]
 pub mod mcp_tools;
-// Exportar e importar el progreso (REQ-35): el diálogo se abre en Rust, la ventana no recibe permisos de ficheros.
+// Exportar e importar el progreso (REQ-19): el diálogo se abre en Rust, la ventana no recibe permisos de ficheros.
 #[cfg(desktop)]
 pub mod progreso_fichero;
-// Menú en la barra del sistema de macOS (REQ-44): la descripción es multiplataforma; pintarlo, solo en macOS (y en tests).
+// Menú en la barra del sistema de macOS (RNF-01): la descripción es multiplataforma; pintarlo, solo en macOS (y en tests).
 #[cfg(desktop)]
 pub mod native_menu;
 #[cfg(any(target_os = "macos", all(desktop, test)))]
@@ -153,7 +153,7 @@ pub fn run() {
                     autoprueba::start(app.handle().clone(), java.clone(), output);
                 }
                 app.manage(java);
-                // Un fallo aquí no impide usar el curso: solo deja sin herramientas al agente (REQ-29).
+                // Un fallo aquí no impide usar el curso: solo deja sin herramientas al agente (REQ-23).
                 match mcp_app::start(app.handle()) {
                     Ok(state) => {
                         app.manage(state);

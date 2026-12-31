@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Canal local entre la aplicación y el servidor MCP (REQ-29)
+// dbv-java-course — Canal local entre la aplicación y el servidor MCP (REQ-23)
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -14,12 +14,12 @@
 //
 // Protocolo: una línea JSON de petición `{token, tool, args}` y una de respuesta `{ok, result}` o `{ok:false, reason}`.
 // Un mensaje por conexión. La aplicación VUELVE a validar la herramienta y los argumentos (`mcp_tools::validate`): no se
-// fía de quien le habla. Ninguna herramienta ejecuta código del alumno (REQ-29).
+// fía de quien le habla. Ninguna herramienta ejecuta código del alumno (REQ-23).
 //
 // Las herramientas de la interfaz (`Kind::Ui`) se contestan preguntando a la ventana (evento `mcp-request` y comando
 // `mcp_reply`); las de comprobación (`Kind::Check`) las resuelve Rust sin pasar por la ventana.
 //
-// @spec REQ-29, REQ-37
+// @spec REQ-23
 
 use std::collections::HashMap;
 use std::future::Future;
@@ -178,7 +178,7 @@ async fn decide(line: &str, bridge: &Arc<Bridge>, hooks: &Hooks) -> String {
     let (wait, pending) = match tool.kind {
         Kind::Ui => (UI_TIMEOUT, (hooks.ask)(tool.name.to_string(), args)),
         Kind::Check => (CHECK_TIMEOUT, (hooks.check)(tool.name.to_string(), args)),
-        // REQ-37: lo que no compila no llega a la ventana; el agente recibe el motivo y los diagnósticos.
+        // REQ-23: lo que no compila no llega a la ventana; el agente recibe el motivo y los diagnósticos.
         Kind::CheckThenUi => {
             let checked = match tokio::time::timeout(CHECK_TIMEOUT, (hooks.check)(tool.name.to_string(), args.clone())).await {
                 Ok(Ok(value)) => value,

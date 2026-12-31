@@ -12,7 +12,7 @@
 //
 // IIFE y script clásico (NATIVE_DESKTOP_APPS.md §3). Expone `window.DBVComparar`.
 //
-// @spec REQ-34
+// @spec REQ-22
 
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
   /**
    * Tabla con las dos columnas. `t('practica.compararTuyo'|'practica.compararSolucion'|'practica.soloTuyo'|
    * 'practica.soloSolucion')`.
-   * @spec REQ-34
+   * @spec REQ-22
    */
   function pintar(zonas, t) {
     const el = (etiqueta, clase, texto) => {

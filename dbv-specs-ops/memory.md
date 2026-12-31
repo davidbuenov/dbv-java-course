@@ -8,9 +8,8 @@
 > *Instrucción para la IA: Consulta este archivo al inicio de cada sesión para recuperar el hilo técnico. Actualiza las secciones correspondientes cuando el workflow lo indique (triggers en `/dbv-plan`, `/dbv-build`, `/dbv-test` y gate en `/dbv-ship`).*
 
 ## 🎯 Contexto Activo
-- **Estado actual del desarrollo:** Solo documentación: metodología, especificación validada y conocimiento de partida. No hay app ni capítulos.
-- **Fase 0:** resultados en `docs/conocimiento/04-resultados-fase-0.md` (raíz).
-- **Foco inmediato:** Pruebas previas P1 (Java incluido en la app) y P2 (editor con varios ficheros).
+- **Estado actual del desarrollo:** app y contenido completos en borrador (0 a 29, apéndices y glosario), en la rama `v1`, sin subir.
+- **Foco inmediato:** revisión del autor capítulo a capítulo (REQ-03) y CI en los tres sistemas.
 
 ## 🏗️ Log de Decisiones Técnicas (ADR Ligero)
 *Registro de por qué se tomaron ciertas rutas (ej. cambios en librerías, arquitectura o patrones). Formato: `- **AAAA-MM-DD - Título:** decisión y motivo.`*
@@ -21,6 +20,11 @@
 - **2026-12-30 - Adaptar el código de Rust sin crear un motor común:** ver `docs/ARCHITECTURE.md`.
 - **2026-12-30 - Personajes:** siguen el profesor y su hijo del curso de Rust, con la misma personalidad y expertos en Java (decisión del autor; sustituye a la pareja nueva).
 - **2026-12-30 - Capítulo piloto, el 10 (referencias y memoria):** reúne ejecutor, diagramas y retos nuevos.
+- **2026-12-31 - D6, D7, D9 y D10:** nombre, personajes, sin Mac Intel y redacción continua. En `docs/SPECIFICATIONS.md` §7.
+- **2026-12-31 - Un programa es un solo texto:** varios ficheros separados por `// Nombre.java`. Así el progreso, el tutor y la IA siguen manejando un texto.
+- **2026-12-31 - Hilo de ejemplos «El almacén de Lola»:** préstamo de material de apoyo (sillas, muletas) desde el capítulo 7 hasta el proyecto final. Sustituye al hospital y al festival de la asignatura.
+- **2026-12-31 - Conceptos declarados por capítulo:** `ensena`, `necesita` y `adelanta` en `#capitulo`; `scripts/curso/conceptos.mjs` los detecta en el código y falla si algo se usa antes de explicarse (REQ-02).
+- **2026-12-31 - Los bancos de interfaz ejecutan Java de verdad:** simular la respuesta de Rust escondió un fallo grave (ver Lecciones).
 
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*
@@ -29,6 +33,12 @@
 - **Firma de Java en Mac:** los binarios de Temurin ya vienen firmados por Eclipse con los permisos de la JVM. No volver a firmarlos.
 - **Repositorio SHA-256:** el de GitHub usa SHA-256, que está en vista previa. `actions/checkout` necesita la v6.0.3 o posterior.
 - **Leer las guías que cita cada fase:** en la Fase 0 se construyeron varios pasos seguidos y no se abrió `docs/ACCESSIBILITY.md` al probar la interfaz. Al hacerlo apareció un fallo de foco real. Paso a paso: construir, probar con su guía y anotar.
+- **Simular el otro lado esconde desacuerdos:** Rust mandaba `phase: "compile"` y la ventana esperaba `"build"`; las pruebas de ambos pasaban y los errores de compilación no se habrían explicado nunca. El JSON acordado vive en `tests/contrato/`.
+- **Texto oculto con `position: absolute`:** sin un padre con posición, enfocar algo suyo desplaza la ventana entera. Cada bloque de teoría lleva `position: relative`.
+- **Enlaces en la teoría:** sin interceptarlos, la ventana de la app navega a la web y el curso desaparece.
+- **Edge sin ventana en Mac:** con `--disable-gpu` no hay WebGL (personajes) y sin emular el foco no se cumple `:focus`.
+- **Líneas en retos `fias` con varios ficheros:** `lineas` cuenta sobre el texto unido, con una línea más por cada `// Fichero.java`.
+- **`xvfb-run` y `TMPDIR` con espacios:** el CI de la Fase 0 falló al abrir la pantalla en Linux. Causa probable, sin confirmar; `app.yml` pone `TMPDIR` después de `xvfb-run`.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 
 ## 🚫 Rejection Memory (Caminos Descartados)
@@ -39,7 +49,11 @@
 ## 🗺️ Mapa de Relaciones
 *Breve descripción de cómo interactúan los módulos actuales para ayudar a la IA a navegar el código.*
 
-- [Aún no hay código]
+- `capitulo.typ` → `construir.mjs` → `src/curso/<idioma>/<id>/` (SVG y `manifest.json`) → `visor.js` pinta la teoría y pide cada tarjeta a `retos.js` (`clasificar.js`, `fias.js`).
+- `retos.js` abre el código en `practica.js` → `pestanas.js` y `proyecto.js` (un estado de CodeMirror por fichero) → `ejecutores.js` → `runner.rs`.
+- La respuesta vuelve a `practica.js`, que la explica con `practica/errores.js` y `lenguaje/errores.js` y avisa a `progreso.js` y a `personajes.js`.
+- `tutor.js` da instrucciones y contexto a `src/ai/`; `mcpBridge.js` atiende las herramientas que pide un agente por `mcp.rs`.
+- `verificar.mjs` y los bancos usan `scripts/curso/java.mjs`, con las mismas opciones de Java que `runner.rs`.
 
 ---
 

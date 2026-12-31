@@ -22,14 +22,14 @@
    * @param {(host: HTMLElement, opciones: object) => Promise<{obtener, poner, enfocar, destruir}>} o.crearEditor
    * @param {(peticion: {ficheros: object[], principal: string, tests: boolean}) => Promise<{ok: boolean, value?: object, error?: string}>} o.ejecutar
    * @param {() => Promise<void>} [o.detener]  cancela la ejecución en curso
-   * @param {{soportada: () => boolean, enviar: (texto: string) => Promise<void>, cerrar: () => Promise<void>}} [o.entrada]  entrada por teclado de un programa en marcha (REQ-22); `soportada` dice si el ejecutor actual la admite
+   * @param {{soportada: () => boolean, enviar: (texto: string) => Promise<void>, cerrar: () => Promise<void>}} [o.entrada]  entrada por teclado de un programa en marcha (REQ-10); `soportada` dice si el ejecutor actual la admite
    * @param {() => string|null} o.donde  con qué Java se ejecuta (texto para el alumno) o `null` si no hay
    * @param {(id: string) => string|null} [o.codigoGuardado]  último código del alumno en ese id
    * @param {(id: string, texto: string|null) => void} [o.guardarCodigo]  `null` para olvidarlo
    * @param {(modo: 'pista'|'explicar') => void} [o.pedirAyuda]  si existe, el panel ofrece «Pedir una pista al tutor» o,
    *   si el código del editor acaba de ejecutarse sin errores, que el tutor lo explique (`explicar`)
    * @param {(id: string) => void} [o.alResolver]  se llama cuando pasan los tests de un ejercicio
-   * @param {(base: string, nuevo: string) => Promise<object[]>} [o.diferencias]  zonas de `diffRegions` (src/ai/diff.js): con ellas, un ejercicio resuelto se puede comparar con su solución (REQ-34)
+   * @param {(base: string, nuevo: string) => Promise<object[]>} [o.diferencias]  zonas de `diffRegions` (src/ai/diff.js): con ellas, un ejercicio resuelto se puede comparar con su solución (REQ-22)
    * @param {(id: string) => boolean} [o.yaResuelto]  si el ejercicio ya estaba resuelto al abrirlo
    * @param {(capitulo: string, reto: string|null) => void} [o.abrirCapitulo]
    * @param {(opciones: object) => Promise<string>} o.confirmar  diálogo con botones (resuelve con la `key` elegida)
@@ -114,7 +114,7 @@
       consola.setAttribute('aria-label', o.t('practica.consola'));
       consola.tabIndex = 0; // se puede recorrer con el teclado: tiene su propio desplazamiento
 
-      // Entrada por teclado del programa en marcha (REQ-22): solo se ve mientras el programa la espera.
+      // Entrada por teclado del programa en marcha (REQ-10): solo se ve mientras el programa la espera.
       const entrada = document.createElement('form');
       entrada.className = 'practica-entrada hidden';
       const entradaEtiqueta = document.createElement('label');
@@ -144,12 +144,12 @@
       vacio.textContent = o.t('practica.vacio');
       const contenido = document.createElement('div');
       contenido.className = 'practica-contenido';
-      // Código que propone la IA (REQ-29): se dice quién lo escribió y que hay que leerlo antes de ejecutarlo.
+      // Código que propone la IA (REQ-23): se dice quién lo escribió y que hay que leerlo antes de ejecutarlo.
       const avisoIA = document.createElement('p');
       avisoIA.className = 'practica-aviso-ia hidden';
       avisoIA.setAttribute('role', 'note');
       avisoIA.textContent = o.t('practica.avisoIA');
-      // Ejercicio propuesto por la IA (REQ-37): su enunciado, encima del editor.
+      // Ejercicio propuesto por la IA (REQ-23): su enunciado, encima del editor.
       const enunciado = document.createElement('p');
       enunciado.className = 'practica-enunciado hidden';
       const diseno = document.createElement('p'); // lo que escribió antes de programar (REQ-06)
@@ -196,7 +196,7 @@
       reiniciar.addEventListener('click', reiniciarCodigo);
     }
 
-    /** Manda al programa la línea escrita y la deja en la consola, como haría una terminal. @spec REQ-22 */
+    /** Manda al programa la línea escrita y la deja en la consola, como haría una terminal. @spec REQ-10 */
     async function enviarLinea() {
       const texto = refs.entradaTexto.value;
       if (ejecucion !== 0 && o.entrada) {
@@ -370,7 +370,7 @@
       return x === y;
     };
 
-    /** Texto con `código` entre comillas invertidas → nodos de texto y `<code>` (nunca HTML). @spec REQ-37 */
+    /** Texto con `código` entre comillas invertidas → nodos de texto y `<code>` (nunca HTML). @spec REQ-23 */
     function conCodigo(texto) {
       return String(texto ?? '').split('`')
         .map((trozo, i) => (i % 2 ? Object.assign(document.createElement('code'), { textContent: trozo }) : document.createTextNode(trozo)))
@@ -402,7 +402,7 @@
       return [salida, error, detalle].filter((parte) => parte.trim()).join('\n').trimEnd();
     }
 
-    /** Los riesgos del código de la IA que el alumno aún no ha visto (REQ-29); vacío si no es de la IA o ya los aceptó. */
+    /** Los riesgos del código de la IA que el alumno aún no ha visto (REQ-23); vacío si no es de la IA o ya los aceptó. */
     function riesgosSinAvisar() {
       return actual?.origenIA && !actual.avisado ? (window.DBVRiesgos?.detectar(componer()) ?? []) : [];
     }

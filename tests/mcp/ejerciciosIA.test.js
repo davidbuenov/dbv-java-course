@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-37
+// @spec REQ-23
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,7 +16,7 @@ new Function('window', readFileSync(resolve(process.cwd(), 'src/mcp/ejerciciosIA
 const { create, esDeIA, CLAVE, MAXIMO } = window.DBVEjerciciosIA;
 const memoria = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
 
-describe('ejercicios de la IA (REQ-37)', () => {
+describe('ejercicios de la IA (REQ-23)', () => {
   it('se guardan en su propia lista, aparte del progreso del curso, y se pueden borrar', () => {
     const almacen = memoria();
     const lista = create({ almacen, ahora: () => 1000 });

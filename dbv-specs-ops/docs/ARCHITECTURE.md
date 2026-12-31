@@ -1,8 +1,7 @@
 # 🏗 Arquitectura Técnica: curso de Java
 
-> **Fase:** propuesta de `/dbv-spec`; se detalla en `/dbv-plan`
-> **Estado:** Borrador (depende de las pruebas previas P1 a P3)
-> **Última Revisión:** 2026-12-30
+> **Estado:** construida en la rama `v1`; describe lo que hay
+> **Última Revisión:** 2026-12-31
 
 ## 🛠 Stack Tecnológico
 
@@ -12,49 +11,44 @@
 | Interfaz | HTML, CSS y JS sin bundler (IIFE) | Patrón de las apps DBV |
 | Contenido | Typst a SVG y manifiesto JSON | Reutiliza el constructor de Rust |
 | Ejecución | Java reducido con `jlink`, incluido en la app | REQ-08, RNF-02 |
-| Editor | CodeMirror 6 con soporte de Java | REQ-09. Versión por fijar en `/dbv-plan` |
+| Editor | CodeMirror 6 con soporte de Java | REQ-09. Empaquetado en `src/vendor/editor.js` |
 | IA | Módulo compartido de `dbv-tauri-starter` | RF-IA |
 
-## 📂 Estructura propuesta
+## 📂 Estructura
 
 ```text
 curso/
-  comun/                      estilos y bloques semánticos
+  comun/                      bloques de Typst, tipografías y Comprobar.java
+  estado.json                 borrador | revisado | publicado, por capítulo
   es/capitulos/NN-nombre/
     capitulo.typ              teoría, retos, qué enseña y qué necesita
     ejercicios/<id>/
-      inicial/*.java
-      solucion/*.java
-      pruebas/*.java
-      ia/*.java               solo en «¿Te fías de la IA?»: código con el fallo
-scripts/curso/                construir y verificar
-src/                          interfaz
-src/lenguaje/                 todo lo específico de Java
-src-tauri/src/ejecutor/       javac y java, con límites
-docs/conocimiento/            punto de partida
+      inicial/ solucion/ pruebas/   *.java de un ejercicio
+      ia/ facil/              «¿Te fías de la IA?»: código con el fallo y la prueba que pasa
+scripts/curso/                construir, verificar (con Java) y revisar (orden de los conceptos)
+scripts/evals/                evaluación del tutor contra un modelo real
+scripts/e2e/                  bancos de interfaz en Edge, con el Java del curso
+src/                          interfaz: visor, practica, retos, progreso, tutor, mcp, personajes, ui
+src/lenguaje/                 lo específico de Java: ficheros de un programa y errores explicados
+src/curso/                    curso construido (no se versiona)
+src-tauri/src/runner.rs       ejecutor: javac y java, con límites
+src-tauri/recursos/java/      Java reducido (no se versiona)
+src/ai, src-tauri/src/ai      módulo compartido: se sincroniza desde dbv-tauri-starter, no se toca aquí
 ```
 
-## 🔑 Decisiones propuestas
+## 🔑 Decisiones
 
-- **Partir del código de Rust y adaptarlo**, con lo específico de Java en `src/lenguaje/` y `src-tauri/src/ejecutor/`. No se crea todavía un motor común: con dos cursos funcionando se verá qué es de verdad compartido.
-- **Base limpia:** se copia el código sin capítulos, historial, claves ni compilados. Los textos de Rust se eliminan en el primer paso.
-- **Ejecutor:** usa el Java incluido; si falta, uno instalado, buscado en rutas absolutas. Carpeta temporal por ejecución.
-- **Pruebas sin JUnit:** una clase de comprobación propia y pequeña evita una dependencia. JUnit se enseña en la ampliación.
-- **Verificación en CI:** la solución pasa, el inicial falla, y el código de los retos de IA pasa el caso fácil y falla el difícil.
-- **Identificadores estables:** `capitulo/ejercicio`, sin idioma.
+- **Base del curso de Rust, adaptada**, con lo específico de Java en `src/lenguaje/` y `runner.rs`. No hay motor común: con dos cursos funcionando se verá qué es de verdad compartido.
+- **Un programa es un texto.** Varios ficheros van en un solo texto; una línea que solo dice `// Nombre.java` empieza el siguiente. La regla está en `src/lenguaje/java.js` y repetida en `runner.rs`.
+- **Ejecutor:** usa el Java incluido; si falta, uno instalado, buscado en rutas absolutas. Entorno vacío y carpeta temporal por ejecución. Límites de tiempo, memoria y salida.
+- **Pruebas sin JUnit:** `Comprobar` (`igual`, `cierto`, `lanza`, `imprime`, `salida`) evita una dependencia. JUnit no se enseña en este temario.
+- **Verificación:** la solución pasa, el inicial falla, cada ejemplo imprime lo que dice, el código de los retos de IA pasa el caso fácil y falla el difícil, y todo error provocado tiene explicación.
+- **Contrato entre Rust y la ventana:** `tests/contrato/` guarda el JSON que un lado envía y el otro lee. Lo comprueban los dos.
+- **Identificadores estables** y sin idioma: `herencia-fias`, `metodos-imc`.
 
 ## ▶️ Cómo se arranca
 
-Todavía no hay app. El prototipo de la Fase 0 (rama `fase-0-pruebas`), desde `prototipos/fase0/`:
-
-```sh
-npm ci --ignore-scripts
-npm run java                      # descarga el JDK 25 y crea el Java reducido
-npm run tauri -- dev              # abre la app (no ejecutado)
-npm run tauri -- build            # empaqueta la app
-npm test && npm run test:interfaz # pruebas del editor
-cargo test --lib --manifest-path src-tauri/Cargo.toml
-```
+Órdenes en el [README](../../README.md#desarrollo). La app construida se comprueba sola con `--autoprueba <salida.json>`.
 
 ## ⚠️ Riesgos técnicos
 

@@ -5,8 +5,8 @@ Lo que no ha probado una persona está marcado **sin comprobar**; no se da por b
 
 ## Qué se puede decir hoy
 
-> En revisión. La base viene de la app del curso de Rust, revisada con axe-core. En este proyecto las comprobaciones
-> automáticas **están por repetir** y las de lectores de pantalla y la lista manual **no se han hecho**.
+> En revisión. Las comprobaciones automáticas **pasan** (2026-12-31, Edge en Mac), también en los 32 capítulos. Las de
+> lectores de pantalla y la lista manual **no se han hecho**.
 
 No se afirma que el curso «cumpla» WCAG 2.2 AA hasta completar la lista manual de abajo.
 
@@ -16,6 +16,9 @@ No se afirma que el curso «cumpla» WCAG 2.2 AA hasta completar la lista manual
 | --- | --- |
 | axe-core con `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` y `target-size`, en 10 temas (claro, oscuro, alto contraste…) | `scripts/e2e/a11y.e2e.mjs` |
 | Pantallas: portada, ventana principal con el capítulo (teoría, retos, ejercicio, diagrama), «Acerca de» (con las fuentes), «¿Cerrar sin guardar?», editor de práctica, capítulo con retos respondidos, pistas y solución abiertas, «Temas y colores», asistente de IA con conversación, «Conectar una IA» y su guía | ídem |
+| Todos los capítulos del curso: la teoría se pinta entera, a 360 px nada se sale y axe no encuentra fallos con un tema claro y uno oscuro | `scripts/e2e/curso.e2e.mjs` |
+| Los enlaces de la teoría se ven al recibir el foco y se abren en el navegador | ídem |
+| Error de compilación explicado y «¿Te fías de la IA?» con todos sus pasos abiertos | `a11y.e2e.mjs` |
 | Menús de la cabecera (Esc, flechas, foco que vuelve al botón), separadores de panel con flechas (`role="separator"` con `aria-valuenow`) y botones de zoom con nombre propio por panel | `tests/ui/`, `paneles.e2e.mjs` |
 | Foco con pulsaciones reales: entra en el diálogo, no sale con Tab y vuelve al control que lo abrió con Escape | ídem |
 | 320 px de ancho (una ventana de 1280 al 400 %, criterio 1.4.10): nada se sale por la derecha | ídem y `visor.e2e.mjs` |

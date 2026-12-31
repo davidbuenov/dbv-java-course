@@ -61,7 +61,7 @@ const SCREENS = [
     expect: `document.querySelector('#practica .cm-editor') && document.querySelector('#practica .tok-kw')`,
   },
   {
-    // REQ-29: el aviso «propuesto por la IA» sobre un programa que llega por la herramienta `mostrar_en_editor`.
+    // REQ-23: el aviso «propuesto por la IA» sobre un programa que llega por la herramienta `mostrar_en_editor`.
     name: 'editor con un programa propuesto por la IA',
     open: `window.__emit('mcp-request', { id: 1, tool: 'mostrar_en_editor', args: { titulo: 'Los primeros primos', codigo: 'public class Primos {\\n    public static void main(String[] args) {\\n        System.out.println("2, 3");\\n    }\\n}' } }); await wait(1200)`,
     close: `document.querySelector('#practica .practica-cabecera button').click()`,

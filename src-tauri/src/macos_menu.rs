@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// REQ-44: en macOS, «Herramientas» y «Preferencias» viven en la barra del sistema, no en la cabecera de la ventana. Las
+// RNF-01: en macOS, «Herramientas» y «Preferencias» viven en la barra del sistema, no en la cabecera de la ventana. Las
 // describe el DOM (`src/ui/nativeMenu.js` → `set_native_menu`); un clic emite `menu-item` con su id y la ventana pulsa
 // el botón original: ninguna acción se reimplementa en Rust. Se compila también en los tests de las demás plataformas.
 

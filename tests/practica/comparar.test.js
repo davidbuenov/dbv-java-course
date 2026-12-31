@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-34
+// @spec REQ-22
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,7 +19,7 @@ const t = (clave) => clave;
 const TUYO = 'fn suma(v: &[i32]) -> i32 {\n    let mut s = 0;\n    for i in 0..v.len() { s += v[i]; }\n    s\n}';
 const SOLUCION = 'fn suma(v: &[i32]) -> i32 {\n    v.iter().sum()\n}';
 
-describe('comparar con la solución (REQ-34)', () => {
+describe('comparar con la solución (REQ-22)', () => {
   it('pone en paralelo lo igual y, en lo cambiado, cada lado con lo suyo', () => {
     const f = filas(diffRegions(TUYO, SOLUCION));
     expect(f[0]).toEqual({ izq: 'fn suma(v: &[i32]) -> i32 {', der: 'fn suma(v: &[i32]) -> i32 {', tipo: 'igual' });

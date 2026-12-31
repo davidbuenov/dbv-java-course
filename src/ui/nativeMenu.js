@@ -11,7 +11,7 @@
 //
 // IIFE y script clásico (NATIVE_DESKTOP_APPS.md §3). Expone `window.DBVNativeMenu`.
 //
-// @spec REQ-44
+// @spec RNF-01
 
 (function () {
   'use strict';

@@ -578,7 +578,7 @@
       return raiz;
     }
 
-    // ─── Lo que la IA puede consultar y abrir (herramientas MCP, REQ-29) ─────────────────────────────
+    // ─── Lo que la IA puede consultar y abrir (herramientas MCP, REQ-23) ─────────────────────────────
 
     /** Los capítulos del idioma abierto: id, título y estado. */
     function capitulos() {

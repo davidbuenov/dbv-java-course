@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec REQ-14, REQ-35, REQ-36
+// @spec REQ-14, REQ-19, REQ-22
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe('progreso', () => {
-  it('da una foto de solo lectura de lo visitado y lo resuelto (REQ-29)', () => {
+  it('da una foto de solo lectura de lo visitado y lo resuelto (REQ-23)', () => {
     expect(p.instantanea()).toEqual({ visitados: [], resueltos: [] });
     p.visitar('c1');
     p.marcar('r1');
@@ -100,7 +100,7 @@ describe('progreso', () => {
   });
 });
 
-describe('repaso de lo fallado (REQ-36)', () => {
+describe('repaso de lo fallado (REQ-22)', () => {
   const DIA = 24 * 60 * 60 * 1000;
   let reloj; let q;
   beforeEach(() => {
@@ -175,7 +175,7 @@ describe('repaso de lo fallado (REQ-36)', () => {
   });
 });
 
-describe('exportar e importar (REQ-35)', () => {
+describe('exportar e importar (REQ-19)', () => {
   it('exportar en un equipo e importar en otro deja el mismo estado, con las preferencias', () => {
     const a = create({ almacen: memoria(), ahora: () => 1000 });
     a.visitar('c1');

@@ -5,14 +5,14 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// Antes de ejecutar por primera vez un código que llegó de la IA (herramientas MCP, REQ-29) la app avisa si toca
+// Antes de ejecutar por primera vez un código que llegó de la IA (herramientas MCP, REQ-23) la app avisa si toca
 // archivos, la red, otros procesos, el entorno o las tripas de Java (reflexión, código nativo). Es un AVISO para que el alumno lo lea, no un aislamiento:
 // el código se ejecuta con los permisos del usuario (RNF-05) y un detector de texto se esquiva con nombres
 // compuestos. Por eso la decisión final es siempre del alumno y nunca hay ejecución automática.
 //
 // IIFE y script clásico (NATIVE_DESKTOP_APPS.md §3). Expone `window.DBVRiesgos`.
 //
-// @spec REQ-29, RNF-05
+// @spec REQ-23, RNF-05
 
 (function () {
   'use strict';

@@ -7,7 +7,7 @@
 //
 // Se prueban contra el `index.html` real: una opción nueva en la cabecera tiene que llegar sola al menú de macOS.
 //
-// @spec REQ-44
+// @spec RNF-01
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

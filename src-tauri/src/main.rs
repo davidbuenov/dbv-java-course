@@ -2,7 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    // `--mcp`: en lugar de la ventana, el servidor MCP por stdio que usa el agente de IA (REQ-29). Se decide ANTES de
+    // `--mcp`: en lugar de la ventana, el servidor MCP por stdio que usa el agente de IA (REQ-23). Se decide ANTES de
     // crear nada de la interfaz.
     #[cfg(desktop)]
     {

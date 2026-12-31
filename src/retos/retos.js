@@ -52,7 +52,7 @@
    * @param {(peticion: object) => Promise<{ok: boolean, value?: object, error?: string}>} [o.ejecutar]  el ejecutor de la app, para «¿Te fías de la IA?»
    * @param {(opciones: object) => Promise<string>} o.confirmar
    * @param {{resuelto: (id: string) => boolean, marcar: (id: string, dato?: object) => void, dato: (id: string) => any}} [o.progreso]
-   * @param {() => string|null} [o.capitulo]  id del capítulo abierto: se guarda con el reto fallado (REQ-36)
+   * @param {() => string|null} [o.capitulo]  id del capítulo abierto: se guarda con el reto fallado (REQ-22)
    * @param {(bloque: object, texto: string) => void} [o.pedirTutor]  si existe, los retos «explicar» ofrecen pedir opinión
    */
   function create(o) {
@@ -116,7 +116,7 @@
     function estadoResuelto(tarjeta, id) {
       const marca = el('p', 'reto-estado');
       const poner = (si) => {
-        const repasar = Boolean(o.progreso?.tocaRepasar?.(id)); // @spec REQ-36
+        const repasar = Boolean(o.progreso?.tocaRepasar?.(id)); // @spec REQ-22
         marca.textContent = o.t(repasar ? 'retos.repasar' : si ? 'retos.resuelto' : 'retos.pendiente');
         tarjeta.classList.toggle('resuelto', si && !repasar);
         tarjeta.classList.toggle('repasar', repasar);

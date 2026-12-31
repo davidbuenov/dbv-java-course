@@ -379,7 +379,7 @@ export const ESTADOS = ['borrador', 'revisado', 'publicado'];
 export const TRADUCCIONES = ['traducido-por-ia', 'revisado'];
 
 /**
- * @spec REQ-21 Lee `curso/<idioma>/traduccion.json` (`{ "<id>": "traducido-por-ia|revisado" }`) de cada idioma que lo tenga.
+ * @spec REQ-07 Lee `curso/<idioma>/traduccion.json` (`{ "<id>": "traducido-por-ia|revisado" }`) de cada idioma que lo tenga.
  * Devuelve `{ <idioma>: { <id>: marca } }`. El español (idioma de origen) no lleva marca.
  */
 export function leerTraducciones(raiz) {

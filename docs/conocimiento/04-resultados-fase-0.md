@@ -59,3 +59,13 @@ Borrador para `THIRD-PARTY-NOTICES.md`:
 
 - En Java 25, un descuido como escribir fuera de la clase produce un segundo error confuso: «compact source file does not have main method». La explicación de errores (REQ-12) debe cubrirlo.
 - `.cm-content` de CodeMirror necesita `tabindex="0"` para que axe reconozca que recibe el foco.
+
+## CI del 31 de diciembre de 2026 (Windows y Linux)
+
+| Sistema | Resultado |
+| --- | --- |
+| Windows | Pasa. El MSIX instalado compila y ejecuta con su propio Java |
+| Linux, `.deb` | Falla al arrancar la app: GTK no abre la pantalla virtual. Las pruebas del ejecutor pasan |
+| Linux, `.AppImage` | Sin probar: el trabajo se paró en el paso anterior |
+
+Causa probable del fallo de Linux, sin confirmar: `TMPDIR` tenía un espacio y `xvfb-run` guarda ahí su autorización. `.github/workflows/app.yml` lo pone después de `xvfb-run`; falta ejecutarlo.

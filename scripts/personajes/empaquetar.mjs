@@ -9,7 +9,7 @@
 // Uso: npm run vendor:personajes. El resultado se versiona (la app no usa bundler); hay que repetirlo solo al
 // cambiar `scripts/personajes/entrada.js` o la versión de three.js.
 //
-// @spec REQ-39
+// @spec REQ-21
 
 import { build } from 'esbuild';
 import { statSync } from 'node:fs';

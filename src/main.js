@@ -20,7 +20,7 @@
   let retos;
   let tutor;
   let progreso;
-  let ejerciciosIA = null; // ejercicios que propone la IA por MCP (REQ-37), aparte del progreso
+  let ejerciciosIA = null; // ejercicios que propone la IA por MCP (REQ-23), aparte del progreso
   let personajes;
   let paneles;
   let themeDialog;
@@ -191,7 +191,7 @@
       getEditorSelection: () => ({ from: 0, to: 0, text: "", value: chapter()?.texto ?? "" }),
       replaceRange: () => false,
       checkProposalPath: () => t("visor.soloLectura"),
-      // Las herramientas de la app para el agente (REQ-29): este mismo ejecutable con `--mcp`. Sin ellas, el agente sigue
+      // Las herramientas de la app para el agente (REQ-23): este mismo ejecutable con `--mcp`. Sin ellas, el agente sigue
       // funcionando como tutor de solo texto.
       mcpServers: () =>
         invoke("mcp_server_spec")
@@ -296,7 +296,7 @@
     return editorLoading;
   }
 
-  /** Carga la escena 3D de los personajes (three.js, ~0,6 MB) solo si se van a ver animados. @spec REQ-39 */
+  /** Carga la escena 3D de los personajes (three.js, ~0,6 MB) solo si se van a ver animados. @spec REQ-21 */
   let personajesLoading = null;
   function loadPersonajes3D() {
     if (!personajesLoading) {
@@ -314,14 +314,14 @@
     return personajesLoading;
   }
 
-  /** Aviso a los personajes de lo que pasa en el curso (evento `dbv-curso`). @spec REQ-39 */
+  /** Aviso a los personajes de lo que pasa en el curso (evento `dbv-curso`). @spec REQ-21 */
   function avisarCurso(tipo) {
     document.dispatchEvent(new CustomEvent("dbv-curso", { detail: { tipo } }));
   }
 
   const ANCHO_PERSONAJES = 426; // la escena (210 px) más el bocadillo de Baby Rust (left 196 + 230)
   const PANEL_MINIMO_PERSONAJES = 760; // por debajo, el capítulo no cabe a su lado: se ocultan, como con la ventana estrecha
-  /** Profesor Rust y Baby Rust. Celebran el capítulo terminado y el ecuador del curso. @spec REQ-39 */
+  /** Profesor Rust y Baby Rust. Celebran el capítulo terminado y el ecuador del curso. @spec REQ-21 */
   function setUpPersonajes() {
     personajes = window.DBVPersonajes.create({ contenedor: document.querySelector("#personajes"), t, idioma: getLanguage, cargarMotor: loadPersonajes3D });
     document.addEventListener("dbv-lang-changed", () => personajes.rotular());
@@ -392,7 +392,7 @@
       guardarCodigo: (id, texto) => (texto === null ? progreso.olvidarCodigo(id) : progreso.guardarCodigo(id, texto)),
       pedirAyuda: (modo) => askTutor(t(modo === "explicar" ? "tutor.pedirExplicacion" : "tutor.pedirPista")),
       alResolver: (id) => {
-        // Un ejercicio de la IA no cuenta en el progreso del curso: se marca en su propia lista (REQ-37).
+        // Un ejercicio de la IA no cuenta en el progreso del curso: se marca en su propia lista (REQ-23).
         if (window.DBVEjerciciosIA.esDeIA(id)) ejerciciosIA.marcar(id, "resuelto");
         else {
           retos?.resuelto(id);
@@ -461,7 +461,7 @@
     });
   }
 
-  /** «Ejercicios de la IA…»: abre uno de los últimos o borra la lista (no toca el progreso del curso). @spec REQ-37 */
+  /** «Ejercicios de la IA…»: abre uno de los últimos o borra la lista (no toca el progreso del curso). @spec REQ-23 */
   async function mostrarEjerciciosIA() {
     const lista = ejerciciosIA.lista().slice(-5).reverse();
     const eleccion = await aiConfirm({
@@ -483,7 +483,7 @@
   /** Preferencias que viajan con el progreso al exportarlo : la de los personajes. */
   const PREFERENCIAS_EXPORTADAS = ["dbv-java-course.personajes"];
 
-  /** Exportar e importar el progreso: el diálogo de ficheros lo abre Rust (`progreso_fichero.rs`). @spec REQ-35 */
+  /** Exportar e importar el progreso: el diálogo de ficheros lo abre Rust (`progreso_fichero.rs`). @spec REQ-19 */
   function setUpExportarProgreso() {
     document.querySelector("#btn-progreso-exportar").addEventListener("click", async () => {
       const preferencias = Object.fromEntries(PREFERENCIAS_EXPORTADAS.map((k) => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null));
@@ -591,7 +591,7 @@
     document.querySelector("#pref-temas").addEventListener("click", () => themeDialog.open());
     document.querySelector("#pref-restablecer").addEventListener("click", () => paneles.restablecer());
 
-    // En macOS estos dos menús van en la barra del sistema (REQ-44).
+    // En macOS estos dos menús van en la barra del sistema (RNF-01).
     const eventos = window.__TAURI__?.event;
     if (eventos) window.DBVNativeMenu.create({ t, sincronizar: refrescarMenus, invocar: invoke, escuchar: eventos.listen });
   }
