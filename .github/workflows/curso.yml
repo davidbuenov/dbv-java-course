@@ -35,5 +35,9 @@ jobs:
       - name: Nada se usa antes de explicarlo
         run: npm run revisar
       - run: npm run test:ai
+      - name: Permisos del aislamiento de Edge
+        run: | # la imagen lo trae sin ellos y Edge se niega a abrir
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
       - name: Interfaz y accesibilidad
         run: npm run test:e2e
