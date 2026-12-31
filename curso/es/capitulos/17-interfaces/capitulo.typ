@@ -215,8 +215,6 @@ public class Main {
 }
 ```, ejecutable: true, salida: "Shhh\n¡Arriba!")
 
-(`condición ? a : b` es un `if` que da un valor: si se cumple, `a`; si no, `b`. Para casos cortos como este.)
-
 #reto("interfaces-modelar", "modelar", "En una casa domótica, ¿qué usarías?",
   opciones: ("clase abstracta", "interfaz", "un atributo"),
   piezas: (
