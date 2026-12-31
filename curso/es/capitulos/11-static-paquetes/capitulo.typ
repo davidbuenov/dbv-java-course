@@ -51,7 +51,7 @@ public class Main {
 
 == Métodos static
 
-Un método `static` no tiene `this`: nadie lo está ejecutando «en nombre propio». Por eso no puede tocar lo que es de cada objeto. Este es seguramente el error más repetido de la asignatura:
+Un método `static` no tiene `this`: nadie lo está ejecutando «en nombre propio». Por eso no puede tocar lo que es de cada objeto. Este error te lo vas a encontrar muchas veces:
 
 #reto("static-senalar", "senalar", "Una línea no compila. ¿Cuál?", codigo: ```java
 public class Saludo {
