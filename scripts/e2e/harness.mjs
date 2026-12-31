@@ -139,13 +139,20 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
     `--window-size=${width},${height}`, '--no-first-run', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
     // Un Windows: en macOS los menús se van a la barra del sistema, que aquí no existe.
     `--user-agent=${AGENTE}`, 'about:blank',
-  ], { stdio: 'ignore' });
-  let targets;
-  for (let i = 0; i < 60; i++) {
-    try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (targets.some((t) => t.type === 'page')) break; } catch {}
-    await sleep(250);
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let quejas = '';
+  proc.stderr.on('data', (d) => { quejas = (quejas + d).slice(-2000); });
+  proc.on('error', (e) => { quejas += e.message; });
+  let page;
+  for (const fin = Date.now() + 60_000; !page && proc.exitCode === null && !proc.signalCode && Date.now() < fin;) {
+    try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === 'page'); } catch {}
+    if (!page) await sleep(250);
   }
-  const page = targets.find((t) => t.type === 'page');
+  if (!page) {
+    proc.kill();
+    server.close();
+    throw new Error(`el navegador no ha llegado a abrir (${proc.signalCode ?? proc.exitCode ?? 'sin respuesta en 60 s'}): ${quejas.trim() || 'sin mensajes'}`);
+  }
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
   let id = 0;
