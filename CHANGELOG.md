@@ -4,6 +4,9 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 
 ## [Sin publicar]
 
+### Corregido
+- En Windows, los errores de compilación no se explicaban en español ni se señalaban en su pestaña (REQ-12, RNF-01).
+
 ## [0.1.0] - 2026-12-31
 
 Primera versión, solo para Mac con Apple Silicon. Es una versión preliminar:

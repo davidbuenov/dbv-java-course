@@ -49,6 +49,7 @@
 
 - El texto oculto para lectores de pantalla de los diagramas no se ha probado con un lector real.
 - La consola parte las líneas largas y el `^` de `javac` puede quedar desalineado.
+- `visor.e2e.mjs`: la prueba de la letra al estrechar el panel falló una vez en Windows con los bancos en paralelo (5 de 5 en solitario). Causa probable: espera fija de 350 ms; cambiarla por `hasta`.
 
 ---
 

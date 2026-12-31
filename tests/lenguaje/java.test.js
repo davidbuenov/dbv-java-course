@@ -67,6 +67,16 @@ describe('errores explicados', () => {
     expect(E.leerExcepcion(traza, [{ ruta: 'Main.java' }])).toEqual({ tipo: 'NumberFormatException', mensaje: 'For input string: "a"', ruta: 'Main.java', linea: 4 });
   });
 
+  it('en Windows, con las líneas terminadas en \\r\\n, los lee igual que en Mac (REQ-12, RNF-01)', () => {
+    const enWindows = (texto) => texto.replaceAll('\n', '\r\n');
+    const javac = "A.java:3: error: ';' expected\n    int x = 1\n             ^\nB.java:7: error: cannot find symbol\n    y = 2;\n    ^\n2 errors\n";
+    const errores = J.leerErrores(enWindows(javac));
+    expect(errores.map((e) => [e.ruta, e.linea, e.columna, e.mensaje])).toEqual([['A.java', 3, 14, "';' expected"], ['B.java', 7, 5, 'cannot find symbol']]);
+    expect(errores).toEqual(J.leerErrores(javac));
+    const traza = 'Exception in thread "main" java.lang.NumberFormatException: For input string: "a"\n\tat Main.main(Main.java:4)\n';
+    expect(E.leerExcepcion(enWindows(traza), [{ ruta: 'Main.java' }])).toEqual({ tipo: 'NumberFormatException', mensaje: 'For input string: "a"', ruta: 'Main.java', linea: 4 });
+  });
+
   it('cada explicación lleva a un capítulo que existe', () => {
     const base = resolve(process.cwd(), 'curso/es/capitulos');
     const ids = readdirSync(base).map((d) => /#capitulo\(\s*"([^"]+)"/.exec(readFileSync(resolve(base, d, 'capitulo.typ'), 'utf8'))?.[1]);

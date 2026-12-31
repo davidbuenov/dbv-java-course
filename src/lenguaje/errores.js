@@ -122,7 +122,7 @@
    */
   function leerExcepcion(salida, ficheros) {
     const texto = String(salida ?? '');
-    const m = /^Exception in thread "[^"]*" ([\w.$]+)(?:: ([^\n]*))?/m.exec(texto);
+    const m = /^Exception in thread "[^"]*" ([\w.$]+)(?:: ([^\r\n]*))?/m.exec(texto);
     let resultado = null;
     if (m) {
       const nombres = new Map(ficheros.map((f) => [f.ruta.slice(f.ruta.lastIndexOf('/') + 1), f.ruta]));

@@ -46,6 +46,7 @@
 - **Rutas con enlaces simbólicos en Mac:** si la app se abre desde una (por ejemplo `/var/…`), no encuentra su Java y la autoprueba dice «no hay Java». Causa probable: Tauri no da ahí la carpeta de recursos. Desde `/Volumes` y `/Applications` funciona.
 - **`practica.abrir` va en cola:** crear el editor es asíncrono; sin cola, dos clics seguidos creaban dos.
 - **Un botón que existe pero no se ve no existe:** «Abrir en el editor» salía al final del tramo de teoría, lejos del código. Las pruebas lo pulsaban y pasaban; lo vio el autor al usar la app. Cada `#codigo` corta ahora la página y `curso.e2e.mjs` mide la distancia.
+- **Finales de línea en Windows:** Java escribe `\r\n` y en JavaScript `.` y `$` no pasan por `\r`: no se reconocía ningún error de `javac`. El CI de Windows no lo vio porque solo pasa las pruebas de Rust y la autoprueba. Lo que lea la salida de Java separa con `/\r?\n/`.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 
 ## 🚫 Rejection Memory (Caminos Descartados)

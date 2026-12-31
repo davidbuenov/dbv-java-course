@@ -126,10 +126,10 @@
   /** ¿Lee del teclado? Es la misma regla que usa el ejecutor para el modo interactivo. */
   const leeTeclado = (ficheros) => ficheros.some((f) => esJava(f.ruta) && /System\.in|IO\.readln/.test(f.texto));
 
-  /** Errores de `javac`: `Paciente.java:5: error: mensaje`, con la columna que marca el `^`. @spec REQ-09, REQ-12 */
+  /** Errores de `javac`: `Paciente.java:5: error: mensaje`, con la columna que marca el `^`. En Windows, Java termina las líneas con `\r\n`. @spec REQ-09, REQ-12 */
   function leerErrores(salida) {
     const errores = [];
-    for (const linea of String(salida ?? '').split('\n')) {
+    for (const linea of String(salida ?? '').split(/\r?\n/)) {
       const m = /^(.+?\.java):(\d+): error: (.*)$/.exec(linea);
       if (m) errores.push({ ruta: m[1].replaceAll('\\', '/'), linea: Number(m[2]), columna: 1, mensaje: m[3], detalle: [] });
       else if (errores.length && /^\s*\^\s*$/.test(linea)) errores.at(-1).columna = linea.indexOf('^') + 1;
