@@ -17,7 +17,7 @@ Solo para Apple Silicon. La app no está notarizada: quien la instale tiene que 
 Al alumno se le dan estas órdenes:
 
 ```sh
-brew install --cask davidbuenov/dbv-java-course/dbv-java-course
+brew install --cask davidbuenov/dbv-java-course/dbv-java-course &&
 xattr -cr "/Applications/DBV Java desde Cero.app"
 ```
 

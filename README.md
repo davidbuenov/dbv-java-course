@@ -20,16 +20,16 @@ Es una aplicación de escritorio. La 0.1.0 sale para Mac con Apple Silicon. Llev
 
 ## Instalar en un Mac
 
-Hace falta un Mac con Apple Silicon (M1 o posterior). Dos formas:
+Hace falta un Mac con Apple Silicon (M1 o posterior). La app no está notarizada por Apple y macOS la bloquea la primera vez: la orden `xattr` permite abrirla.
 
-- **Descargar** el `.dmg` de la [última versión](https://github.com/davidbuenov/dbv-java-course/releases/latest), abrirlo y arrastrar la app a Aplicaciones.
-- **Con [Homebrew](https://brew.sh/es/)**: `brew install --cask davidbuenov/dbv-java-course/dbv-java-course`
-
-La app no está notarizada por Apple y macOS la bloquea la primera vez. Se permite con esta orden en el Terminal, o con «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad:
+**Con [Homebrew](https://brew.sh/es/)**, se copian las dos líneas juntas en el Terminal:
 
 ```sh
+brew install --cask davidbuenov/dbv-java-course/dbv-java-course &&
 xattr -cr "/Applications/DBV Java desde Cero.app"
 ```
+
+**Sin Homebrew**, se descarga el `.dmg` de la [última versión](https://github.com/davidbuenov/dbv-java-course/releases/latest), se arrastra la app a Aplicaciones y se ejecuta solo la línea de `xattr`. También vale «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad.
 
 En Windows se instalará desde la Microsoft Store; el envío está en preparación. Linux llegará más adelante.
 

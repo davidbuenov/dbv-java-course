@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://davidbuenov.github.io/dbv-java-course/" />
   <link rel="icon" type="image/png" href="assets/icono.png" />
-  <link rel="stylesheet" href="styles.css?v=20261231" />
+  <link rel="stylesheet" href="styles.css?v=20261231b" />
 </head>
 <body>
 
@@ -274,8 +274,10 @@
       <div class="cta-inner">
         <h2>Empieza hoy: es gratis</h2>
         <p><strong>Windows:</strong> muy pronto en la Microsoft Store. <strong>Linux:</strong> más adelante.</p>
-        <p><strong>Mac con Apple Silicon</strong> (M1 o posterior): ya disponible. Apple no ha notarizado la app, así que la primera vez hay que permitirla en el Terminal, o con «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad:</p>
-        <code class="orden" tabindex="0">xattr -cr "/Applications/DBV Java desde Cero.app"</code>
+        <p><strong>Mac con Apple Silicon</strong> (M1 o posterior): ya disponible. Con Homebrew, copia estas dos líneas juntas en el Terminal: la primera instala el curso y la segunda permite abrirlo, porque Apple no ha notarizado la app.</p>
+        <pre class="orden" tabindex="0"><code>brew install --cask davidbuenov/dbv-java-course/dbv-java-course &amp;&amp;
+xattr -cr "/Applications/DBV Java desde Cero.app"</code></pre>
+        <p>Si prefieres descargar el <code>.dmg</code>, arrastra la app a Aplicaciones y ejecuta solo la línea de <code>xattr</code>, o pulsa «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad.</p>
         <div class="hero-ctas">
           <a href="https://github.com/davidbuenov/dbv-java-course/releases/latest" class="btn btn-primary btn-lg">Descargar para Mac</a>
           <a href="https://github.com/davidbuenov/dbv-java-course#instalar-en-un-mac" class="btn btn-ghost btn-lg">Instalar con Homebrew</a>

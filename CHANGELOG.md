@@ -12,6 +12,7 @@ Preparación de la 0.1.1, la primera para Windows.
 - Web del curso: <https://davidbuenov.github.io/dbv-java-course/> (REQ-25).
 
 ### Cambiado
+- La web y el README dan juntas las dos órdenes para instalar en Mac con Homebrew (REQ-24).
 - El autor ha revisado los 30 capítulos, los apéndices y el glosario (REQ-03).
 
 ### Corregido
