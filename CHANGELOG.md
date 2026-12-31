@@ -9,6 +9,7 @@ Preparación de la 0.1.1, la primera para Windows.
 ### Añadido
 - Paquete para la Microsoft Store, `npm run tauri:windows:build` (REQ-25).
 - Ficha de la Store, política de privacidad y diez capturas que se regeneran con `npm run capturas` (REQ-25).
+- Web del curso: <https://davidbuenov.github.io/dbv-java-course/> (REQ-25).
 
 ### Cambiado
 - El autor ha revisado los 30 capítulos, los apéndices y el glosario (REQ-03).

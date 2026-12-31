@@ -38,7 +38,7 @@
 - [x] Homebrew: tap `homebrew-dbv-java-course`; su CI instala, autoprueba y desinstala — REQ-24
 - [ ] AppImage: `linuxdeploy` no encuentra `libjvm.so` del Java incluido (el `.deb` sí funciona en CI) — REQ-08
 - [x] Windows: paquete MSIX, ficha, capturas y privacidad de la 0.1.1 — REQ-25
-- [ ] Windows: prueba a mano, Certification Kit, GitHub Pages y envío (`docs/PUBLICACION.md`) — REQ-25
+- [ ] Windows: prueba a mano, Certification Kit y envío. Tras publicarse, poner el enlace de la Store en `docs/index.html` y el README (`docs/PUBLICACION.md`) — REQ-25
 - [ ] Firma y notarización de Mac (cuenta de Apple Developer), opcional
 
 ## 📚 Ciclos cerrados

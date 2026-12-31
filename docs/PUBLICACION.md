@@ -67,6 +67,6 @@ No van firmados: los firma la Store. La versión sale de `tauri.conf.json` y la 
 - [x] Ficha, capturas y política de privacidad escritas.
 - [ ] Prueba a mano de la app instalada.
 - [ ] Windows App Certification Kit.
-- [ ] GitHub Pages activado.
+- [x] GitHub Pages activado, con la web y la política de privacidad.
 - [ ] Normas de la marca «Java» de Oracle revisadas (D6).
 - [ ] Enviado a la Store.

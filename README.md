@@ -3,6 +3,8 @@
 > Curso interactivo de Java para quien empieza a programar en la universidad: diseñar con objetos, programar y supervisar lo que escribe una IA.
 >
 > **Tú diseñas. La IA ayuda. Tú respondes de cada línea.**
+>
+> Web: <https://davidbuenov.github.io/dbv-java-course/>
 
 Es una aplicación de escritorio. La 0.1.0 sale para Mac con Apple Silicon. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
 

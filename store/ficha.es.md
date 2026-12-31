@@ -157,10 +157,9 @@ David Bueno Vallejo
 ## Propiedades del envío (no son de la ficha)
 
 - **Categoría:** Educación. La subcategoría la elige el autor.
-- **Sitio web:** https://github.com/davidbuenov/dbv-java-course
-- **Contacto de soporte:** https://github.com/davidbuenov/dbv-java-course/issues
+- **Sitio web:** https://davidbuenov.github.io/dbv-java-course/
+- **Contacto de soporte:** https://davidbuenov.com/contacto
 - **Política de privacidad:** https://davidbuenov.github.io/dbv-java-course/privacidad.html
-  **Antes de enviar:** activar GitHub Pages (rama `master`, carpeta `docs/`) y abrir la dirección.
 - **Clasificación por edades (IARC):** lo responde el autor. No hay chat entre personas; la IA opcional genera texto si el
   usuario la conecta.
 - **Precio:** gratis.
