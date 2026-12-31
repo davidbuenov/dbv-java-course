@@ -309,6 +309,7 @@
 /// Recuadros de la teoría. `ojo`: un error habitual. `idea`: lo que hay que llevarse. `resumen`: el final del capítulo.
 #let _recuadro(rotulo, color, cuerpo) = if _esHtml { [*#rotulo:* #cuerpo] } else {
   block(width: 100%, inset: (x: 10pt, y: 8pt), radius: 5pt, above: 1em, below: 1em, fill: color.transparentize(90%), stroke: (left: 3pt + color))[
+    #set par(justify: false) // en un recuadro estrecho, un código largo abriría huecos entre las palabras
     #text(font: _sans, size: 0.74em, weight: "bold", fill: color, tracking: 0.05em)[#upper(rotulo)] \ #cuerpo]
 }
 #let ojo(cuerpo) = _recuadro("Ojo", _colores.marca, cuerpo)
