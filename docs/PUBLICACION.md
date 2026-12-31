@@ -5,7 +5,7 @@
 Solo para Apple Silicon. La app no está notarizada: quien la instale tiene que ejecutar una vez `xattr -cr "/Applications/DBV Java desde Cero.app"`, o pulsar «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad. Tiene que decirlo también la página de descarga.
 
 1. El repositorio, o al menos sus Releases, tiene que ser **público**: Homebrew descarga el `.dmg` sin iniciar sesión.
-2. Construir con `npx tauri build --bundles app,dmg` y publicar la Release `vX.Y.Z` con ese `.dmg`.
+2. Construir con `npx tauri build --bundles app,dmg` y publicar la Release `vX.Y.Z` con ese `.dmg` y **las fuentes de Temurin de la misma versión** (`OpenJDK25U-jdk-sources_….tar.gz`, de Adoptium): lo pide la GPL del Java incluido.
 3. Bajar el `.dmg` de la Release ya publicada, devolverle los espacios al nombre y generar el cask:
    `npm run cask -- --dmg "DBV Java desde Cero_X.Y.Z_aarch64.dmg"`. Si la Release cambia, se vuelve a generar: la suma ya no coincidiría.
 4. Copiar `dbv-java-course.rb` a `Casks/` en el repositorio público `homebrew-dbv-java-course`.

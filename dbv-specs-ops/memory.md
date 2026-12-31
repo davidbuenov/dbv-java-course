@@ -26,6 +26,8 @@
 - **2026-12-31 - Conceptos declarados por capítulo:** `ensena`, `necesita` y `adelanta` en `#capitulo`; `scripts/curso/conceptos.mjs` los detecta en el código y falla si algo se usa antes de explicarse (REQ-02).
 - **2026-12-31 - Los bancos de interfaz ejecutan Java de verdad:** simular la respuesta de Rust escondió un fallo grave (ver Lecciones).
 
+- **2026-12-31 - Publicación:** repositorio público; Mac por `.dmg` y Homebrew, sin notarizar y sin quitar la cuarentena por el usuario; Windows, por la Microsoft Store desde un PC. Pasos en `docs/PUBLICACION.md`.
+
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*
 

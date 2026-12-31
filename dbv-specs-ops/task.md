@@ -4,7 +4,7 @@
 * **Objetivo**: curso interactivo de Java para quien empieza a programar en la universidad: diseñar, programar y supervisar a la IA
 * **Estado actual**: app y curso completos, en revisión por el autor; fases test y code-simplify hechas para la 0.1.0 (2026-12-31)
 * **Última decisión técnica**: contrato común entre Rust y la ventana en `tests/contrato/`
-* **Próximo paso**: el autor revisa capítulos y decide si acepta lo que queda sin demostrar para cerrar la 0.1.0
+* **Próximo paso**: el autor revisa capítulos y se prepara Windows en su PC
 
 ## Checklist de Tareas
 
@@ -21,7 +21,7 @@
 - [x] Evaluaciones del tutor adaptadas — REQ-18
 - [ ] Repetir las evaluaciones del tutor con un modelo mayor y varias pasadas — REQ-18
 - [x] Fases test y code-simplify de la 0.1.0
-- [ ] **Cerrar la 0.1.0 (fase ship)** — falta que el autor acepte lo que no está demostrado: Linux y Windows sin probar a mano (RNF-01), lista manual de accesibilidad (RNF-03) y tutor (REQ-18)
+- [x] 0.1.0 cerrada; lo no demostrado lo aceptó el autor (`tasks/2026-12-31-0.1.0-curso-completo.md`)
 
 ### Fase 2 · Contenido
 - [x] Capítulos 0 a 29, apéndices y glosario en borrador — REQ-01, REQ-05, REQ-15, REQ-17
@@ -33,14 +33,15 @@
 - [ ] Normas de uso de la marca «Java» de Oracle — D6
 - [ ] Lista manual de `docs/ACCESIBILIDAD.md`, con lectores de pantalla — RNF-03
 - [ ] Probar la app a mano en Mac, Windows y Linux — RNF-01
-- [ ] Publicar las fuentes de Temurin junto a cada versión — licencia
+- [x] Fuentes de Temurin adjuntas a la 0.1.0; repetir en cada versión (`docs/PUBLICACION.md`) — licencia
 - [ ] Homebrew: tap `homebrew-dbv-java-course`, según `docs/PUBLICACION.md` — REQ-24
 - [ ] Windows: MSIX y Microsoft Store, en el PC del autor
 - [ ] Firma y notarización de Mac (cuenta de Apple Developer), opcional
 
 ## 📚 Ciclos cerrados
 
-- [Aún no hay ciclos cerrados]
+- (2026-12-31) Fase 0, pruebas previas: Java incluido y varios ficheros → tasks/2026-12-31-fase-0-pruebas-previas.md
+- (2026-12-31) 0.1.0: app y curso completos, para Mac → tasks/2026-12-31-0.1.0-curso-completo.md
 
 ## Deuda Técnica
 
@@ -53,5 +54,5 @@
 
 > **Last update / Última actualización:** 2026-12-31
 > **Exact point / Punto exacto:** todo el contenido escrito y verificado con Java; app empaquetada en Mac; todo en la rama principal
-> **Pending / Pendiente:** revisión del autor y cierre de la 0.1.0
-> **Next step / Próximo paso:** decidir el cierre de la 0.1.0
+> **Pending / Pendiente:** revisión del autor, Windows y Linux
+> **Next step / Próximo paso:** MSIX y Microsoft Store, en un PC con Windows

@@ -30,6 +30,7 @@ Configuración confirmada por el autor el 2026-12-30. - **Deriva de:** dbv-rust-
 - Comprobaciones: `dbv-lint.py`, `test-audit.py`, `doc-audit.py`, `agent-audit.py` y `dep-audit.py`
 - Branch protection en CI: no
 - Hooks nativos de plataforma (`guard.py`): no
+- GitHub Release: manual
 
 ---
 

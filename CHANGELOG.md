@@ -4,6 +4,17 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 
 ## [Sin publicar]
 
+## [0.1.0] - 2026-12-31
+
+Primera versión, solo para Mac con Apple Silicon. Es una versión preliminar:
+
+- El autor ha revisado parte de los capítulos, no todos.
+- El tutor con IA es opcional y aún falla a veces: en las pruebas acertó 11 de 13 casos con un modelo pequeño.
+- La accesibilidad ha pasado las comprobaciones automáticas, pero nadie la ha probado con un lector de pantalla.
+- No está notarizada por Apple. Antes de abrirla la primera vez: `xattr -cr "/Applications/DBV Java desde Cero.app"`.
+
+El código fuente del Java incluido (Eclipse Temurin 25.0.5.1+2, GPL v2 con excepción Classpath) va adjunto a esta versión.
+
 ### Añadido
 - Curso completo en borrador: capítulos 0 a 29, apéndices y glosario de 85 términos. En revisión por el autor (REQ-01, REQ-03).
 - App de escritorio con Java 25 incluido, editor de varios ficheros, entrada por teclado y ficheros (REQ-08 a REQ-11).
@@ -16,7 +27,7 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 - Fase 0, en Mac: prototipo desechable con Java 25 incluido y editor de varios ficheros, y sus resultados (REQ-08, REQ-09).
 - Especificación validada de la primera versión, propuesta de arquitectura y conocimiento de partida.
 - Metodología dbv-specs-ops 3.5.0 con las comprobaciones del nivel Recomendado.
-- Generador del cask de Homebrew para Mac, `npm run cask` (REQ-24). Falta publicarlo.
+- Generador del cask de Homebrew para Mac, `npm run cask` (REQ-24).
 
 ### Cambiado
 - El estado de revisión de cada capítulo ya no se enseña en la app; sigue en `curso/estado.json` (REQ-03).
@@ -26,3 +37,6 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 - «Detener» en un reto de «romper» dejaba arrancar la segunda ejecución (REQ-11, REQ-16).
 - Abrir dos códigos seguidos creaba dos editores, y un doble clic daba error si el editor aún se cargaba (REQ-09).
 - Al deshacer hasta el código original quedaba guardada la versión a medias (REQ-19).
+
+[Sin publicar]: https://github.com/davidbuenov/dbv-java-course/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/davidbuenov/dbv-java-course/releases/tag/v0.1.0

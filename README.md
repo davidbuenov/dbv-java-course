@@ -4,7 +4,7 @@
 >
 > **Tú diseñas. La IA ayuda. Tú respondes de cada línea.**
 
-Es una aplicación de escritorio para Windows, macOS y Linux. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
+Es una aplicación de escritorio. La 0.1.0 sale para Mac con Apple Silicon. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
 
 **Estado: en revisión por el autor.** El estado de cada capítulo está en `curso/estado.json`. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
 
@@ -15,6 +15,21 @@ Es una aplicación de escritorio para Windows, macOS y Linux. Lleva Java 25 dent
 - **Errores explicados**: el mensaje original de Java, qué significa y a qué capítulo ir.
 - **Tutor con IA opcional**, que da pistas antes que soluciones y no decide el diseño por el alumno.
 - **El Profesor Rust y Baby Rust**, un robot oxidado y su hijo, que lo comentan todo.
+
+## Instalar en un Mac
+
+Hace falta un Mac con Apple Silicon (M1 o posterior). Dos formas:
+
+- **Descargar** el `.dmg` de la [última versión](https://github.com/davidbuenov/dbv-java-course/releases/latest), abrirlo y arrastrar la app a Aplicaciones.
+- **Con [Homebrew](https://brew.sh/es/)**: `brew install --cask davidbuenov/dbv-java-course/dbv-java-course`
+
+La app no está notarizada por Apple y macOS la bloquea la primera vez. Se permite con esta orden en el Terminal, o con «Abrir igualmente» en Ajustes del Sistema → Privacidad y seguridad:
+
+```sh
+xattr -cr "/Applications/DBV Java desde Cero.app"
+```
+
+Windows y Linux llegarán más adelante.
 
 ## Desarrollo
 
