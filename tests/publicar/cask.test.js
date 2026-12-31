@@ -24,7 +24,7 @@ describe('cask de Homebrew (REQ-24)', () => {
     expect(value).toContain('releases/download/v#{version}/Mi.App_#{version}_aarch64.dmg"');
     expect(value).toContain('sha256 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"'); // SHA-256 de «abc»
     expect(value).toContain('depends_on arch: :arm64');
-    expect(value).toContain('depends_on macos: :big_sur');
+    expect(value).toContain('depends_on :macos');
   });
 
   it('explica cómo abrirla sin notarizar y no usa bloques obsoletos en Homebrew 7', () => {

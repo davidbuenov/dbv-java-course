@@ -24,7 +24,8 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = resolve(fileURLToPath(import.meta.url), '../../..');
 const REPO = 'https://github.com/davidbuenov/dbv-java-course';
-const MACOS = { 11: 'big_sur', 12: 'monterey', 13: 'ventura', 14: 'sonoma', 15: 'sequoia', 26: 'tahoe' };
+/** Lo que declara el cask según el macOS mínimo. Big Sur ya es el mínimo de Homebrew: basta con decir que es de Mac. */
+const MACOS = { 11: ':macos', 12: 'macos: :monterey', 13: 'macos: :ventura', 14: 'macos: :sonoma', 15: 'macos: :sequoia' };
 const ok = (value) => ({ ok: true, value });
 const err = (error) => ({ ok: false, error });
 
@@ -49,7 +50,7 @@ cask "dbv-java-course" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: :${macos}
+  depends_on ${macos}
 
   app "${nombre}.app"
 
