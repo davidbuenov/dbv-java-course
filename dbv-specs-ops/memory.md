@@ -40,6 +40,7 @@
 - **Líneas en retos `fias` con varios ficheros:** `lineas` cuenta sobre el texto unido, con una línea más por cada `// Fichero.java`.
 - **`xvfb-run` y `TMPDIR` con espacios:** el CI de la Fase 0 falló al abrir la pantalla en Linux. Causa probable, sin confirmar; `app.yml` pone `TMPDIR` después de `xvfb-run`.
 - **Esperas fijas en los bancos:** con el equipo cargado, `abrirCapitulo` pulsaba el índice antes de que existiera y el clic se perdía. Se espera a la condición con `hasta`, y si no llega se lanza un error.
+- **Un botón que existe pero no se ve no existe:** «Abrir en el editor» salía al final del tramo de teoría, lejos del código. Las pruebas lo pulsaban y pasaban; lo vio el autor al usar la app. Cada `#codigo` corta ahora la página y `curso.e2e.mjs` mide la distancia.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 
 ## 🚫 Rejection Memory (Caminos Descartados)

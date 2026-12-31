@@ -34,6 +34,9 @@ try {
       return { svgs: svgs.length, bajos: svgs.filter((s) => s.getBoundingClientRect().height < 12).length, sinGlifo: usos.filter((u) => !document.getElementById((u.getAttribute('xlink:href') || u.getAttribute('href')).slice(1))).length }`);
     const fallos = [];
     if (!pintado.svgs || pintado.bajos || pintado.sinGlifo) fallos.push(`pintado ${JSON.stringify(pintado)}`);
+    // Cada código, con sus botones pegados debajo: al leer «ábrelo en el editor» tienen que estar a la vista.
+    const lejos = await h.eval(`return [...document.querySelectorAll('.bloque-teoria')].filter((s) => { const b = s.querySelector('.bloque-codigos'); return b && (new Set([...b.children].map((x) => x.dataset.codigo)).size > 1 || b.getBoundingClientRect().top - s.querySelector('svg').getBoundingClientRect().bottom > 12); }).map((s) => s.querySelector('[data-codigo]').dataset.codigo)`);
+    if (lejos.length) fallos.push(`botones lejos de su código: ${lejos.join(', ')}`);
     for (const tema of ['light', 'dark']) {
       await h.eval(`DBVThemes.setTheme('${tema}')`);
       await h.sleep(150);

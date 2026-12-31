@@ -297,7 +297,7 @@ body.arrastrando iframe, body.arrastrando .cm-editor { pointer-events: none; }
   margin: 0 auto 0 max(0px, (100% - var(--ancho-capitulo)) / 2, min(100% - var(--ancho-capitulo), var(--reserva-personajes)));
 }
 body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)) .capitulo { --reserva-personajes: 0px; }
-.capitulo > :is(.bloque-reto, .bloque-ejercicio, .bloque-diagrama, .bloque-codigos, .visor-progreso, .visor-mensaje, .portada) { zoom: var(--z); }
+.capitulo > :is(.bloque-reto, .bloque-ejercicio, .bloque-diagrama, .visor-progreso, .visor-mensaje, .portada) { zoom: var(--z); }
 .bloque-svg { overflow-x: auto; }
 .bloque-svg svg { display: block; width: 100%; height: auto; }
 /* La variante de texto grande no se estira sin límite: a 320 px su letra mide 20 px, como la normal a todo el ancho. */
@@ -325,7 +325,8 @@ body:has(#personajes:is([data-modo='ocultos'], [hidden], .personajes--sin-sitio)
 /* Un enlace de la alternativa textual que recibe el foco se enseña: quien navega con el teclado tiene que ver dónde está. */
 .solo-lectores:has(a:focus) { clip-path: none; }
 .solo-lectores a:focus { position: fixed; bottom: 20px; left: 50%; z-index: 40; transform: translateX(-50%); padding: 8px 14px; background: var(--bg-primary); color: var(--accent-text, var(--accent)); border: 2px solid var(--accent); border-radius: 8px; }
-.bloque-codigos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: -6px; }
+.bloque-codigos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 2.5%; margin-top: -4px; zoom: var(--z); } /* 2,5 %: el margen de la página (4 de 160 mm) */
+.capitulo[data-escala='ampliada'] .bloque-codigos { padding: 0 14px; }
 .btn-chip { min-height: 0; height: 28px; padding: 0 12px; font-size: 0.85em; font-weight: 550; color: var(--text-secondary); background: transparent; border: 1px solid var(--border); border-radius: 999px; box-shadow: none; }
 .btn-chip:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; }
 .btn-chip--primario { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); background: var(--accent-subtle); }

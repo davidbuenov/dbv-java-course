@@ -71,9 +71,9 @@ describe.skipIf(!hayTypst)('capítulo de prueba con Typst 0.15', () => {
   }, 120_000);
 
   it('intercala teoría y elementos en orden (REQ-04)', () => {
-    expect(manifiesto.bloques.map((b) => b.tipo)).toEqual(['teoria', 'reto', 'teoria', 'ejercicio', 'teoria', 'diagrama', 'teoria']);
-    expect(manifiesto.bloques[1]).toMatchObject({ id: 'ejemplo-r1', modalidad: 'predecir' });
-    expect(manifiesto.bloques[3]).toMatchObject({ id: 'ejemplo-e1', titulo: 'Suma dos números' });
+    expect(manifiesto.bloques.map((b) => b.tipo)).toEqual(['teoria', 'teoria', 'reto', 'teoria', 'ejercicio', 'teoria', 'diagrama', 'teoria']);
+    expect(manifiesto.bloques[2]).toMatchObject({ id: 'ejemplo-r1', modalidad: 'predecir' });
+    expect(manifiesto.bloques[4]).toMatchObject({ id: 'ejemplo-e1', titulo: 'Suma dos números' });
   });
 
   it('genera las cuatro variantes con el mismo número de bloques (REQ-04)', () => {
@@ -100,13 +100,14 @@ describe.skipIf(!hayTypst)('capítulo de prueba con Typst 0.15', () => {
   it('cada bloque de teoría lleva su alternativa textual, con quien habla en los diálogos (RNF-03)', () => {
     const teoria = manifiesto.bloques.filter((b) => b.tipo === 'teoria').map((b) => b.alternativa);
     expect(teoria[0]).toContain('lista de órdenes');
-    expect(teoria[1]).toMatch(/Baby Rust:[\s\S]*ya lo sabía[\s\S]*Profesor Rust:[\s\S]*explícalo/);
+    expect(teoria[2]).toMatch(/Baby Rust:[\s\S]*ya lo sabía[\s\S]*Profesor Rust:[\s\S]*explícalo/);
     expect(teoria.join('')).not.toMatch(/data-bloque|<img/);
   });
 
-  it('el código de la teoría cuelga de su bloque con su texto y su salida (REQ-04)', () => {
+  it('el código de la teoría es lo último de su bloque, para que sus botones queden justo debajo (REQ-04)', () => {
+    expect(manifiesto.bloques[0].alternativa).toMatch(/Salida:[\s\S]*hola[\s\S]*<\/pre>\s*(<div><\/div>\s*)?$/);
     expect(manifiesto.bloques[0].codigos).toEqual([{ id: 'ejemplo-c1', ejecutable: true, codigo: expect.stringMatching(/^public class Hola/), salida: 'hola' }]);
-    expect(manifiesto.bloques[2].codigos).toBeUndefined();
+    expect(manifiesto.bloques[1].codigos).toBeUndefined();
   });
 
   it('un gesto inventado o un ejercicio sin sus carpetas no se construyen, y dicen qué falla', () => {
@@ -122,7 +123,7 @@ describe.skipIf(!hayTypst)('capítulo de prueba con Typst 0.15', () => {
   }, 120_000);
 
   it('la nota del profe se queda dentro de la teoría (REQ-04)', () => {
-    expect(manifiesto.bloques[0].alternativa).toContain('Nota del profe');
+    expect(manifiesto.bloques[1].alternativa).toContain('Nota del profe');
   });
 
   it('el tema oscuro cambia los colores del texto y la página no lleva fondo propio (REQ-04)', () => {

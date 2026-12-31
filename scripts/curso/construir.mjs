@@ -14,7 +14,7 @@
 //           <salida>/<idioma>/<capitulo>/<tema>-<escala>/b<N>.svg  (sin glifos)
 //           <salida>/<idioma>/<capitulo>/glifos-<escala>.svg       (glifos compartidos)
 //
-// Cada reto o ejercicio corta la página: con N elementos salen N+1 bloques de teoría. La alternativa
+// Cada reto, ejercicio o código de la teoría corta la página: con N elementos salen N+1 bloques como mucho. La alternativa
 // textual (los SVG solo tienen trazados) sale de exportar la misma fuente a HTML con una marca por elemento.
 // Typst se fija en 0.15.x: la exportación HTML todavía es experimental.
 //
@@ -290,6 +290,7 @@ function compilarCapitulo({ bin, raiz, idioma, carpetaCapitulo, salida }) {
         writeFileSync(join(destino, `glifos-${escala}.svg`), documentoGlifos(glifosEscala));
       }
       const alternativas = trocearAlternativa(html.value);
+      if (!fallo && alternativas.length !== manifiesto.length) fallo = err(`la alternativa textual tiene ${alternativas.length} tramos y hay ${manifiesto.length} páginas: los lectores de pantalla oirían otro bloque`);
       let ensamblado = fallo ?? ensamblar(elementos.value, manifiesto, alternativas);
       if (ensamblado.ok) {
         const conFicheros = adjuntarFicheros(ensamblado.value.bloques, carpetaCapitulo);

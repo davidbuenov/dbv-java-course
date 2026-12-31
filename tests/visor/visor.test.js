@@ -205,7 +205,8 @@ describe('visor', () => {
   it('cada código de la teoría se puede copiar y, si es ejecutable, abrir en el editor (REQ-04)', async () => {
     await visor.cargarIndice();
     const botones = [...document.querySelectorAll('.bloque-codigos button')];
-    expect(botones.map((b) => b.textContent)).toEqual(['visor.copiar', 'visor.abrirEditor', 'visor.copiar']);
+    expect(botones.map((b) => b.textContent)).toEqual(['visor.abrirEditor', 'visor.copiar', 'visor.copiar']);
+    expect(botones[0].getAttribute('aria-label')).toBe('visor.abrirEditor: A');
     botones[0].click();
     botones[1].click();
     botones[2].click();

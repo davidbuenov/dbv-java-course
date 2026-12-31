@@ -201,6 +201,10 @@
     }
   }
   [#metadata((clase: "codigo", id: id, ejecutable: ejecutable, codigo: bloque.text, salida: salida, falla: falla, entrada: entrada)) <bloque>]
+  // La teoría se corta aquí para que la app ponga los botones justo debajo del código, y no al final del tramo.
+  _marca(id)
+  pagebreak(weak: true)
+  _ancla
 }
 
 /// Término del glosario (REQ-20): `definicion` es una cadena en marcado Typst. Se ve como una entrada («nombre: definición») y deja sus datos en el manifiesto.
@@ -280,6 +284,7 @@
   }
   _marca(id + "-fin")
   pagebreak(weak: true)
+  _ancla
 }
 
 /// Ficha de una clase para la teoría: qué sabe (atributos) y qué hace (métodos). Varias, en fila, con `clases`.

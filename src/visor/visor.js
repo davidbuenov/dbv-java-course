@@ -281,24 +281,28 @@
       return seccion;
     }
 
-    /** Copiar (siempre) y abrir en el editor (si es ejecutable) para cada bloque de código de la teoría. */
+    /** Cómo se llama un código para distinguir sus botones: su primer fichero o su primera clase. */
+    const nombreDe = (codigo) => /^\/\/ (\S+)\.java\s*$/m.exec(codigo)?.[1] ?? /\b(?:class|interface|enum|record)\s+(\w+)/.exec(codigo)?.[1] ?? '';
+
+    /** Abrir en el editor (si es ejecutable) y copiar (siempre), justo debajo de cada código de la teoría. */
     function accionesDeCodigo(codigos) {
       const grupo = document.createElement('div');
       grupo.className = 'bloque-codigos';
-      codigos.forEach((c, i) => {
-        const vars = { n: i + 1, total: codigos.length };
+      for (const c of codigos) {
+        const nombre = nombreDe(c.codigo);
         const boton = (clave, accion, clase) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = `btn-chip ${clase ?? ''}`.trim();
-          b.textContent = o.t(clave, vars);
+          b.textContent = o.t(clave);
+          if (nombre) b.setAttribute('aria-label', `${o.t(clave)}: ${nombre}`); // hay muchos iguales en un capítulo
           b.dataset.codigo = c.id;
           b.addEventListener('click', accion);
           grupo.append(b);
         };
-        boton('visor.copiar', () => o.alCopiar?.(c.codigo));
         if (c.ejecutable) boton('visor.abrirEditor', () => o.alAbrirCodigo?.({ id: c.id, titulo: manifiesto?.titulo ?? '', codigo: c.codigo }), 'btn-chip--primario');
-      });
+        boton('visor.copiar', () => o.alCopiar?.(c.codigo));
+      }
       return grupo;
     }
 
