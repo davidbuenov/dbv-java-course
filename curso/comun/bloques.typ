@@ -66,7 +66,7 @@
 
     // Título del capítulo: filete de color debajo, como en el libro compilado.
     show heading.where(level: 1): it => block(width: 100%, breakable: false, below: 0.9em)[
-      #set text(font: _titulo, size: 1.75em, weight: "bold", fill: _colores.texto, tracking: -0.03em)
+      #set text(font: _titulo, size: 1.75em, weight: "bold", fill: _colores.texto, tracking: -0.03em, hyphenate: false)
       #set par(justify: false, leading: 0.4em)
       #it.body
       #v(0.35em, weak: true)
@@ -75,7 +75,7 @@
     show heading.where(level: 2): it => {
       _seccion.step()
       block(above: 1.5em, below: 0.6em, breakable: false, sticky: true)[
-        #set text(font: _sans, size: 1.22em, weight: "bold", fill: _colores.texto)
+        #set text(font: _sans, size: 1.22em, weight: "bold", fill: _colores.texto, hyphenate: false)
         #set par(justify: false)
         #context {
           let n = _numero.get()
@@ -121,6 +121,7 @@
       ),
       inset: (x: 6pt, y: 4.5pt),
     )
+    show table.cell: set par(justify: false)
     show table.cell.where(y: 0): set text(font: _sans, weight: "semibold", size: 0.85em)
     doc
   }
@@ -217,7 +218,11 @@
   (rgb("#0969da"), rgb("#b93a1c"), rgb("#1a7f37"), rgb("#8250df"), rgb("#8a5d00"), rgb("#bf3989"))
 }
 /// `@1` → su color. Las direcciones son ilustrativas: `@1`, `@2`… en orden de creación.
-#let _tinte(dir) = _tintes.at(calc.rem(int(dir.trim("@")) - 1, _tintes.len()))
+// «@3» es un objeto; cualquier otro rótulo (por ejemplo «clase») usa el primer tinte.
+#let _tinte(dir) = {
+  let n = dir.trim("@")
+  if n.match(regex("^\\d+$")) == none { _tintes.at(0) } else { _tintes.at(calc.rem(int(n) - 1, _tintes.len())) }
+}
 #let _esDir(v) = type(v) == str and v.match(regex("^@\d+$")) != none
 #let _valor(v) = if _esDir(v) {
   box(fill: _tinte(v).transparentize(82%), stroke: 0.7pt + _tinte(v), radius: 8pt, inset: (x: 5pt), outset: (y: 2.5pt), text(font: _mono, size: 0.8em, weight: "bold", fill: _tinte(v))[→ #v])
