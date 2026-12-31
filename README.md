@@ -6,7 +6,7 @@
 
 Es una aplicación de escritorio. La 0.1.0 sale para Mac con Apple Silicon. Lleva Java 25 dentro: no hay que instalar nada más y funciona sin conexión.
 
-**Estado: en revisión por el autor.** El estado de cada capítulo está en `curso/estado.json`. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
+**Estado:** el autor ha revisado todos los capítulos. Lo pendiente está en [task.md](dbv-specs-ops/task.md).
 
 ## Qué tiene
 
@@ -29,7 +29,7 @@ La app no está notarizada por Apple y macOS la bloquea la primera vez. Se permi
 xattr -cr "/Applications/DBV Java desde Cero.app"
 ```
 
-Windows y Linux llegarán más adelante.
+En Windows se instalará desde la Microsoft Store; el envío está en preparación. Linux llegará más adelante.
 
 ## Desarrollo
 
@@ -50,7 +50,7 @@ npm run tauri dev   # abre la app
 | `npm run test:ai` | La interfaz y las herramientas del curso |
 | `npm run test:e2e` | La interfaz en un navegador, con accesibilidad |
 
-`npm run tauri build` genera el instalador. Cómo se publica: [docs/PUBLICACION.md](docs/PUBLICACION.md).
+`npm run tauri build` genera el instalador; en Windows, `npm run tauri:windows:build` genera el paquete de la Microsoft Store y `npm run capturas`, sus capturas. Cómo se publica: [docs/PUBLICACION.md](docs/PUBLICACION.md).
 
 ## Documentos
 

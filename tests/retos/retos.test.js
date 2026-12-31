@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-new Function('window', 'document', readFileSync(resolve(process.cwd(), 'src/retos/retos.js'), 'utf8'))(window, document);
+for (const f of ['practica/errores', 'retos/retos']) new Function('window', 'document', readFileSync(resolve(process.cwd(), `src/${f}.js`), 'utf8'))(window, document);
 const { create, comprobar } = window.DBVRetos;
 
 const t = (clave, vars = {}) => `${clave}${Object.keys(vars).length ? JSON.stringify(vars) : ''}`;
@@ -36,6 +36,18 @@ describe('comprobar', () => {
     expect(comprobar({ linea: 4 }, '4')).toBe(true);
     expect(comprobar({ linea: 4 }, '5')).toBe(false);
     expect(comprobar(undefined, 'x')).toBe(false);
+  });
+});
+
+describe('textos con marcas', () => {
+  const marcas = (enunciado) => { const p = montar({ tipo: 'ejercicio', id: 'm', titulo: 'M', enunciado }).querySelector('.reto-enunciado'); return { texto: p.textContent, negrita: [...p.querySelectorAll('strong')].map((n) => n.textContent), codigo: [...p.querySelectorAll('code')].map((n) => n.textContent) }; };
+
+  it('la negrita se ve como negrita, también con código dentro (REQ-04)', () => {
+    expect(marcas('Cuántas están *por debajo* del límite. *Si falta, lanza `Error`.*')).toEqual({ texto: 'Cuántas están por debajo del límite. Si falta, lanza Error.', negrita: ['por debajo', 'Si falta, lanza Error.'], codigo: ['Error'] });
+  });
+
+  it('una multiplicación no es negrita, dentro o fuera del código', () => {
+    expect(marcas('Haz a * b * c y `x*y*z`')).toEqual({ texto: 'Haz a * b * c y x*y*z', negrita: [], codigo: ['x*y*z'] });
   });
 });
 

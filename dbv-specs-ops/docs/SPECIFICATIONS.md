@@ -62,6 +62,7 @@ Vino con la base de código y funciona. **Por validar por el autor:** si algo so
 
 ### Distribución
 - [x] **REQ-24 · Mac con Homebrew:** además del `.dmg`, se instala y se actualiza con `brew` desde un tap propio (petición del autor, 2026-12-31). *Aceptación:* el cask se genera del `.dmg` publicado, pasa `brew style` y se instala sin avisos de obsolescencia.
+- [ ] **REQ-25 · Windows por la Microsoft Store:** es el único canal de Windows (decisión del autor, 2026-12-31). Paquete, ficha y capturas, solo en español. *Aceptación:* el paquete lleva la identidad de Partner Center, la app instalada compila y ejecuta con el Java incluido, y la Store la admite.
 
 ### No funcionales
 - [ ] **RNF-01 · Plataformas:** Windows, macOS y Linux.

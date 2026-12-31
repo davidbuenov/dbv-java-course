@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../src/lenguaje/java.js';
 
-for (const f of ['clasificar', 'fias', 'retos']) new Function('window', 'document', readFileSync(resolve(process.cwd(), `src/retos/${f}.js`), 'utf8'))(window, document);
+for (const f of ['practica/errores', 'retos/clasificar', 'retos/fias', 'retos/retos']) new Function('window', 'document', readFileSync(resolve(process.cwd(), `src/${f}.js`), 'utf8'))(window, document);
 const t = (clave, vars = {}) => Object.values(vars).reduce((x, v) => `${x}|${v}`, clave);
 const esperar = () => new Promise((r) => setTimeout(r, 0));
 let o; let notas; let tarjeta;

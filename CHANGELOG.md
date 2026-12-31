@@ -4,7 +4,18 @@ Cambios relevantes del curso de Java. Formato basado en [Keep a Changelog](https
 
 ## [Sin publicar]
 
+Preparación de la 0.1.1, la primera para Windows.
+
+### Añadido
+- Paquete para la Microsoft Store, `npm run tauri:windows:build` (REQ-25).
+- Ficha de la Store, política de privacidad y diez capturas que se regeneran con `npm run capturas` (REQ-25).
+
+### Cambiado
+- El autor ha revisado los 30 capítulos, los apéndices y el glosario (REQ-03).
+
 ### Corregido
+- Los enunciados y explicaciones de las tarjetas enseñaban los asteriscos en vez de la negrita (REQ-14).
+- Un capítulo podía pedir leer antes otro posterior, si los dos enseñan el mismo concepto (REQ-20).
 - En Windows, los errores de compilación no se explicaban en español ni se señalaban en su pestaña (REQ-12, RNF-01).
 
 ## [0.1.0] - 2026-12-31

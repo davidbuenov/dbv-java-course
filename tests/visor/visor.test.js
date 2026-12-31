@@ -53,7 +53,7 @@ const FICHEROS = {
 let visor;
 let oscuro;
 let pedidos;
-const traducciones = { 'visor.reto': 'Reto', 'visor.ejercicio': 'Ejercicio', 'visor.modalidad.predecir': 'Predice', 'visor.pronto': 'Pronto', 'visor.abierto': 'Abierto: {titulo}', 'visor.pasoDe': 'Paso {n} de {total}', 'visor.pasoAnterior': 'Anterior', 'visor.pasoSiguiente': 'Siguiente', 'visor.noCargo': 'No cargó', 'visor.sinContenido': 'Sin contenido' };
+const traducciones = { 'visor.antes': 'Antes: {capitulos}', 'visor.reto': 'Reto', 'visor.ejercicio': 'Ejercicio', 'visor.modalidad.predecir': 'Predice', 'visor.pronto': 'Pronto', 'visor.abierto': 'Abierto: {titulo}', 'visor.pasoDe': 'Paso {n} de {total}', 'visor.pasoAnterior': 'Anterior', 'visor.pasoSiguiente': 'Siguiente', 'visor.noCargo': 'No cargó', 'visor.sinContenido': 'Sin contenido' };
 const t = (clave, vars = {}) => Object.entries(vars).reduce((texto, [k, v]) => texto.replace(`{${k}}`, v), traducciones[clave] ?? clave);
 
 let copiado;
@@ -284,6 +284,21 @@ describe('progreso en el visor (REQ-19)', () => {
     const hechos = new Set();
     return { visitados, hechos, visitar: (id) => visitados.add(id), visitado: (id) => visitados.has(id), resumen: (bloques) => { const r = bloques.filter((b) => b.tipo === 'reto' || b.tipo === 'ejercicio'); return { hechos: r.filter((b) => hechos.has(b.id)).length, total: r.length }; } };
   };
+
+  it('si dos capítulos enseñan lo mismo, basta con uno y se propone el primero (REQ-20)', async () => {
+    const indice = { es: [{ id: 'uno', titulo: 'Uno', ensena: ['pruebas'] }, { id: 'ej', titulo: 'Ejemplo', necesita: ['pruebas'] }, { id: 'dos', titulo: 'Dos', ensena: ['pruebas'] }] };
+    const ficheros = { ...FICHEROS, 'curso/indice.json': JSON.stringify({ idiomas: indice }), 'curso/es/uno/manifest.json': JSON.stringify({ idioma: 'es', id: 'uno', titulo: 'Uno', bloques: [] }) };
+    const aviso = async (vistos) => {
+      montar(ficheros, { visitar: () => {}, visitado: (id) => vistos.includes(id), resumen: () => ({ hechos: 0, total: 0 }) });
+      await visor.cargarIndice();
+      await visor.abrir('ej');
+      return document.querySelector('#capitulo .visor-antes')?.textContent ?? '';
+    };
+    expect(await aviso(['uno'])).toBe('');
+    const falta = await aviso([]);
+    expect(falta).toContain('Uno');
+    expect(falta).not.toContain('Dos');
+  });
 
   it('marca el capítulo abierto como visitado y lo dice en el índice', async () => {
     const progreso = falso();

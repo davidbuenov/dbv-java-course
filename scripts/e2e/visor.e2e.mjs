@@ -58,7 +58,9 @@ try {
   const porAncho = [];
   for (const ancho of [1200, 1100, 1000, 900, 800, 700, 600, 480, 360]) {
     await h.viewport(ancho, 800);
+    // Se espera a que la página se recoloque: con el equipo cargado, 350 ms fijos medían a medias. Si no llega, falla igual.
     await h.sleep(350);
+    await h.hasta(`(() => { const svg = document.querySelector('.bloque-teoria .bloque-svg svg'); if (!svg) return false; const pagina = svg.viewBox.baseVal.width; const px = svg.getBoundingClientRect().width / pagina * (pagina > 400 ? 11 : 16); return px >= 12 && px <= 21; })()`, 5000);
     porAncho.push({ ancho, ...(await letra()) });
   }
   ok('al estrechar el panel la letra nunca se dispara (12 a 21 px) y acaba en texto grande', porAncho.every((l) => l.px >= 12 && l.px <= 21) && !porAncho.at(-1).normal, JSON.stringify(porAncho));

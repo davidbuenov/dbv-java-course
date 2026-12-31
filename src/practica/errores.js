@@ -18,9 +18,23 @@
 
   const VISIBLES = 3;
 
-  /** Añade a `nodo` un texto con `código` entre comillas invertidas: nodos de texto y `<code>`, nunca HTML. */
-  function conCodigo(nodo, texto) {
-    texto.split('`').forEach((trozo, i) => { if (trozo) nodo.append(i % 2 ? Object.assign(document.createElement('code'), { textContent: trozo }) : trozo); });
+  /**
+   * `código` o *negrita*, que puede llevar código dentro. Una cuenta como `a * b` no es negrita: el asterisco que abre va
+   * tras un espacio o un signo y pegado a lo que marca. Sin «lookbehind»: el motor web de macOS 11 no lo admite.
+   */
+  const MARCAS = /`([^`]*)`|(^|[^\w*])\*((?:`[^`]*`|[^*`\s])(?:(?:`[^`]*`|[^*`\n])*(?:`[^`]*`|[^*`\s]))?)\*(?![\w*])/g;
+
+  /** Añade a `nodo` un texto con sus marcas de código y negrita: nodos de texto y elementos, nunca HTML. @spec REQ-04 */
+  function conCodigo(nodo, texto, claseCodigo = '') {
+    let desde = 0;
+    for (const m of texto.matchAll(MARCAS)) {
+      const antes = texto.slice(desde, m.index) + (m[2] ?? '');
+      if (antes) nodo.append(antes);
+      if (m[3]) nodo.append(conCodigo(document.createElement('strong'), m[3], claseCodigo));
+      else if (m[1]) nodo.append(Object.assign(document.createElement('code'), { textContent: m[1], className: claseCodigo }));
+      desde = m.index + m[0].length;
+    }
+    if (desde < texto.length) nodo.append(texto.slice(desde));
     return nodo;
   }
 

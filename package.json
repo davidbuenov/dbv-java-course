@@ -1,7 +1,7 @@
 {
   "name": "dbv-java-course",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "java": "node scripts/preparar-java.mjs",
@@ -11,6 +11,8 @@
     "revisar": "node scripts/curso/revisar.mjs",
     "curso:publicacion": "node scripts/curso/construir.mjs --publicacion",
     "evals:tutor": "node scripts/evals/tutor.mjs",
+    "capturas": "node scripts/capturas/capturas.mjs",
+    "tauri:windows:build": "node scripts/publicar/empaquetar-msix.mjs",
     "cask": "node scripts/publicar/cask.mjs",
     "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib",
     "test:ai": "vitest run",

@@ -27,6 +27,8 @@
 - **2026-12-31 - Los bancos de interfaz ejecutan Java de verdad:** simular la respuesta de Rust escondió un fallo grave (ver Lecciones).
 
 - **2026-12-31 - Publicación:** repositorio público; Mac por `.dmg` y Homebrew, sin notarizar y sin quitar la cuarentena por el usuario; Windows, por la Microsoft Store desde un PC. Pasos en `docs/PUBLICACION.md`.
+- **2026-12-31 - Capítulos revisados:** el autor ha dado por revisados los 32 (capítulos, apéndices y glosario); entran todos en la publicación.
+- **2026-12-31 - Ficha de la Store solo en español:** la app no está en inglés. Solo van en inglés las notas para la certificación, que lee Microsoft.
 
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*
@@ -47,6 +49,7 @@
 - **`practica.abrir` va en cola:** crear el editor es asíncrono; sin cola, dos clics seguidos creaban dos.
 - **Un botón que existe pero no se ve no existe:** «Abrir en el editor» salía al final del tramo de teoría, lejos del código. Las pruebas lo pulsaban y pasaban; lo vio el autor al usar la app. Cada `#codigo` corta ahora la página y `curso.e2e.mjs` mide la distancia.
 - **Finales de línea en Windows:** Java escribe `\r\n` y en JavaScript `.` y `$` no pasan por `\r`: no se reconocía ningún error de `javac`. El CI de Windows no lo vio porque solo pasa las pruebas de Rust y la autoprueba. Lo que lea la salida de Java separa con `/\r?\n/`.
+- **Vitest y la letra de unidad en Windows:** si la carpeta de trabajo es `d:\` en minúscula, fallan todas las pruebas con «failed to find the runner». Con `D:\` pasan.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 
 ## 🚫 Rejection Memory (Caminos Descartados)

@@ -126,13 +126,17 @@
     }
 
     /**
-     * Capítulos sin visitar que enseñan lo que este necesita. Es un aviso, no un bloqueo.
+     * Capítulos sin visitar que enseñan lo que este necesita. Es un aviso, no un bloqueo. Si varios enseñan lo mismo, basta
+     * con haber visto uno, y se propone el primero.
      * @spec REQ-20
      */
     function pendientesDe(id) {
       const capitulos = datos.idiomas[idiomaContenido] ?? [];
       const necesita = capitulos.find((c) => c.id === id)?.necesita ?? [];
-      return capitulos.filter((c) => c.id !== id && !o.progreso?.visitado(c.id) && c.ensena?.some((k) => necesita.includes(k)));
+      const porVer = necesita.map((k) => capitulos.filter((c) => c.id !== id && c.ensena?.includes(k)))
+        .filter((ensenan) => !ensenan.some((c) => o.progreso?.visitado(c.id)))
+        .map((ensenan) => ensenan[0]);
+      return capitulos.filter((c) => porVer.includes(c));
     }
 
     function pintarIndice(actual) {

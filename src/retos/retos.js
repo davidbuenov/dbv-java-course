@@ -67,13 +67,7 @@
       b.type = 'button';
       return b;
     };
-    /** Texto con `código` entre comillas inversas: el código se pinta como tal (sin innerHTML). */
-    const conCodigo = (nodo, texto) => {
-      texto.split('`').forEach((trozo, i) => {
-        if (trozo) nodo.append(i % 2 ? el('code', 'reto-enlinea', trozo) : document.createTextNode(trozo));
-      });
-      return nodo;
-    };
+    const conCodigo = (nodo, texto) => window.DBVErrores.conCodigo(nodo, texto, 'reto-enlinea');
     let contador = 0;
     const nuevoId = (base) => `${base}-${(contador += 1)}`;
 

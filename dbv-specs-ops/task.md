@@ -2,9 +2,9 @@
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: curso interactivo de Java para quien empieza a programar en la universidad: diseñar, programar y supervisar a la IA
-* **Estado actual**: app y curso completos, en revisión por el autor; fases test y code-simplify hechas para la 0.1.0 (2026-12-31)
+* **Estado actual**: 0.1.0 publicada para Mac; 0.1.1 para la Microsoft Store preparada y sin enviar (2026-12-31)
 * **Última decisión técnica**: contrato común entre Rust y la ventana en `tests/contrato/`
-* **Próximo paso**: el autor revisa capítulos y se prepara Windows en su PC
+* **Próximo paso**: probar a mano el paquete de Windows y enviarlo a la Store
 
 ## Checklist de Tareas
 
@@ -25,7 +25,7 @@
 
 ### Fase 2 · Contenido
 - [x] Capítulos 0 a 29, apéndices y glosario en borrador — REQ-01, REQ-05, REQ-15, REQ-17
-- [ ] **Revisión del autor, capítulo a capítulo** (`curso/estado.json`) — REQ-03
+- [x] **Revisión del autor, capítulo a capítulo** (`curso/estado.json`) — REQ-03
 - [ ] **Notas del profe** (`#nota-profe`) — solo las escribe el autor
 - [ ] **Validar los requisitos heredados REQ-21 a REQ-23** — autor
 
@@ -37,7 +37,8 @@
 - [x] Fuentes de Temurin adjuntas a la 0.1.0; repetir en cada versión (`docs/PUBLICACION.md`) — licencia
 - [x] Homebrew: tap `homebrew-dbv-java-course`; su CI instala, autoprueba y desinstala — REQ-24
 - [ ] AppImage: `linuxdeploy` no encuentra `libjvm.so` del Java incluido (el `.deb` sí funciona en CI) — REQ-08
-- [ ] Windows: MSIX y Microsoft Store, en el PC del autor
+- [x] Windows: paquete MSIX, ficha, capturas y privacidad de la 0.1.1 — REQ-25
+- [ ] Windows: prueba a mano, Certification Kit, GitHub Pages y envío (`docs/PUBLICACION.md`) — REQ-25
 - [ ] Firma y notarización de Mac (cuenta de Apple Developer), opcional
 
 ## 📚 Ciclos cerrados
@@ -49,13 +50,12 @@
 
 - El texto oculto para lectores de pantalla de los diagramas no se ha probado con un lector real.
 - La consola parte las líneas largas y el `^` de `javac` puede quedar desalineado.
-- `visor.e2e.mjs`: la prueba de la letra al estrechar el panel falló una vez en Windows con los bancos en paralelo (5 de 5 en solitario). Causa probable: espera fija de 350 ms; cambiarla por `hasta`.
 
 ---
 
 ## 🔄 Context Snapshot / Snapshot de Contexto
 
 > **Last update / Última actualización:** 2026-12-31
-> **Exact point / Punto exacto:** todo el contenido escrito y verificado con Java; app empaquetada en Mac; todo en la rama principal
-> **Pending / Pendiente:** revisión del autor, Windows y Linux
-> **Next step / Próximo paso:** MSIX y Microsoft Store, en un PC con Windows
+> **Exact point / Punto exacto:** paquete 0.1.1 de Windows generado y autoprobado; ficha, capturas y privacidad escritas
+> **Pending / Pendiente:** envío a la Store, y Linux
+> **Next step / Próximo paso:** prueba a mano y envío desde Partner Center
