@@ -41,7 +41,9 @@
 - **Edge sin ventana en Mac:** con `--disable-gpu` no hay WebGL (personajes) y sin emular el foco no se cumple `:focus`.
 - **Líneas en retos `fias` con varios ficheros:** `lineas` cuenta sobre el texto unido, con una línea más por cada `// Fichero.java`.
 - **`xvfb-run` y `TMPDIR` con espacios:** el CI de la Fase 0 falló al abrir la pantalla en Linux. Causa probable, sin confirmar; `app.yml` pone `TMPDIR` después de `xvfb-run`.
-- **Esperas fijas en los bancos:** con el equipo cargado fallaban sin que la app tuviera nada malo. Al arrancar y al abrir un capítulo se espera a la condición con `hasta`, y si no llega se lanza un error.
+- **Esperas fijas en los bancos:** con el equipo cargado fallaban sin que la app tuviera nada malo. Al arrancar y al abrir un capítulo se espera a la condición con `hasta`, y si no llega se lanza un error. En el CI, más lento, fallaron otros cuatro por lo mismo: las esperas que quedan van multiplicadas por `MARGEN` (`harness.mjs`).
+- **Edge en el CI de Linux:** la imagen de GitHub trae `msedge-sandbox` sin sus permisos y Edge se cierra al abrir. `curso.yml` los corrige (`root`, `4755`); no hace falta quitar el aislamiento.
+- **Rutas con enlaces simbólicos en Mac:** si la app se abre desde una (por ejemplo `/var/…`), no encuentra su Java y la autoprueba dice «no hay Java». Causa probable: Tauri no da ahí la carpeta de recursos. Desde `/Volumes` y `/Applications` funciona.
 - **`practica.abrir` va en cola:** crear el editor es asíncrono; sin cola, dos clics seguidos creaban dos.
 - **Un botón que existe pero no se ve no existe:** «Abrir en el editor» salía al final del tramo de teoría, lejos del código. Las pruebas lo pulsaban y pasaban; lo vio el autor al usar la app. Cada `#codigo` corta ahora la página y `curso.e2e.mjs` mide la distancia.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
