@@ -80,7 +80,7 @@ const aiRequests = `performance.getEntriesByType('resource').map((r) => r.name).
     await h.sleep(800);
     await h.abrirCapitulo();
     await h.eval(`document.getElementById('btn-ai').click()`);
-    await h.sleep(1500);
+    await h.hasta(`document.querySelector('.ai-panel__input')`, 30_000);
     const panel = await h.eval(`return { open: !document.getElementById('ai-panel-container').classList.contains('hidden'), modal: !document.getElementById('ai-connect-modal').classList.contains('hidden'), title: document.querySelector('.ai-panel__title')?.textContent }`);
     ok('con una conexión, ✨ abre el Asistente (no el modal)', panel.open && !panel.modal, JSON.stringify(panel));
 

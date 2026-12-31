@@ -35,6 +35,8 @@ const EDGE_CANDIDATES = [
 export const findEdge = () => EDGE_CANDIDATES.find((candidate) => existsSync(candidate)) ?? null;
 const EDGE = findEdge();
 const AGENTE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0';
+/** Las máquinas del CI son más lentas: allí, el triple de margen antes de mirar. Solo alarga la espera, no relaja nada. */
+export const MARGEN = process.env.CI ? 3 : 1;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** La política de contenido de la app real (`tauri.conf.json`): el banco la aplica para que una violación sea un fallo. */
@@ -174,6 +176,8 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Network.enable');
+  // E2E_LENTO=6 frena el procesador del navegador 6 veces: reproduce aquí la máquina del CI, que es más lenta.
+  if (Number(process.env.E2E_LENTO) > 1) await send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.E2E_LENTO) });
   await send('Emulation.setFocusEmulationEnabled', { enabled: true }); // como una ventana activa: sin esto `:focus` no se cumple
   const errors = [];
   const poll = () => { for (const e of events.splice(0)) {
@@ -245,7 +249,7 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
       await send('Input.dispatchKeyEvent', { ...press, key, code, windowsVirtualKeyCode: vk, modifiers });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, modifiers });
     },
-    sleep,
+    sleep: (ms) => sleep(ms * MARGEN),
     /** Escribe donde está el foco, como el teclado (sin los estilos que arrastra `execCommand`). */
     async teclear(texto) {
       await send('Input.insertText', { text: texto });

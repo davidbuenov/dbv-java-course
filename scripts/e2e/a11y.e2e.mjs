@@ -15,7 +15,7 @@
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { abrirBanco, launch } from './harness.mjs';
+import { abrirBanco, launch, MARGEN } from './harness.mjs';
 
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa', 'best-practice'];
@@ -91,7 +91,7 @@ const SCREENS = [
   {
     name: '«¿Te fías?» con todos sus pasos abiertos',
     open: `const f = document.querySelector('[data-id="prueba-fias"]'); const p = (t) => [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === t && !b.disabled)?.click();
-      p('No me fío'); await wait(100); p('Decirme la línea'); await wait(100); p('Pasar las pruebas del curso'); await wait(2500); f.querySelectorAll('input[type=radio]')[1]?.click(); p('Probar este arreglo'); await wait(2500);
+      p('No me fío'); await wait(100); p('Decirme la línea'); await wait(100); p('Pasar las pruebas del curso'); await hasta(() => f.querySelector('input[type=radio]')); await wait(100); f.querySelectorAll('input[type=radio]')[1]?.click(); p('Probar este arreglo'); await hasta(() => f.querySelector('textarea'));
       document.querySelectorAll('[data-id="prueba-modelar"] select').forEach((m) => { m.value = 'int'; }); [...document.querySelectorAll('[data-id="prueba-modelar"] button')].find((b) => /comprobar/i.test(b.textContent)).click()`,
     close: '',
     expect: `document.querySelector('[data-id="prueba-fias"] textarea') && document.querySelector('.clasificar__fila.mal')`,
@@ -117,7 +117,7 @@ const SCREENS = [
 const [parte, partes] = (process.env.E2E_PARTE ?? '1/1').split('/').map(Number);
 const MIAS = SCREENS.filter((s, i) => s.siempre || i % partes === parte - 1);
 
-const run = (h, body) => h.eval(`const wait = (ms) => new Promise((r) => setTimeout(r, ms)); ${body}`);
+const run = (h, body) => h.eval(`const wait = (ms) => new Promise((r) => setTimeout(r, ms * ${MARGEN})); const hasta = async (si) => { for (let i = 0; i < 400 && !si(); i += 1) await new Promise((r) => setTimeout(r, 50)); }; ${body}`);
 const audit = (h) => run(h, `const r = await axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(TAGS)} }, rules: { 'target-size': { enabled: true } } });
   return r.violations.flatMap((v) => v.nodes.map((n) => v.id + ' · ' + n.target.join(' ') + ' · ' + (n.any[0]?.message ?? n.all[0]?.message ?? n.none[0]?.message ?? v.help)))`);
 

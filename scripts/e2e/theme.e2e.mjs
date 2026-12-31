@@ -66,6 +66,7 @@ const state = `{ theme: document.documentElement.dataset.theme, bg: getComputedS
 
     await h.eval(`setTimeout(() => location.reload(), 0)`);
     await h.sleep(1500);
+    await h.hasta(`document.body && document.querySelector('#theme-quick button')`, 30_000);
     const again = await h.eval(`return ${state}`);
     ok('al recargar se conservan el tema y el color', again.theme === 'custom' && again.bg === 'rgb(16, 32, 48)', JSON.stringify(again));
     await click('#theme-quick button:first-child');
@@ -85,7 +86,7 @@ const state = `{ theme: document.documentElement.dataset.theme, bg: getComputedS
   const h = await start({ width: 1280, height: 800 });
   try {
     await h.eval(`document.getElementById('btn-ai').click()`);
-    await h.sleep(1500);
+    await h.hasta(`document.querySelector('.ai-panel__title')`, 30_000);
     const wrong = await h.eval(`const bad = [];
       for (const id of DBVThemes.ALL_THEME_IDS) {
         DBVThemes.setTheme(id);
