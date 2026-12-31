@@ -19,6 +19,7 @@
 - [x] Bancos de interfaz con Java y axe — RNF-02, RNF-03
 - [x] App empaquetada y autoprobada en Mac — REQ-08, RNF-05
 - [x] Evaluaciones del tutor adaptadas — REQ-18
+- [ ] Repetir las evaluaciones del tutor con un modelo mayor y varias pasadas — REQ-18
 - [ ] **Subir `v1` y revisar el CI** — autor
 
 ### Fase 2 · Contenido

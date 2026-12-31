@@ -39,12 +39,15 @@
 - **Edge sin ventana en Mac:** con `--disable-gpu` no hay WebGL (personajes) y sin emular el foco no se cumple `:focus`.
 - **Líneas en retos `fias` con varios ficheros:** `lineas` cuenta sobre el texto unido, con una línea más por cada `// Fichero.java`.
 - **`xvfb-run` y `TMPDIR` con espacios:** el CI de la Fase 0 falló al abrir la pantalla en Linux. Causa probable, sin confirmar; `app.yml` pone `TMPDIR` después de `xvfb-run`.
+- **Esperas fijas en los bancos:** con el equipo cargado, `abrirCapitulo` pulsaba el índice antes de que existiera y el clic se perdía. Se espera a la condición con `hasta`, y si no llega se lanza un error.
 - **Heredadas del curso de Rust:** en `docs/conocimiento/01-curso-de-rust.md` (raíz), sección «Lecciones que se heredan».
 
 ## 🚫 Rejection Memory (Caminos Descartados)
 *Enfoques probados o evaluados y descartados (una arquitectura que no superó el Architect Review, un arreglo o un refactor que hubo que revertir). La IA la lee antes de proponer un enfoque en `/dbv-plan`, `/dbv-test`, `/dbv-code-simplify` y `/dbv-maintain` para no repetirlos. Es evidencia, no una orden: si el contexto cambia, se reabre explicándolo. El número es el máximo + 1 y nunca se reutiliza; una entrada que deja de aplicar se tacha y se anota por qué. Formato: `- **REJECTED-NN** (AAAA-MM-DD) · Ámbito: <dónde aplica> — Intento: <qué se probó> → Motivo: <evidencia del fallo> → En su lugar: <alternativa>`.*
 
 - **REJECTED-01** (2026-12-31) · Ámbito: Java incluido en la app — Intento: generar el archivo CDS con `jlink --generate-cds-archive` → Motivo: ahorra unas centésimas de segundo y añade 28 MB en disco (7,5 MB comprimidos), medido en Mac → En su lugar: Java reducido sin CDS.
+
+- **REJECTED-02** (2026-12-31) · Ámbito: instrucciones del tutor — Intento: insistir («ALWAYS copy the original English message…») para que cite el error → Motivo: con `qwen3:8b` el caso siguió fallando y el total fue 9 de 13, frente a 11 (una pasada, dentro del azar) → En su lugar: medir con `--repeticiones 3` o más y con un modelo mayor antes de retocar.
 
 ## 🗺️ Mapa de Relaciones
 *Breve descripción de cómo interactúan los módulos actuales para ayudar a la IA a navegar el código.*

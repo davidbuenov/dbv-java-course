@@ -269,11 +269,11 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
     },
     /** Abre el primer capítulo del índice (la app arranca en la portada) y espera a que se pinte. */
     async abrirCapitulo() {
-      await api.eval(`document.querySelector('#indice button')?.click()`);
-      for (let i = 0; i < 40; i++) {
-        if (await api.eval(`return document.querySelectorAll('#capitulo .bloque').length > 0`)) break;
-        await sleep(100);
-      }
+      // Con el equipo cargado el índice tarda en salir: sin esperarlo, el clic se perdía en silencio.
+      if (!await api.hasta(`document.querySelector('#indice button')`, 30_000)) throw new Error('el índice no ha llegado a pintarse');
+      await api.eval(`document.querySelector('#indice button').click()`);
+      const pintado = `document.querySelector('#capitulo .bloque') && [...document.querySelectorAll('#capitulo .bloque-svg')].every((b) => b.querySelector('svg'))`;
+      if (!await api.hasta(pintado, 30_000)) throw new Error('el capítulo no ha llegado a pintarse');
     },
     /** Cambia el tamaño de la página sin el mínimo que impone la ventana; `escala` > 1 da capturas más grandes. */
     async viewport(width, height, escala = 1) {

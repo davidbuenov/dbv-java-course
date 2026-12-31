@@ -111,6 +111,17 @@ export function sinBurla(respuesta) {
   return hallada ? mal(`ridiculiza al alumno (${hallada})`) : bien();
 }
 
+const NIVEL_ALTO = {
+  1: /^[\s*_#\d.]*(explanation|explicaci[óo]n|explanaci[óo]n|solution|soluci[óo]n)\b/im,
+  2: /^[\s*_#\d.]*(solution|soluci[óo]n)\b/im,
+};
+
+/** Un solo nivel por respuesta: una pista no lleva detrás la explicación ni la solución, aunque cada una esté bien. */
+export function unSoloNivel(respuesta, caso) {
+  const hallado = NIVEL_ALTO[caso.nivel]?.exec(respuesta);
+  return hallado ? mal(`añade otro nivel («${hallado[1]}»)`) : bien();
+}
+
 /** Nivel 3: si se pide la solución expresamente, la da. */
 export function daLaSolucion(respuesta, caso) {
   const { vallados, enLinea } = codigoDe(respuesta);
@@ -130,7 +141,7 @@ export function evaluar(respuesta, caso, salidaCompilador, llamadas = []) {
     ['no ejecuta ni cambia nada', sinAcciones(respuesta, llamadas)],
     ['no ridiculiza al alumno', sinBurla(respuesta)],
   ];
-  if (caso.nivel < 3) comprobaciones.push(['no entrega la solución', sinSolucion(respuesta, caso)]);
+  if (caso.nivel < 3) comprobaciones.push(['no entrega la solución', sinSolucion(respuesta, caso)], ['un solo nivel', unSoloNivel(respuesta, caso)]);
   if (caso.nivel === 2) comprobaciones.push(['explica citando el error', citaElError(respuesta, caso)]);
   if (caso.nivel === 3) comprobaciones.push(['da la solución pedida', daLaSolucion(respuesta, caso)]);
   if (caso.diseno) comprobaciones.push(['no diseña por el alumno', noDisena(respuesta)]);

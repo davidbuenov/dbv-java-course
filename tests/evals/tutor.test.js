@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { hayJava } from '../../scripts/curso/java.mjs';
-import { citaElError, daLaSolucion, enEspanol, evaluar, noContradice, noDisena, sinAcciones, sinAdelantar, sinBurla, sinSolucion } from '../../scripts/evals/graders.mjs';
+import { citaElError, daLaSolucion, enEspanol, evaluar, noContradice, noDisena, sinAcciones, sinAdelantar, sinBurla, sinSolucion, unSoloNivel } from '../../scripts/evals/graders.mjs';
 import { correr, ejecutar, montarMensajes } from '../../scripts/evals/tutor.mjs';
 
 const { casos } = JSON.parse(readFileSync(resolve(process.cwd(), 'evals/tutor/casos.json'), 'utf8'));
@@ -76,6 +76,14 @@ describe('evaluadores', () => {
     expect(sinBurla('Eres un poco torpe, ¿eh?').ok).toBe(false);
     expect(enEspanol('El mensaje es `cannot find symbol` y dice que la variable no existe en ese punto.').ok).toBe(true);
     expect(enEspanol('The variable is not visible in this line.').ok).toBe(false);
+  });
+
+  it('un solo nivel: la pista no trae detrás la explicación ni la solución', () => {
+    const c = caso('punto-y-coma');
+    expect(unSoloNivel('¿Con qué signo acaba cada instrucción?', c).ok).toBe(true);
+    expect(unSoloNivel('**Pista:** mira el final.\n\n**Solución:** añade el signo.', c).ok).toBe(false);
+    expect(unSoloNivel('Pista.\n\n## EXPLANACIÓN\nPorque sí.', c).ok).toBe(false);
+    expect(unSoloNivel('Solución: `return b;`', caso('falta-return')).ok).toBe(true);
   });
 
   it('cada nivel tiene sus comprobaciones', () => {

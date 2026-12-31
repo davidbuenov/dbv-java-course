@@ -119,3 +119,5 @@ Decididas el 2026-12-31:
 - [ ] No usa conceptos de capítulos posteriores.
 - [ ] La explicación de un error no contradice al compilador.
 - [ ] Nunca ejecuta código ni aplica cambios sin revisión.
+
+**Medido el 2026-12-31** con `qwen3:8b` en local, 13 casos y una pasada por versión: 6 aciertos con las primeras instrucciones y 11 con las actuales. Fallan citar siempre el mensaje original y no nombrar el arreglo en la pista. Faltan varias repeticiones y un modelo mayor antes de dar REQ-18 por cumplido.
