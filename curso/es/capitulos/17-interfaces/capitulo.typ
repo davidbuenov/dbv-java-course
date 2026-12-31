@@ -132,7 +132,7 @@ public class SillaElectrica extends Material implements Reparable, Recargable
 
 #table(
   columns: (1fr, 1fr, 1fr),
-  table.header([], [Clase abstracta], [Interfaz]),
+  table.header([Qué comparas], [Clase abstracta], [Interfaz]),
   [Dice…], [qué *eres*], [qué *sabes hacer*],
   [Atributos], [sí], [no (solo constantes)],
   [Métodos terminados], [sí], [solo `default`],

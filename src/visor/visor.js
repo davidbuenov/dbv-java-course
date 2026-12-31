@@ -25,7 +25,7 @@
     return `${oscuro ? 'oscuro' : 'claro'}-${ancho > 0 && ancho < ANCHO_NORMAL_PX ? 'ampliada' : 'normal'}`;
   }
 
-  /** Copia solo las etiquetas permitidas y ningún atributo (la alternativa viene de nuestra propia construcción). */
+  /** Copia solo las etiquetas permitidas, sin atributos salvo la dirección web de un enlace (la alternativa viene de nuestra propia construcción). */
   function sanitizar(html) {
     const origen = new DOMParser().parseFromString(String(html), 'text/html').body;
     const destino = document.createDocumentFragment();
@@ -36,6 +36,10 @@
           const copia = document.createElement(hijo.tagName.toLowerCase());
           copiar(hijo, copia);
           padre.append(copia);
+        } else if (hijo.nodeType === Node.ELEMENT_NODE && hijo.tagName === 'A' && /^https?:/.test(hijo.getAttribute('href') ?? '')) {
+          const enlace = Object.assign(document.createElement('a'), { href: hijo.getAttribute('href') });
+          copiar(hijo, enlace);
+          padre.append(enlace);
         } else if (hijo.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE'].includes(hijo.tagName)) copiar(hijo, padre);
       }
     };
@@ -86,6 +90,19 @@
       const zoom = parseFloat(getComputedStyle(o.articulo).getPropertyValue('--z')) || 1;
       return (o.articulo.clientWidth || o.articulo.parentElement?.clientWidth || 0) / zoom;
     };
+
+    /**
+     * Los enlaces de la teoría se abren en el navegador: si navegara la ventana, el curso desaparecería. Los del dibujo
+     * salen del recorrido del tabulador porque van repetidos en la alternativa textual, que se ve al recibir el foco.
+     */
+    o.articulo.addEventListener('click', (evento) => {
+      const enlace = evento.target.closest?.('a');
+      const url = enlace?.getAttribute('href') ?? enlace?.getAttribute('xlink:href') ?? '';
+      if (/^https?:/.test(url)) {
+        evento.preventDefault();
+        o.abrirEnlace?.(url);
+      }
+    });
 
     function mensaje(clave, rol) {
       const p = document.createElement('p');
@@ -367,6 +384,7 @@
           dibujo.className = 'bloque-svg';
           dibujo.setAttribute('aria-hidden', 'true');
           const svg = leerSvg(svgs.get(bloque.pagina));
+          svg?.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
           if (svg) dibujo.append(svg);
           const alternativa = document.createElement('div');
           alternativa.className = 'solo-lectores';

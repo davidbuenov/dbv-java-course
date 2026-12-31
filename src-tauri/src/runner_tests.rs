@@ -201,3 +201,14 @@ fn the_bundled_java_wins_over_an_installed_one() {
     assert_eq!((found.path, found.bundled), (Some(other), false));
     assert_eq!(locate(&[missing], &[PathBuf::from("/usr")]).path, None);
 }
+
+/// El JSON que recibe la ventana es el de `tests/contrato/no-compila.json`; `ejecutores.test.js` lee ese mismo fichero.
+/// Sin esto, los dos lados pueden pasar sus pruebas y no entenderse.
+#[test]
+fn the_window_receives_the_agreed_json() {
+    let outcome = Outcome { status: Some(1), stdout: String::new(), stderr: "Main.java:4: error: ';' expected\n".into(), timed_out: false, cancelled: false, truncated: false };
+    let r = result_of(outcome, Phase::Compile, Duration::from_secs(20), false, vec![file("notas.txt", "hola")]);
+    let agreed: serde_json::Value = serde_json::from_str(include_str!("../../tests/contrato/no-compila.json")).unwrap();
+    assert_eq!(serde_json::to_value(r).unwrap(), agreed);
+    assert_eq!(serde_json::to_value(Phase::Run).unwrap(), "run");
+}

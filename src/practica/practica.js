@@ -364,6 +364,12 @@
       if (ejecucion === numero) refs.consola.textContent += evento.text;
     }
 
+    /** ¿El mismo programa? El editor devuelve los ficheros ya ordenados y con su cabecera, que el original puede no traer. */
+    const esElMismo = (a, b) => {
+      const [x, y] = [a, b].map((texto) => window.DBVJava.unir(window.DBVJava.separar(texto)).replace(/\n+$/, ''));
+      return x === y;
+    };
+
     /** Texto con `código` entre comillas invertidas → nodos de texto y `<code>` (nunca HTML). @spec REQ-37 */
     function conCodigo(texto) {
       return String(texto ?? '').split('`')
@@ -573,7 +579,7 @@
         refs.estado.textContent = '';
         const alCambiar = (texto) => {
           // El código de la IA no se guarda: cada vez que la IA muestra uno es un id nuevo y se acumularían.
-          if (actual === mio && !mio.origenIA && texto !== mio.inicial) o.guardarCodigo?.(mio.id, texto);
+          if (actual === mio && !mio.origenIA && !esElMismo(texto, mio.inicial)) o.guardarCodigo?.(mio.id, texto);
           if (actual === mio && !refs.programa.classList.contains('hidden')) pintarContexto();
           if (actual === mio) {
             rotularAyuda();
@@ -609,7 +615,7 @@
     }
 
     /** ¿Tiene el alumno cambios que se perderían al sustituir el código abierto? */
-    const hayCambios = () => Boolean(actual && editor && editor.obtener() !== actual.inicial);
+    const hayCambios = () => Boolean(actual && editor && !esElMismo(editor.obtener(), actual.inicial));
 
     /** ¿Hay cambios que no se guardan? Solo el código que propuso la IA (el de los ejercicios se guarda al teclear). */
     const cambiosSinGuardar = () => Boolean(actual?.origenIA) && hayCambios();

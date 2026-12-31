@@ -165,7 +165,7 @@ En este curso los programas son pequeños y van sin paquete. En Eclipse, crea un
 
 #table(
   columns: (auto, auto, auto, auto),
-  table.header([], [La clase], [Su paquete], [Todo el mundo]),
+  table.header([Se ve desde…], [La clase], [Su paquete], [Todo el mundo]),
   [`private`], [sí], [no], [no],
   [(sin nada)], [sí], [sí], [no],
   [`public`], [sí], [sí], [sí],

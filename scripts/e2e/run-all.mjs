@@ -1,28 +1,43 @@
-#!/usr/bin/env node
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Pasa todos los bancos de navegador
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
-// Ejecuta en serie todos los bancos de interfaz (`*.e2e.mjs`) y devuelve un código
-// de salida distinto de cero si alguno falla. Cada banco lanza su propio Edge
-// headless, así que no se pueden paralelizar (comparten el puerto de depuración).
 //
-// Uso: npm run test:e2e
+// Cada banco es un proceso con su navegador y su puerto, así que van de cuatro en cuatro. La salida de cada uno se enseña
+// entera al terminar. Acaba con error si falla alguno.
+//
+// Uso: npm run test:e2e [-- nombre…]
 
+import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const suites = readdirSync(dir).filter((name) => name.endsWith('.e2e.mjs')).sort();
-let failed = 0;
-for (const suite of suites) {
-  console.log(`\n━━ ${suite}`);
-  const run = spawnSync(process.execPath, [path.join(dir, suite)], { stdio: 'inherit' });
-  if (run.status !== 0) failed++;
+const pedidos = process.argv.slice(2);
+const bancos = readdirSync(dir).filter((n) => n.endsWith('.e2e.mjs') && (!pedidos.length || pedidos.some((p) => n.startsWith(p)))).sort();
+// Los dos más largos (todas las pantallas en todos los temas y todos los capítulos) van en dos mitades.
+const pendientes = bancos.flatMap((b) => (/^(a11y|curso)\./.test(b) ? ['1/2', '2/2'].map((parte) => ({ banco: b, parte })) : [{ banco: b }]));
+const total = pendientes.length;
+let fallan = 0;
+
+function pasar({ banco, parte }) {
+  return new Promise((listo) => {
+    const p = spawn(process.execPath, [path.join(dir, banco)], { env: parte ? { ...process.env, E2E_PARTE: parte } : process.env });
+    let salida = '';
+    for (const s of [p.stdout, p.stderr]) s.setEncoding('utf8').on('data', (d) => { salida += d; });
+    p.on('close', (codigo) => {
+      console.log(`\n━━ ${banco}${parte ? ` (${parte})` : ''}\n${salida.trimEnd()}`);
+      if (codigo !== 0) fallan += 1;
+      listo();
+    });
+  });
 }
-console.log(failed ? `\n${failed} de ${suites.length} bancos fallan.` : `\n${suites.length} bancos correctos.`);
-process.exit(failed ? 1 : 0);
+async function turno() {
+  while (pendientes.length) await pasar(pendientes.shift());
+}
+await Promise.all([turno(), turno(), turno(), turno()]);
+console.log(fallan ? `\n${fallan} de ${total} fallan.` : `\n${bancos.length} bancos correctos.`);
+process.exit(fallan || !bancos.length ? 1 : 0);

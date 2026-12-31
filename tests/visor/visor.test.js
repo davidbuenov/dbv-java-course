@@ -23,7 +23,7 @@ const GLIFOS = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><de
 const MANIFIESTO = {
   idioma: 'es', id: 'ej', titulo: 'Ejemplo',
   bloques: [
-    { tipo: 'teoria', pagina: 1, alternativa: '<h2>Hola</h2><p onclick="x()">Texto <strong>fuerte</strong><script>alert(1)</script></p>', codigos: [{ id: 'ej-c1', ejecutable: true, codigo: 'fn main() {}'}, { id: 'ej-c2', ejecutable: false, codigo: 'let x = 1;' }] },
+    { tipo: 'teoria', pagina: 1, alternativa: '<h2>Hola</h2><p onclick="x()">Texto <strong>fuerte</strong><script>alert(1)</script></p>', codigos: [{ id: 'ej-c1', ejecutable: true, codigo: 'class A {}'}, { id: 'ej-c2', ejecutable: false, codigo: 'int x = 1;' }] },
     { tipo: 'reto', id: 'ej-r1', modalidad: 'predecir', enunciado: '¿Compila?' },
     { tipo: 'teoria', pagina: 2, alternativa: '<p>Fin</p>' },
     { tipo: 'ejercicio', id: 'ej-e1', titulo: 'Arregla' },
@@ -100,12 +100,20 @@ describe('sanitizar', () => {
   });
 });
 
+describe('enlaces de la teoría', () => {
+  it('solo pasan los que van a una página web', () => {
+    const div = document.createElement('div');
+    div.append(sanitizar('<a href="https://dev.java/" onclick="x()">dev.java</a> <a href="javascript:alert(1)">malo</a>'));
+    expect(div.innerHTML).toBe('<a href="https://dev.java/">dev.java</a> malo');
+  });
+});
+
 describe('visor (lo que la IA consulta, REQ-29)', () => {
   const textoTeoria = (titulo, cuerpo) => `<h2>${titulo}</h2><p>${cuerpo}</p>`;
   const ficheros = () => ({
     ...FICHEROS,
     'curso/indice.json': JSON.stringify({ idiomas: { es: [{ id: 'ej', titulo: 'Ejemplo', estado: 'revisado' }, { id: 'dos', titulo: 'Propiedad' }] } }),
-    'curso/es/ej/manifest.json': JSON.stringify({ ...MANIFIESTO, bloques: [{ tipo: 'teoria', pagina: 1, alternativa: textoTeoria('Variables', 'Una variable es inmutable por defecto.') + textoTeoria('Préstamos', 'Una referencia mutable es exclusiva: no puede haber otra a la vez.') }, { tipo: 'reto', id: 'ej-r1', modalidad: 'predecir', enunciado: '¿Compila?' }, { tipo: 'ejercicio', id: 'ej-e1', titulo: 'Arregla', inicial: 'fn main() {}', tests: '' }] }),
+    'curso/es/ej/manifest.json': JSON.stringify({ ...MANIFIESTO, bloques: [{ tipo: 'teoria', pagina: 1, alternativa: textoTeoria('Variables', 'Una variable es inmutable por defecto.') + textoTeoria('Préstamos', 'Una referencia mutable es exclusiva: no puede haber otra a la vez.') }, { tipo: 'reto', id: 'ej-r1', modalidad: 'predecir', enunciado: '¿Compila?' }, { tipo: 'ejercicio', id: 'ej-e1', titulo: 'Arregla', inicial: 'class A {}', tests: '' }] }),
     'curso/es/dos/manifest.json': JSON.stringify({ ...MANIFIESTO, id: 'dos', titulo: 'Propiedad', bloques: [{ tipo: 'teoria', pagina: 1, alternativa: textoTeoria('Mover', 'El valor se mueve y el dueño anterior ya no puede usarlo.') }] }),
     'curso/es/glosario.json': JSON.stringify({ terminos: [{ id: 'dueno', nombre: 'dueño', alias: ['owner'], definicion: 'Quien libera el valor.', capitulo: 'dos', capituloTitulo: 'Propiedad' }] }),
   });
@@ -142,7 +150,7 @@ describe('visor (lo que la IA consulta, REQ-29)', () => {
     montar(ficheros());
     await visor.cargarIndice();
     expect((await visor.bloquePorId('ej-e1', 'ejercicio')).capitulo).toEqual({ id: 'ej', titulo: 'Ejemplo' });
-    expect((await visor.bloquePorId('ej-e1', 'ejercicio')).bloque.inicial).toBe('fn main() {}');
+    expect((await visor.bloquePorId('ej-e1', 'ejercicio')).bloque.inicial).toBe('class A {}');
     expect(await visor.bloquePorId('ej-e1', 'reto')).toBeNull();
     expect(await visor.bloquePorId('ej-r1', 'reto')).not.toBeNull();
     expect(await visor.bloquePorId('nada', 'reto')).toBeNull();
@@ -201,8 +209,8 @@ describe('visor', () => {
     botones[0].click();
     botones[1].click();
     botones[2].click();
-    expect(copiado).toEqual(['fn main() {}', 'let x = 1;']);
-    expect(abierto).toEqual([{ id: 'ej-c1', titulo: 'Ejemplo', codigo: 'fn main() {}'}]);
+    expect(copiado).toEqual(['class A {}', 'int x = 1;']);
+    expect(abierto).toEqual([{ id: 'ej-c1', titulo: 'Ejemplo', codigo: 'class A {}'}]);
   });
 
   it('muestra los retos y ejercicios como tarjetas con su identificador', async () => {

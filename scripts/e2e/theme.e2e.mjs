@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Banco de pruebas de la interfaz
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -10,24 +10,13 @@
 //
 // THEME_SHOTS=<carpeta> guarda además una captura de cada tema: la app, el diálogo y el panel de IA.
 //
-// @spec RF-10, RF-11
+// @spec RNF-03
 
 import { mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { appConContenido, findEdge, launch } from './harness.mjs';
+import { abrirBanco, launch } from './harness.mjs';
 
-if (!findEdge()) {
-  console.log('Sin Edge/Chromium: se omite este banco (define EDGE_PATH para indicarlo).');
-  process.exit(0);
-}
-
-const root = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
-const appDir = appConContenido(root);
-if (!appDir) {
-  console.log('Sin Typst 0.15: se omite este banco (necesita construir el capítulo de prueba).');
-  process.exit(0);
-}
+const { appDir, ok, cerrar } = abrirBanco();
 const connection = { id: 'c1', name: 'Ollama · qwen2.5:3b', provider: 'ollama', baseUrl: 'http://localhost:11434', model: 'qwen2.5:3b', hasKey: false, contextTokens: 8192, supportsTools: true, supportsImages: false };
 const extraInvoke = JSON.stringify({
   ai_connections: { connections: [connection], active: 'c1', showAi: true },
@@ -39,8 +28,6 @@ const extraInvoke = JSON.stringify({
 });
 const start = (size) => launch({ appDir, docPath: 'C:/demo/notas.md', docContent: '# Notas\n', extraInvoke, ...size });
 
-let failed = 0;
-const ok = (name, cond, detail = '') => { console.log(`${cond ? '  ok ' : '  FALLA'} ${name}${cond || !detail ? '' : ' — ' + detail}`); if (!cond) failed++; };
 const state = `{ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor }`;
 
 {
@@ -129,5 +116,4 @@ const state = `{ theme: document.documentElement.dataset.theme, bg: getComputedS
   }
 }
 
-console.log(failed ? `\n${failed} fallos` : '\nTodo correcto');
-process.exit(failed ? 1 : 0);
+cerrar();

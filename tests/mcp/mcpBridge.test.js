@@ -31,7 +31,7 @@ beforeEach(() => {
     abrir: vi.fn(async () => true),
     buscarEnCurso: vi.fn(async () => [{ capitulo: 'ownership', titulo: 'Ownership', seccion: 'Reglas', extracto: '…' }]),
     buscarGlosario: vi.fn(async () => [{ termino: 'ownership', definicion: 'dueño', capitulo: 'ownership' }]),
-    bloquePorId: vi.fn(async (id, tipo) => (id === 'o-e1' && tipo === 'ejercicio' ? { capitulo: CAPITULOS[0], bloque: { id: 'o-e1', titulo: 'Arregla', inicial: 'fn main() {}', tests: '#[test] fn t() {}' } } : id === 'o-r1' && tipo === 'reto' ? { capitulo: CAPITULOS[0], bloque: { id: 'o-r1' } } : null)),
+    bloquePorId: vi.fn(async (id, tipo) => (id === 'o-e1' && tipo === 'ejercicio' ? { capitulo: CAPITULOS[0], bloque: { id: 'o-e1', titulo: 'Arregla', inicial: 'class A {}', tests: '#[test] fn t() {}' } } : id === 'o-r1' && tipo === 'reto' ? { capitulo: CAPITULOS[0], bloque: { id: 'o-r1' } } : null)),
   };
   practica = {
     estado: vi.fn(() => ({ id: 'x', titulo: 'Mío', codigo: 'fn main() { /* alumno */ }', consola: 'salida', tests: false })),
@@ -73,7 +73,7 @@ describe('navegar', () => {
   it('abre un ejercicio con su código inicial y sus tests, sin ejecutar nada', async () => {
     const r = await puente.atender('abrir_ejercicio', { id: 'o-e1' });
     expect(r.abierto).toBe(true);
-    expect(practica.abrir).toHaveBeenCalledWith({ id: 'o-e1', titulo: 'Arregla', codigo: 'fn main() {}', tests: '#[test] fn t() {}' });
+    expect(practica.abrir).toHaveBeenCalledWith({ id: 'o-e1', titulo: 'Arregla', codigo: 'class A {}', tests: '#[test] fn t() {}' });
     expect(practica.ejecutar).not.toHaveBeenCalled();
     expect((await puente.atender('abrir_ejercicio', { id: 'nada' })).abierto).toBe(false);
   });
@@ -100,9 +100,9 @@ describe('navegar', () => {
 
 describe('editor', () => {
   it('muestra un programa como código de la IA y NO lo ejecuta (REQ-29)', async () => {
-    const r = await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'fn main() {}' });
+    const r = await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'class A {}' });
     expect(r).toMatchObject({ mostrado: true, ejecutado: false });
-    expect(practica.abrir).toHaveBeenCalledWith(expect.objectContaining({ titulo: 'Primos', codigo: 'fn main() {}', origen: 'ia' }));
+    expect(practica.abrir).toHaveBeenCalledWith(expect.objectContaining({ titulo: 'Primos', codigo: 'class A {}', origen: 'ia' }));
     expect(practica.abrir.mock.calls[0][0].id).toMatch(/^ia-/);
     expect(practica.ejecutar).not.toHaveBeenCalled();
     expect(paneles).toContain('practica');
@@ -127,14 +127,14 @@ describe('editor', () => {
   });
 
   it('preparar_ejecucion deja el foco en «Ejecutar» pero sigue sin ejecutar', async () => {
-    await puente.atender('preparar_ejecucion', { titulo: 'Primos', codigo: 'fn main() {}' });
+    await puente.atender('preparar_ejecucion', { titulo: 'Primos', codigo: 'class A {}' });
     expect(practica.enfocarEjecutar).toHaveBeenCalled();
     expect(practica.ejecutar).not.toHaveBeenCalled();
   });
 
   it('si el alumno tiene cambios, le pregunta antes de sustituirlos', async () => {
     practica.hayCambios.mockReturnValue(true);
-    await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'fn main() {}' });
+    await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'class A {}' });
     expect(confirmar).toHaveBeenCalledTimes(1);
     expect(practica.abrir).toHaveBeenCalledTimes(1);
   });
@@ -142,7 +142,7 @@ describe('editor', () => {
   it('si el alumno prefiere conservar su código, no se toca', async () => {
     practica.hayCambios.mockReturnValue(true);
     confirmar.mockResolvedValue('cancel');
-    const r = await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'fn main() {}' });
+    const r = await puente.atender('mostrar_en_editor', { titulo: 'Primos', codigo: 'class A {}' });
     expect(r.mostrado).toBe(false);
     expect(practica.abrir).not.toHaveBeenCalled();
   });

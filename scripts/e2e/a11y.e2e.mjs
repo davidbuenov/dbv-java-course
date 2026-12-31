@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Banco de pruebas de la interfaz
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -11,27 +11,15 @@
 // axe solo detecta una parte de los fallos: lo demás (lector de pantalla, orden lógico, textos claros) se revisa a
 // mano con la lista de dbv-specs-ops/docs/ACCESSIBILITY.md. En tu app, añade aquí cada pantalla nueva.
 //
-// @spec RF-13, RF-14
+// @spec RNF-03
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
-import { appConContenido, findEdge, launch } from './harness.mjs';
-
-if (!findEdge()) {
-  console.log('Sin Edge/Chromium: se omite este banco (define EDGE_PATH para indicarlo).');
-  process.exit(0);
-}
+import { abrirBanco, launch } from './harness.mjs';
 
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa', 'best-practice'];
-const root = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
-const appDir = appConContenido(root);
-if (!appDir) {
-  console.log('Sin Typst 0.15: se omite este banco (necesita construir el capítulo de prueba).');
-  process.exit(0);
-}
+const { appDir, ok, cerrar } = abrirBanco({ java: true });
 
 const answer = ['### Resumen', '', 'Corregido, con un [enlace](https://example.com) y `código`.', '', '```js', 'const total = 1 + 2;', '```', '', '| A | B |', '| --- | --- |', '| 1 | 2 |'].join('\n');
 const connection = { id: 'c1', name: 'Ollama · qwen2.5:3b', provider: 'ollama', baseUrl: 'http://localhost:11434', model: 'qwen2.5:3b', hasKey: false, contextTokens: 8192, supportsTools: true, supportsImages: false };
@@ -51,7 +39,7 @@ const extraInvoke = JSON.stringify({
 const customInvoke = `((cmd, args) => {
   if (cmd !== 'ai_chat') return undefined;
   window.__chat.push(args);
-  const call = { type: 'toolCall', id: 't1', name: 'propose_changes', arguments: JSON.stringify({ summary: 'Corrige', changes: [{ path: 'ejemplo.md', action: 'edit', search: 'un único dueño', replace: 'dos dueños' }] }) };
+  const call = { type: 'toolCall', id: 't1', name: 'propose_changes', arguments: JSON.stringify({ summary: 'Corrige', changes: [{ path: 'ejemplo.md', action: 'edit', search: 'lista de', replace: 'serie de' }] }) };
   const script = window.__chat.length === 1
     ? [call, { type: 'done', stopReason: 'tool_use' }]
     : [{ type: 'text', text: ${JSON.stringify(answer)} }, { type: 'done', stopReason: 'end_turn' }];
@@ -59,13 +47,11 @@ const customInvoke = `((cmd, args) => {
   return null;
 })`;
 
-let failed = 0;
-const ok = (name, cond, detail = '') => { console.log(`${cond ? '  ok ' : '  FALLA'} ${name}${cond || !detail ? '' : '\n        ' + detail}`); if (!cond) failed++; };
 
 /** Cada pantalla: cómo se abre y cómo se cierra. */
 const SCREENS = [
-  { name: 'portada del curso', open: '', close: '' },
-  { name: 'ventana principal con un capítulo abierto', open: `document.querySelector('#indice button').click(); await wait(1500)`, close: '', expect: `document.querySelector('#capitulo .bloque-reto')` },
+  { name: 'portada del curso', siempre: true, open: `document.getElementById('btn-inicio').click(); await wait(300)`, close: '' },
+  { name: 'ventana principal con un capítulo abierto', siempre: true, open: `document.querySelector('#indice button').click(); await wait(1500)`, close: '', expect: `document.querySelector('#capitulo .bloque-reto')` },
   { name: '«Acerca de»', open: `document.getElementById('btn-about').click()`, close: `document.getElementById('about-close').click()` },
   { name: '«¿Cerrar sin guardar?»', open: `document.getElementById('discard-modal').classList.remove('hidden')`, close: `document.getElementById('discard-modal').classList.add('hidden')` },
   {
@@ -77,7 +63,7 @@ const SCREENS = [
   {
     // REQ-29: el aviso «propuesto por la IA» sobre un programa que llega por la herramienta `mostrar_en_editor`.
     name: 'editor con un programa propuesto por la IA',
-    open: `window.__emit('mcp-request', { id: 1, tool: 'mostrar_en_editor', args: { titulo: 'Los primeros primos', codigo: 'fn main() {\\n    println!("2, 3");\\n}' } }); await wait(1200)`,
+    open: `window.__emit('mcp-request', { id: 1, tool: 'mostrar_en_editor', args: { titulo: 'Los primeros primos', codigo: 'public class Primos {\\n    public static void main(String[] args) {\\n        System.out.println("2, 3");\\n    }\\n}' } }); await wait(1200)`,
     close: `document.querySelector('#practica .practica-cabecera button').click()`,
     expect: `document.querySelector('#practica .practica-aviso-ia:not(.hidden)') && document.querySelector('#practica .cm-editor')`,
   },
@@ -95,13 +81,20 @@ const SCREENS = [
     expect: `document.querySelector('.reto-explicacion')?.textContent && document.querySelector('.reto-solucion pre') && document.querySelector('.reto-pistas li')`,
   },
   {
-    name: 'aviso de envío al Rust Playground',
-    open: `window.fetch = async () => ({ ok: true, status: 200, json: async () => ({ success: true, stdout: '', stderr: '' }) });
-      localStorage.removeItem('dbv-aviso-playground'); localStorage.setItem('dbv-ejecutor', 'playground');
-      [...document.querySelectorAll('.bloque-codigos button')].find((b) => b.dataset.codigo && /editor/i.test(b.textContent)).click(); await wait(1000);
-      document.querySelector('.practica-ejecutar').click(); await wait(400)`,
-    close: `document.getElementById('ai-confirm-actions').firstElementChild.click(); document.querySelector('#practica .practica-cabecera button').click(); localStorage.removeItem('dbv-ejecutor')`,
-    expect: `!document.getElementById('ai-confirm-modal').classList.contains('hidden')`,
+    name: 'error de compilación explicado',
+    open: `[...document.querySelectorAll('.bloque-codigos button')].find((b) => b.dataset.codigo && /editor/i.test(b.textContent)).click(); await wait(1000);
+      const c = document.querySelector('#practica .cm-content'); c.focus(); document.execCommand('selectAll'); await wait(50); document.execCommand('insertText', false, 'public class Hola { public static void main(String[] a) { int n = "x"; } }'); await wait(100); c.querySelector('.cm-line').removeAttribute('style'); // el estilo lo pone execCommand, no el teclado
+      document.querySelector('.practica-programa-btn').click(); await wait(2500)`,
+    close: `document.querySelector('#practica .practica-cabecera button').click()`,
+    expect: `/Los tipos no encajan/.test(document.getElementById('practica').textContent)`,
+  },
+  {
+    name: '«¿Te fías?» con todos sus pasos abiertos',
+    open: `const f = document.querySelector('[data-id="prueba-fias"]'); const p = (t) => [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === t && !b.disabled)?.click();
+      p('No me fío'); await wait(100); p('Decirme la línea'); await wait(100); p('Pasar las pruebas del curso'); await wait(2500); f.querySelectorAll('input[type=radio]')[1]?.click(); p('Probar este arreglo'); await wait(2500);
+      document.querySelectorAll('[data-id="prueba-modelar"] select').forEach((m) => { m.value = 'int'; }); [...document.querySelectorAll('[data-id="prueba-modelar"] button')].find((b) => /comprobar/i.test(b.textContent)).click()`,
+    close: '',
+    expect: `document.querySelector('[data-id="prueba-fias"] textarea') && document.querySelector('.clasificar__fila.mal')`,
   },
   { name: '«Temas y colores»', open: `document.getElementById('btn-themes').click()`, close: `document.querySelector('.dbv-theme__close').click()` },
   {
@@ -120,6 +113,10 @@ const SCREENS = [
   { name: 'guía de conexión', open: `const g = await import('./ai/guide.js'); g.openGuide()`, close: `document.querySelector('.ai-guide__close').click()`, expect: `document.querySelector('.ai-guide')` },
 ];
 
+// El banco se parte en mitades que van a la vez (run-all.mjs): la segunda pasa solo sus pantallas.
+const [parte, partes] = (process.env.E2E_PARTE ?? '1/1').split('/').map(Number);
+const MIAS = SCREENS.filter((s, i) => s.siempre || i % partes === parte - 1);
+
 const run = (h, body) => h.eval(`const wait = (ms) => new Promise((r) => setTimeout(r, ms)); ${body}`);
 const audit = (h) => run(h, `const r = await axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(TAGS)} }, rules: { 'target-size': { enabled: true } } });
   return r.violations.flatMap((v) => v.nodes.map((n) => v.id + ' · ' + n.target.join(' ') + ' · ' + (n.any[0]?.message ?? n.all[0]?.message ?? n.none[0]?.message ?? v.help)))`);
@@ -128,7 +125,7 @@ const h = await launch({ appDir, docPath: 'C:/demo/notas.md', docContent: '# Not
 try {
   await h.eval(`${AXE}\n;window.axe = window.axe || axe; document.documentElement.style.setProperty('--transition', '0ms')`);
   const themes = await h.eval(`return DBVThemes.CURATED_THEMES.map((t) => t.id)`);
-  for (const screen of SCREENS) {
+  for (const screen of MIAS) {
     await run(h, `${screen.open}`);
     await h.sleep(300);
     if (screen.expect) ok(`${screen.name}: se abre con su contenido`, await h.eval(`return Boolean(${screen.expect})`));
@@ -161,13 +158,13 @@ try {
 
   // ── Ampliación: una ventana de 1280 al 400 % son 320 px (WCAG 1.4.10) ───────────────────────────
   await h.viewport(320, 256);
-  for (const screen of SCREENS) {
+  for (const screen of MIAS) {
     await run(h, screen.open);
     await h.sleep(300);
     const wide = await h.eval(`const bad = [...document.querySelectorAll('body, body *')].filter((n) => {
         const box = n.getBoundingClientRect();
         // .solo-lectores mide 1 px y recorta: lo que hay dentro no se ve ni desplaza la página.
-        const scroller = n.parentElement?.closest('pre, .md-table-wrap, .ai-guide__body pre, .solo-lectores');
+        const scroller = n.parentElement?.closest('pre, .cm-scroller, .md-table-wrap, .ai-guide__body pre, .solo-lectores');
         return box.width > 0 && box.height > 0 && box.right > innerWidth + 1 && !scroller;
       });
       return bad.slice(0, 5).map((n) => n.tagName + '.' + n.className + ' ' + Math.round(n.getBoundingClientRect().right))`);
@@ -181,5 +178,4 @@ try {
   await h.close();
 }
 
-console.log(failed ? `\n${failed} fallos` : '\nTodo correcto');
-process.exit(failed ? 1 : 0);
+cerrar();

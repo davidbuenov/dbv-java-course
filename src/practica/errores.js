@@ -57,7 +57,7 @@
 
     function tarjeta(e) {
       const caja = el('li', 'practica-error');
-      const titulo = conCodigo(el('h4', 'practica-error__titulo'), e.titulo ?? o.t('errores.sinTitulo'));
+      const titulo = conCodigo(el('h3', 'practica-error__titulo'), e.titulo ?? o.t('errores.sinTitulo'));
       caja.append(titulo);
       if (e.ajeno && e.ruta) caja.append(el('p', '', o.t('errores.enPruebas', { fichero: e.ruta })));
       caja.append(conCodigo(el('p'), e.texto ?? o.t('errores.sinTexto', { mensaje: e.mensaje })));

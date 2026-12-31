@@ -30,7 +30,7 @@
     return {
       exito: Boolean(r.success),
       cancelada: Boolean(r.cancelled),
-      noCompila: r.phase === 'build' && !r.success && !r.timedOut && !r.cancelled,
+      noCompila: r.phase === 'compile' && !r.success && !r.timedOut && !r.cancelled,
       salida: r.stdout || '',
       error: r.stderr || '',
       detalle: detalles.join('\n'),

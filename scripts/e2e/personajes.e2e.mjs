@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Banco de pruebas de la interfaz
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -9,25 +9,14 @@
 // reto acertado, el bocadillo se anuncia, «ocultos» no carga three.js y sin WebGL salen las imágenes fijas.
 // Con E2E_FOTOS=<carpeta> guarda capturas para revisarlas a ojo.
 //
-// @spec REQ-39
+// Personajes heredados del curso de Rust (dbv-specs-ops/docs/SPECIFICATIONS.md, D7).
+// @spec RNF-03
 
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { appConContenido, findEdge, launch } from './harness.mjs';
+import { abrirBanco, launch } from './harness.mjs';
 
-if (!findEdge()) {
-  console.log('Sin Edge/Chromium: se omite este banco (define EDGE_PATH para indicarlo).');
-  process.exit(0);
-}
-const root = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
-const appDir = appConContenido(root);
-if (!appDir) {
-  console.log('Sin Typst 0.15: se omite este banco (necesita construir el capítulo de prueba).');
-  process.exit(0);
-}
+const { appDir, ok, cerrar } = abrirBanco();
 
-let failed = 0;
-const ok = (name, cond, detail = '') => { console.log(`${cond ? '  ok ' : '  FALLA'} ${name}${cond || !detail ? '' : ' — ' + detail}`); if (!cond) failed++; };
 const fotos = process.env.E2E_FOTOS;
 const extraInvoke = JSON.stringify({ exercise_workspace: 'C:/ejercicios' });
 
@@ -115,8 +104,4 @@ try {
   await h.close();
 }
 
-if (failed) {
-  console.log(`\n${failed} comprobación(es) fallida(s)`);
-  process.exit(1);
-}
-console.log('\npersonajes: todo bien');
+cerrar();

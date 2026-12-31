@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Banco de pruebas de la interfaz en un navegador sin ventana
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -16,9 +16,12 @@ import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import http from 'node:http';
+import net from 'node:net';
 import { readFile } from 'node:fs/promises';
 import { resolverBinario } from '../curso/construir.mjs';
+import { hayJava, probar } from '../curso/java.mjs';
 
 const EDGE_CANDIDATES = [
   process.env.EDGE_PATH,
@@ -31,12 +34,9 @@ const EDGE_CANDIDATES = [
 /** Ruta de Edge/Chromium (el mismo motor que WebView2), o `null` si no hay. */
 export const findEdge = () => EDGE_CANDIDATES.find((candidate) => existsSync(candidate)) ?? null;
 const EDGE = findEdge();
+const AGENTE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/**
- * Copia `src/` a una carpeta temporal y le construye el capítulo de prueba (`tests/curso/fixtures`), para que el visor
- * tenga contenido sin ensuciar `src/curso/` (que no se versiona). Devuelve la ruta, o `null` si no hay Typst 0.15.
- */
 /** La política de contenido de la app real (`tauri.conf.json`): el banco la aplica para que una violación sea un fallo. */
 const CSP = (() => {
   const conf = JSON.parse(readFileSync(new URL('../../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
@@ -44,15 +44,20 @@ const CSP = (() => {
   return typeof csp === 'string' ? csp : Object.entries(csp ?? {}).map(([k, v]) => `${k} ${v}`).join('; ');
 })();
 
-export function appConContenido(root) {
+/**
+ * Copia `src/` a una carpeta temporal con un curso dentro, sin ensuciar `src/curso/` (que no se versiona): el capítulo de
+ * prueba (`tests/e2e/curso`) o, con `{ real: true }`, el curso de verdad ya construido (`npm run curso`).
+ * Devuelve la ruta, o `null` si no hay Typst 0.15 (o, con `real`, si el curso no está construido).
+ */
+export function appConContenido(root, { real = false } = {}) {
+  if (real) return existsSync(path.join(root, 'src/curso/indice.json')) ? path.join(root, 'src').replace(/\\/g, '/') : null;
   const hayTypst = /^typst 0\.15\./.test(spawnSync(resolverBinario('typst'), ['--version'], { encoding: 'utf8' }).stdout ?? '');
   let appDir = null;
   if (hayTypst) {
     const base = mkdtempSync(path.join(tmpdir(), 'dbv-app-'));
-    cpSync(path.join(root, 'src'), path.join(base, 'src'), { recursive: true });
+    cpSync(path.join(root, 'src'), path.join(base, 'src'), { recursive: true, filter: (de) => !de.startsWith(path.join(root, 'src/curso') + path.sep) || de.endsWith('.js') });
     cpSync(path.join(root, 'curso/comun'), path.join(base, 'curso/comun'), { recursive: true });
-    cpSync(path.join(root, 'tests/curso/fixtures/es'), path.join(base, 'curso/es'), { recursive: true });
-    cpSync(path.join(root, 'tests/curso/fixtures/en'), path.join(base, 'curso/en'), { recursive: true });
+    cpSync(path.join(root, 'tests/e2e/curso/es'), path.join(base, 'curso/es'), { recursive: true });
     const run = spawnSync(process.execPath, [path.join(root, 'scripts/curso/construir.mjs'), '--raiz', path.join(base, 'curso'), '--salida', path.join(base, 'src/curso')], { encoding: 'utf8' });
     if (run.status === 0) appDir = path.join(base, 'src').replace(/\\/g, '/');
     else console.error(run.stderr);
@@ -60,11 +65,59 @@ export function appConContenido(root) {
   return appDir;
 }
 
-export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', customInvoke = '(() => undefined)', width = 1400, height = 900, port = Number(process.env.E2E_PORT) || 9333 }) {
+/** Un puerto libre para depurar el navegador: así los bancos pueden ir a la vez. */
+const puertoLibre = () => new Promise((listo) => {
+  const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => listo(port)); });
+});
+
+/** Lo que haría `runner_run` en la app: compila y ejecuta de verdad, con el Java del curso, y contesta con la misma forma. */
+async function ejecutarJava({ files, main, stdin = '' }) {
+  const r = await probar(files.map((f) => `// ${f.ruta}\n${f.texto}`), { main, entrada: stdin });
+  return {
+    success: r.exito, phase: r.compila ? 'run' : 'compile', stdout: r.stdout, stderr: r.stderr, exitCode: r.exito ? 0 : 1,
+    timedOut: r.agotado, cancelled: false, truncated: false, limitSecs: 10, live: false,
+    files: (r.creados ?? []).map((f) => ({ ruta: f.ruta, texto: f.texto })),
+  };
+}
+export { hayJava };
+
+/** Lo común de un banco: si falta algo para pasarlo, lo dice y acaba bien; si no, devuelve dónde está la app y cómo anotar. */
+export function abrirBanco({ real = false, java = false } = {}) {
+  const root = path.resolve(fileURLToPath(import.meta.url), '../../..');
+  const falta = !EDGE ? 'Edge/Chromium (define EDGE_PATH para indicarlo)' : java && !hayJava() ? 'el Java del curso (npm run java)' : null;
+  const appDir = falta ? null : appConContenido(root, { real });
+  if (!appDir) {
+    console.log(`Sin ${falta ?? (real ? 'el curso construido (npm run curso)' : 'Typst 0.15')}: se omite este banco.`);
+    process.exit(process.env.CI ? 1 : 0); // en CI, no poder comprobar es un fallo
+  }
+  let fallos = 0;
+  return {
+    root, appDir,
+    ok(nombre, bien, detalle = '') {
+      console.log(`${bien ? '  ok ' : '  FALLA'} ${nombre}${bien || !detalle ? '' : ` — ${detalle}`}`);
+      if (!bien) fallos += 1;
+    },
+    cerrar() {
+      console.log(fallos ? `\n${fallos} fallos` : '\nTodo correcto');
+      process.exit(fallos ? 1 : 0);
+    },
+  };
+}
+
+export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', customInvoke = '(() => undefined)', width = 1400, height = 900, port = Number(process.env.E2E_PORT) || 0 }) {
+  port ||= await puertoLibre();
   // Se sirve src/ por HTTP, como lo sirve la app real (tauri://localhost): desde file:// Chromium bloquea import() de módulos.
   const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
   const server = http.createServer(async (req, res) => {
     try {
+      if (req.method === 'POST' && req.url === '/__java') {
+        const trozos = [];
+        for await (const t of req) trozos.push(t);
+        const r = await ejecutarJava(JSON.parse(Buffer.concat(trozos).toString('utf8')));
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(r));
+        return;
+      }
       const file = path.join(appDir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
       const body = await readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store', 'content-security-policy': CSP });
@@ -83,7 +136,9 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
   const profile = mkdtempSync(path.join(tmpdir(), 'dbv-harness-'));
   const proc = spawn(EDGE, [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-    `--window-size=${width},${height}`, '--no-first-run', '--disable-gpu', 'about:blank',
+    `--window-size=${width},${height}`, '--no-first-run', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+    // Un Windows: en macOS los menús se van a la barra del sistema, que aquí no existe.
+    `--user-agent=${AGENTE}`, 'about:blank',
   ], { stdio: 'ignore' });
   let targets;
   for (let i = 0; i < 60; i++) {
@@ -112,6 +167,7 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Network.enable');
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true }); // como una ventana activa: sin esto `:focus` no se cumple
   const errors = [];
   const poll = () => { for (const e of events.splice(0)) {
     if (e.method === 'Runtime.exceptionThrown') errors.push(e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text);
@@ -137,6 +193,8 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
           const custom_result = custom(cmd, args);
           if (custom_result !== undefined) return Promise.resolve(custom_result);
           if (cmd in extra) return Promise.resolve(extra[cmd]);
+          if (cmd === 'runner_detect') return Promise.resolve({ version: '25.0.5', bundled: true });
+          if (cmd === 'runner_run') return fetch('/__java', { method: 'POST', body: JSON.stringify(args) }).then((r) => r.json());
           if (cmd === 'get_cli_argument') return Promise.resolve(doc.path);
           if (cmd === 'read_file') return Promise.resolve(doc);
           if (cmd === 'list_directory') return Promise.resolve([]);
@@ -182,6 +240,26 @@ export async function launch({ appDir, docPath, docContent, extraInvoke = '{}', 
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, modifiers });
     },
     sleep,
+    /** Escribe donde está el foco, como el teclado (sin los estilos que arrastra `execCommand`). */
+    async teclear(texto) {
+      await send('Input.insertText', { text: texto });
+      await sleep(60); // el editor lee lo escrito en el siguiente fotograma
+    },
+    /** Pulsa el primer botón de `zona` cuyo texto encaja con `texto` (expresión regular). */
+    async pulsar(zona, texto) {
+      const hay = await api.eval(`const b = [...document.querySelectorAll(${JSON.stringify(zona)} + ' button')].find((x) => new RegExp(${JSON.stringify(texto)}, 'i').test(x.textContent) && !x.disabled); b?.click(); return Boolean(b)`);
+      if (!hay) throw new Error(`no hay un botón «${texto}» en ${zona}`);
+    },
+    /** Espera a que la expresión sea cierta (o a que pasen `ms`). Devuelve si llegó a serlo. */
+    async hasta(expresion, ms = 10_000) {
+      const fin = Date.now() + ms;
+      let si = false;
+      while (!si && Date.now() < fin) {
+        si = await api.eval(`return Boolean(${expresion})`);
+        if (!si) await sleep(50);
+      }
+      return si;
+    },
     /** Direcciones que ha pedido la página desde que arrancó (para comprobar que no sale a la red). */
     peticiones: () => [...peticiones],
     /** Recarga la página (como cerrar y volver a abrir la app: el almacenamiento local se conserva). */

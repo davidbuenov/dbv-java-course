@@ -17,9 +17,14 @@ const t = (clave, vars = {}) => Object.values(vars).reduce((x, v) => `${x}|${v}`
 const crudo = (mas) => ({ success: true, phase: 'run', stdout: '', stderr: '', exitCode: 0, timedOut: false, cancelled: false, truncated: false, limitSecs: 10, live: false, files: [], ...mas });
 
 describe('traducirResultado', () => {
+  it('entiende lo que manda Rust de verdad (el mismo JSON que comprueba runner_tests.rs)', () => {
+    const deRust = JSON.parse(readFileSync(resolve(process.cwd(), 'tests/contrato/no-compila.json'), 'utf8'));
+    expect(traducirResultado(deRust, t)).toMatchObject({ exito: false, noCompila: true, error: "Main.java:4: error: ';' expected\n", ficheros: [{ ruta: 'notas.txt', texto: 'hola' }] });
+  });
+
   it('distingue no compilar, pasarse de tiempo y terminar con error', () => {
     expect(traducirResultado(crudo(), t)).toMatchObject({ exito: true, noCompila: false, detalle: '' });
-    expect(traducirResultado(crudo({ success: false, phase: 'build', stderr: 'x' }), t)).toMatchObject({ noCompila: true, detalle: '' });
+    expect(traducirResultado(crudo({ success: false, phase: 'compile', stderr: 'x' }), t)).toMatchObject({ noCompila: true, detalle: '' });
     expect(traducirResultado(crudo({ success: false, timedOut: true, exitCode: null }), t)).toMatchObject({ noCompila: false, detalle: 'practica.tiempoAgotado|10' });
     expect(traducirResultado(crudo({ success: false, exitCode: 1, truncated: true }), t).detalle).toBe('practica.salidaRecortada\npractica.codigoSalida|1');
   });

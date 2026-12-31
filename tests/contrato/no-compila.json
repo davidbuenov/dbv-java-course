@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "phase": "compile",
+  "stdout": "",
+  "stderr": "Main.java:4: error: ';' expected\n",
+  "exitCode": 1,
+  "timedOut": false,
+  "cancelled": false,
+  "truncated": false,
+  "limitSecs": 20,
+  "live": false,
+  "files": [{ "ruta": "notas.txt", "texto": "hola" }]
+}

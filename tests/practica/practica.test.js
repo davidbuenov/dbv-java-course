@@ -278,6 +278,15 @@ describe('guardar, reiniciar y tutor', () => {
 describe('código de la IA', () => {
   const PELIGRO = HOLA.replace('System.out.println("hola");', 'new ProcessBuilder("x").start();');
 
+  it('un código recién abierto no tiene cambios, aunque el editor le ponga o le quite la cabecera del fichero', async () => {
+    const texto = 'public class A {\n    int x;\n}\n';
+    await practica.abrir({ id: 'c1', titulo: 'A', codigo: `// A.java\n${texto}` });
+    escribir(texto.trimEnd());
+    expect(practica.hayCambios()).toBe(false);
+    escribir(texto.replace('x', 'y'));
+    expect(practica.hayCambios()).toBe(true);
+  });
+
   it('no se guarda, y si hace cosas delicadas pregunta una sola vez', async () => {
     eleccion = 'cancel';
     await practica.abrir({ id: 'ia-1', titulo: 'IA', codigo: PELIGRO, origen: 'ia' });

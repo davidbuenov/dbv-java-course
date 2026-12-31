@@ -428,6 +428,7 @@
       esOscuro: () => getComputedStyle(document.documentElement).colorScheme.startsWith("dark"),
       idioma: getLanguage,
       alCopiar: copyCode,
+      abrirEnlace: openExternal,
       progreso,
       tarjeta: (bloque) => retos.tarjeta(bloque),
       alAbrirCodigo: (code) => practica.abrir(code).catch(() => showToast(t("ai.loadFailed"), "error")),

@@ -1,5 +1,5 @@
 // =============================================================================
-// dbv-java-course — Curso interactivo de Rust en español
+// dbv-java-course — Banco de pruebas de la interfaz
 // Copyright (c) 2026 David Bueno Vallejo
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -8,26 +8,13 @@
 // Portada, menús de la cabecera, paneles (mostrar, separadores con ratón y zoom independiente) y «Programa completo»
 // del editor, en el motor real (Edge/Chromium headless).
 //
-// @spec REQ-04, REQ-09, RNF-03
+// @spec REQ-04, REQ-20, RNF-03
 
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
-import { appConContenido, findEdge, launch } from './harness.mjs';
+import { abrirBanco, launch } from './harness.mjs';
 
-if (!findEdge()) {
-  console.log('Sin Edge/Chromium: se omite este banco (define EDGE_PATH para indicarlo).');
-  process.exit(0);
-}
-const root = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
-const appDir = appConContenido(root);
-if (!appDir) {
-  console.log('Sin Typst 0.15: se omite este banco (necesita construir el capítulo de prueba).');
-  process.exit(0);
-}
+const { appDir, ok, cerrar } = abrirBanco();
 
-let failed = 0;
-const ok = (name, cond, detail = '') => { console.log(`${cond ? '  ok ' : '  FALLA'} ${name}${cond || !detail ? '' : ' — ' + detail}`); if (!cond) failed++; };
-const extra = JSON.stringify({ exercise_workspace: 'C:/ejercicios', runner_detect: { path: '/x/rustc', version: 'rustc 1.100.0' } });
+const extra = '{}';
 
 const h = await launch({ appDir, docPath: 'C:/demo/x.md', docContent: '', extraInvoke: extra, width: 1280, height: 800 });
 try {
@@ -44,17 +31,14 @@ try {
   // ── Menús ──────────────────────────────────────────────────────────────────────────────────────
   await h.eval(`document.getElementById('btn-tools-menu').click()`);
   const herramientas = await h.eval(`const m = document.getElementById('tools-menu'); return { abierto: !m.classList.contains('hidden'), opciones: [...m.querySelectorAll('[role^=menuitem]')].map((b) => b.textContent.trim().slice(0, 18)), visible: m.getBoundingClientRect().width > 150 }`);
-  ok('«Herramientas» se abre con sus opciones', herramientas.abierto && herramientas.visible && herramientas.opciones.length === 9, JSON.stringify(herramientas));
+  ok('«Herramientas» se abre con sus opciones', herramientas.abierto && herramientas.visible && herramientas.opciones.length === 8, JSON.stringify(herramientas));
   await h.key('Escape', 'Escape', 27);
   ok('Esc lo cierra y devuelve el foco al botón', await h.eval(`return document.getElementById('tools-menu').classList.contains('hidden') && document.activeElement.id === 'btn-tools-menu'`));
 
   await h.eval(`document.getElementById('btn-prefs-menu').click()`);
-  const prefs = await h.eval(`const r = [...document.querySelectorAll('[data-ejecutor]')]; return r.map((b) => b.dataset.ejecutor + ':' + b.getAttribute('aria-checked'))`);
-  ok('«Preferencias» marca dónde se ejecuta (con rustc disponible, en el equipo)', JSON.stringify(prefs) === JSON.stringify(['local:true', 'playground:false']), JSON.stringify(prefs));
-  await h.eval(`document.getElementById('pref-ejecutar-playground').click()`);
-  const eleccion = await h.eval(`return { guardado: localStorage.getItem('dbv-ejecutor'), abierto: !document.getElementById('prefs-menu').classList.contains('hidden'), marca: document.getElementById('pref-ejecutar-playground').getAttribute('aria-checked') }`);
-  ok('elegir otro sitio lo guarda y deja el menú abierto', eleccion.guardado === 'playground' && eleccion.abierto && eleccion.marca === 'true', JSON.stringify(eleccion));
-  await h.eval(`document.getElementById('pref-ejecutar-local').click(); document.getElementById('btn-prefs-menu').click()`);
+  const prefs = await h.eval(`const r = [...document.querySelectorAll('#prefs-menu [data-personajes]')]; r[1].click(); return { marcas: r.map((b) => b.dataset.personajes + ':' + b.getAttribute('aria-checked')).join(' '), abierto: !document.getElementById('prefs-menu').classList.contains('hidden') }`);
+  ok('«Preferencias» cambia los personajes y marca la opción elegida', /fijos:true/.test(prefs.marcas) && !/animados:true/.test(prefs.marcas), JSON.stringify(prefs));
+  await h.key('Escape', 'Escape', 27);
 
   // ── Paneles: ocultar, ancho y zoom ─────────────────────────────────────────────────────────────
   const anchoInicial = await h.eval(`return Math.round(document.querySelector('.panel[data-panel=indice]').getBoundingClientRect().width)`);
@@ -95,12 +79,11 @@ try {
   await h.sleep(1200);
   await h.eval(`document.getElementById('btn-tools-menu').click(); document.getElementById('mi-contexto').click()`);
   const contexto = await h.eval(`return { partes: [...document.querySelectorAll('.practica-programa__parte')].map((p) => p.className.replace('practica-programa__parte ', '')), curso: document.querySelector('.es-curso code')?.textContent ?? '', abierto: document.querySelector('.practica-contexto-btn').getAttribute('aria-expanded') }`);
-  ok('«Ver el contexto completo» enseña tu código y lo que añade el curso (los tests)', JSON.stringify(contexto.partes) === JSON.stringify(['es-tuyo', 'es-curso']) && /#\[test\]/.test(contexto.curso) && contexto.abierto === 'true', JSON.stringify(contexto));
+  ok('«Ver el contexto completo» enseña tu código y lo que añade el curso (los tests)', JSON.stringify(contexto.partes) === JSON.stringify(['es-tuyo', 'es-curso']) && /Comprobar\.igual/.test(contexto.curso) && contexto.abierto === 'true', JSON.stringify(contexto));
 
   const errores = h.errors();
   ok('sin excepciones ni console.error', errores.length === 0, JSON.stringify(errores));
 } finally {
   await h.close();
 }
-console.log(failed ? `\n${failed} fallo(s).` : '\nTodo correcto');
-process.exit(failed ? 1 : 0);
+cerrar();
