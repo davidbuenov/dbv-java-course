@@ -69,7 +69,7 @@ const SCREENS = [
   },
   {
     name: 'capítulo con retos respondidos, pistas y solución abiertas',
-    open: `const r = document.querySelector('.bloque-reto'); r.querySelector('input[value="compila"]').click();
+    open: `await quieto(); const r = document.querySelector('.bloque-reto'); r.querySelector('input[value="compila"]').click();
       [...r.querySelectorAll('button')].find((b) => /comprobar|check/i.test(b.textContent)).click();
       [...r.querySelectorAll('button')].find((b) => /pista|hint/i.test(b.textContent)).click();
       [...r.querySelectorAll('button')].find((b) => /ver la respuesta|show the answer/i.test(b.textContent)).click();
@@ -90,7 +90,7 @@ const SCREENS = [
   },
   {
     name: '«¿Te fías?» con todos sus pasos abiertos',
-    open: `const f = document.querySelector('[data-id="prueba-fias"]'); const p = (t) => [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === t && !b.disabled)?.click();
+    open: `await quieto(); const f = document.querySelector('[data-id="prueba-fias"]'); const p = (t) => [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === t && !b.disabled)?.click();
       p('No me fío'); await wait(100); p('Decirme la línea'); await wait(100); p('Pasar las pruebas del curso'); await hasta(() => f.querySelector('input[type=radio]')); await wait(100); f.querySelectorAll('input[type=radio]')[1]?.click(); p('Probar este arreglo'); await hasta(() => f.querySelector('textarea'));
       document.querySelectorAll('[data-id="prueba-modelar"] select').forEach((m) => { m.value = 'int'; }); [...document.querySelectorAll('[data-id="prueba-modelar"] button')].find((b) => /comprobar/i.test(b.textContent)).click()`,
     close: '',
@@ -117,7 +117,15 @@ const SCREENS = [
 const [parte, partes] = (process.env.E2E_PARTE ?? '1/1').split('/').map(Number);
 const MIAS = SCREENS.filter((s, i) => s.siempre || i % partes === parte - 1);
 
-const run = (h, body) => h.eval(`const wait = (ms) => new Promise((r) => setTimeout(r, ms * ${MARGEN})); const hasta = async (si) => { for (let i = 0; i < 400 && !si(); i += 1) await new Promise((r) => setTimeout(r, 50)); }; ${body}`);
+// Al cambiar el tema o el ancho, el visor vuelve a pintar el capítulo un poco después y borra lo respondido en sus retos.
+// `quieto` espera a que pase un rato sin repintarlo: sin esto, en un equipo lento se respondía a tarjetas a punto de irse.
+const QUIETO = `const quieto = () => new Promise((listo) => {
+  let t; const fin = () => { clearTimeout(t); clearTimeout(tope); mira.disconnect(); listo(); };
+  const mira = new MutationObserver(() => { clearTimeout(t); t = setTimeout(fin, ${700 * MARGEN}); });
+  const tope = setTimeout(fin, 20000);
+  mira.observe(document.getElementById('capitulo'), { childList: true }); t = setTimeout(fin, ${700 * MARGEN});
+});`;
+const run = (h, body) => h.eval(`${QUIETO} const wait = (ms) => new Promise((r) => setTimeout(r, ms * ${MARGEN})); const hasta = async (si) => { for (let i = 0; i < 400 && !si(); i += 1) await new Promise((r) => setTimeout(r, 50)); }; ${body}`);
 const audit = (h) => run(h, `const r = await axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(TAGS)} }, rules: { 'target-size': { enabled: true } } });
   return r.violations.flatMap((v) => v.nodes.map((n) => v.id + ' · ' + n.target.join(' ') + ' · ' + (n.any[0]?.message ?? n.all[0]?.message ?? n.none[0]?.message ?? v.help)))`);
 
@@ -128,7 +136,7 @@ try {
   for (const screen of MIAS) {
     await run(h, `${screen.open}`);
     await h.sleep(300);
-    if (screen.expect) ok(`${screen.name}: se abre con su contenido`, await h.eval(`return Boolean(${screen.expect})`));
+    if (screen.expect) ok(`${screen.name}: se abre con su contenido`, await h.hasta(screen.expect));
     const found = new Map();
     for (const theme of themes) {
       await h.eval(`DBVThemes.setTheme(${JSON.stringify(theme)})`);
