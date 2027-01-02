@@ -14,6 +14,7 @@
 //
 // Solo ficheros de texto que la app abre (`.md`, `.markdown`, `.txt`).
 //
+// @spec RNF-IA.3
 
 use std::path::{Component, Path, PathBuf};
 

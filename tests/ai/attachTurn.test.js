@@ -7,7 +7,7 @@
 //
 // No es canónico: prueba el `aiApp.js` y el `chatPanel.js` del starter, que cada app adapta.
 //
-// @spec RF-19, RF-20
+// @spec RF-IA-02, RF-IA-03
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAiApp, permissionRefusal } from '../../src/ai/aiApp.js';
@@ -114,7 +114,7 @@ const pick = async (n = 1) => {
 };
 const lastUser = (request) => request.messages.filter((m) => m.role === 'user').at(-1);
 
-describe('adjuntar (RF-19)', () => {
+describe('adjuntar', () => {
   it('📎 adjunta con miniatura; el modelo con visión recibe la imagen y el adjunto vale para un turno', async () => {
     const run = await start({ sees: true, files: [IMAGE, NOTE] });
     await pick(2);
@@ -186,7 +186,7 @@ describe('adjuntar (RF-19)', () => {
   });
 });
 
-describe('ganchos de la app (RF-20)', () => {
+describe('ganchos de la app', () => {
   const rule = (path) => (path.startsWith('bloqueado/') ? `la app no deja tocar ${path}` : null);
 
   it('`promptDomain` y `contextNotes` llegan al modelo y al agente', async () => {

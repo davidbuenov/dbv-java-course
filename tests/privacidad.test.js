@@ -8,7 +8,7 @@
 // Nada sale del equipo sin permiso: la ventana no puede conectarse fuera y la primera vez que se usa una IA en la nube
 // se pregunta antes de enviar. Lo que hace Rust con la red (solo la IA) no se comprueba aquí.
 //
-// @spec RNF-02, RNF-04
+// @spec RNF-02, RNF-04, RNF-IA.2
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

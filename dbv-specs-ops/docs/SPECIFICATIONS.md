@@ -70,7 +70,17 @@ Vino con la base de código y funciona. **Por validar por el autor:** si algo so
 - [ ] **RNF-03 · Accesibilidad:** WCAG 2.2 AA, incluida la teoría en SVG.
 - [ ] **RNF-04 · Privacidad:** sin telemetría. Se confirma antes de enviar nada a una IA en la nube.
 - [ ] **RNF-05 · Ligera:** *Supuesto:* instalador por debajo de 100 MB, con Java incluido.
-- [ ] **RNF-IA.1 a RNF-IA.4 y RF-IA-01 a RF-IA-04:** catálogo de `docs/templates/AI_SPECIFICATIONS.template.md`, con el código del curso de Rust.
+
+Del catálogo de `docs/templates/AI_SPECIFICATIONS.template.md`, con el código del curso de Rust:
+
+- [ ] **RNF-IA.1 · Cero huella y activación opcional.**
+- [ ] **RNF-IA.2 · Privacidad por diseño.**
+- [ ] **RNF-IA.3 · Confinamiento en la carpeta de trabajo.**
+- [ ] **RNF-IA.4 · Custodia segura de las claves.**
+- [ ] **RF-IA-01 · Conectar una IA.**
+- [ ] **RF-IA-02 · Agentes con suscripción por ACP.**
+- [ ] **RF-IA-03 · Panel de conversación.**
+- [ ] **RF-IA-04 · Revisión de los cambios propuestos.**
 
 ## 🏗️ 4. Propuesta de Solución Técnica (Resumen)
 

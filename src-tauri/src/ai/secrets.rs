@@ -13,6 +13,8 @@
 //
 // Si el sistema no tiene almacén (un Linux sin Secret Service), la clave se
 // recuerda solo en memoria durante la sesión, y se avisa.
+//
+// @spec RNF-IA.4
 
 use std::collections::HashMap;
 use std::sync::Mutex;

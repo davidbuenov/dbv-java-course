@@ -5,11 +5,11 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// Traído de dbv-unreal-ai 0.10.0: escribir a la IA mientras trabaja (RF-15), qué está haciendo (RF-16), un agente que
-// sigue tras cerrar el turno o escribe un fallo como respuesta (RF-17) y el modelo que usa de verdad (RF-18).
+// Traído de dbv-unreal-ai 0.10.0: escribir a la IA mientras trabaja, qué está haciendo, un agente que
+// sigue tras cerrar el turno o escribe un fallo como respuesta y el modelo que usa de verdad.
 // No es canónico: prueba el `aiApp.js` del starter, que cada app adapta.
 //
-// @spec RF-15, RF-16, RF-17, RF-18
+// @spec RF-IA-01, RF-IA-02, RF-IA-03
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActivityLog } from '../../src/ai/activityLog.js';
@@ -122,7 +122,7 @@ async function working(options) {
   return ctx;
 }
 
-describe('escribir a un agente mientras trabaja (RF-15)', () => {
+describe('escribir a un agente mientras trabaja', () => {
   it('sin mensajes a mitad de turno (Antigravity): queda en cola y se envía al acabar, dentro de la misma espera', async () => {
     const ctx = await working();
     type('Se me olvidaba: en inglés');
@@ -214,7 +214,7 @@ describe('escribir a un agente mientras trabaja (RF-15)', () => {
   });
 });
 
-describe('escribir al asistente integrado mientras trabaja (RF-15)', () => {
+describe('escribir al asistente integrado mientras trabaja', () => {
   const tool = { name: 'look', description: '', parameters: {}, run: async () => 'ok' };
   const call = { text: '', toolCalls: [{ id: '1', name: 'look', arguments: '{}' }] };
 
@@ -249,7 +249,7 @@ describe('escribir al asistente integrado mientras trabaja (RF-15)', () => {
   });
 });
 
-describe('el asistente integrado en la app (RF-15, RF-16)', () => {
+describe('el asistente integrado en la app', () => {
   /** Una app con un modelo local; cada respuesta del modelo la da el test con `reply`. */
   async function appWithModel() {
     let stream = null;
@@ -306,7 +306,7 @@ describe('el asistente integrado en la app (RF-15, RF-16)', () => {
   });
 });
 
-describe('actividad agrupada (RF-16)', () => {
+describe('actividad agrupada', () => {
   const log = () => createActivityLog({ append: (node) => document.getElementById('panel').append(node) });
   const call = (id, key, status, extra = {}) => ({ id, key, label: { edit: 'Editar', read: 'Leer', build: 'Compilar' }[key], kind: key === 'edit' ? 'modify' : key === 'read' ? 'read' : 'other', status, ...extra });
 
@@ -359,7 +359,7 @@ describe('actividad agrupada (RF-16)', () => {
   });
 });
 
-describe('¿está trabajando? (RF-16)', () => {
+describe('¿está trabajando?', () => {
   const status = () => document.querySelector('#panel .ai-status');
 
   it('lo dice siempre: pensando, qué hace, cuánto lleva callada y a qué hora acabó', async () => {
@@ -413,7 +413,7 @@ describe('¿está trabajando? (RF-16)', () => {
   });
 });
 
-describe('errores que el agente escribe como respuesta (RF-17)', () => {
+describe('errores que el agente escribe como respuesta', () => {
   it('reconoce el error suelto y no una respuesta que hable de errores', () => {
     expect(agentFailure('Request contains an invalid argument.')).toBe('service');
     expect(agentFailure('Error: The stream was interrupted. Please continue the task.')).toBe('cut');
@@ -422,7 +422,7 @@ describe('errores que el agente escribe como respuesta (RF-17)', () => {
   });
 });
 
-describe('el agente sigue trabajando con el turno cerrado (RF-17)', () => {
+describe('el agente sigue trabajando con el turno cerrado', () => {
   /** Un turno que Antigravity cierra con el error de su servicio. */
   async function failedTurn() {
     vi.useFakeTimers();
@@ -503,7 +503,7 @@ const OPTIONS = (current = 'gemini-4-neon') => [
   { id: 'thinking_level', category: 'thought_level', currentValue: 'high', options: [{ value: 'high', name: 'High' }] },
 ];
 
-describe('nombres y listas de modelos (RF-18)', () => {
+describe('nombres y listas de modelos', () => {
   it('saca un nombre legible del id', () => {
     expect(['gemini-4-neon', 'gemini-3.8-flash', 'claude-opus-5-5', 'claude-haiku-4-5-20251001', 'gpt-6-luna', 'gpt-5.6-terra', 'qwen3:8b'].map(agentModelLabel)).toEqual(['Gemini 4 Neon', 'Gemini 3.8 Flash', 'Claude Opus 5.5', 'Claude Haiku 4.5 20251001', 'GPT-6-Luna', 'GPT-5.6-Terra', 'qwen3:8b']);
   });
@@ -525,7 +525,7 @@ describe('nombres y listas de modelos (RF-18)', () => {
   });
 });
 
-describe('la conversación dice el modelo que se usa (RF-18)', () => {
+describe('la conversación dice el modelo que se usa', () => {
   async function askWith(model) {
     const ctx = await appWithAgent({
       model,
@@ -563,7 +563,7 @@ describe('la conversación dice el modelo que se usa (RF-18)', () => {
   });
 });
 
-describe('Ajustes no enseña un modelo que no está guardado (RF-18)', () => {
+describe('Ajustes no enseña un modelo que no está guardado', () => {
   async function settings(model, list) {
     document.body.innerHTML = '<div id="host"></div>';
     const root = document.getElementById('host');

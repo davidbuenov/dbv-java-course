@@ -10,6 +10,7 @@
 // documentos se escriben tras la revisión; un documento nuevo se deshace
 // borrándolo solo si sigue como lo dejó la aplicación.
 //
+// @spec RF-IA-04
 
 import { describe, expect, it, vi } from 'vitest';
 import { createProposalApplier } from '../../src/ai/applyProposal.js';

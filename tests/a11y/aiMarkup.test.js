@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 //
-// @spec RF-13, RF-14
+// @spec RNF-03, RF-IA-03, RF-IA-04
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
